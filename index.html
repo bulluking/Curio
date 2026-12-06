@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E141B" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Curio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<title>Curio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  /* Layout: one centered column. Area chips on top, one large fact card, then progress per area and a saved list. */
+  :root {
+    --bg: #F2F5F8;
+    --surface: #FFFFFF;
+    --fg: #131C26;
+    --muted: #5A6877;
+    --line: #DCE3EA;
+    --accent: #1F4FD8;
+    --accent-fg: #FFFFFF;
+    --accent-soft: #E3EAFB;
+    --cat-l: 38%;
+    --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E141B; --surface: #16202B; --fg: #E8EEF4; --muted: #9AA9B8; --line: #26323F;
+      --accent: #7FA2FF; --accent-fg: #0B1220; --accent-soft: #1B2A4A; --cat-l: 68%;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0E141B; --surface: #16202B; --fg: #E8EEF4; --muted: #9AA9B8; --line: #26323F;
+    --accent: #7FA2FF; --accent-fg: #0B1220; --accent-soft: #1B2A4A; --cat-l: 68%;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { background: var(--bg); }
+  body {
+    margin: 0;
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    padding-block: 24px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .app { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { font-family: var(--font-display); font-size: 2rem; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
+  .tagline { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+  .tabs { display: inline-flex; align-self: flex-start; max-width: 100%; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+  .tab { border: 0; background: transparent; padding: 8px 14px; border-radius: 999px; font-weight: 500; color: var(--muted); }
+  .tab[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); }
+
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); padding: 8px 14px; border-radius: 999px; font-weight: 500; font-size: 0.92rem; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--fg); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: hsl(var(--h, 220) 65% var(--cat-l)); flex: none; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+  .meta { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; flex-wrap: wrap; }
+  .meta .count { margin-left: auto; text-transform: none; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .fact { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.3rem, 4.6vw, 1.85rem); line-height: 1.3; letter-spacing: -0.01em; margin: 0; text-wrap: pretty; min-height: 5.2em; }
+  .fact.fade { animation: fadein 0.35s ease; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .fact.fade { animation: none; } }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--line); background: var(--surface); padding: 11px 18px; border-radius: 10px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+  .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+  .btn[aria-pressed="true"] svg { fill: currentColor; }
+  .note { margin: 0; min-height: 1.3em; font-size: 0.88rem; color: var(--muted); }
+
+  h2 { font-family: var(--font-display); font-size: 1.1rem; margin: 0 0 12px; }
+
+  .saved-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .saved-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 8px; }
+  .saved-item p { margin: 0; }
+  .saved-item .top { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+  .saved-item .rm { margin-left: auto; border: 0; background: none; color: var(--muted); text-decoration: underline; text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
+  .empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 24px; color: var(--muted); }
+
+  /* Mind math */
+  :root { --ok: #1B7A45; --warn: #A04A10; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ok: #5FD08F; --warn: #FFB07A; } }
+  :root[data-theme="dark"] { --ok: #5FD08F; --warn: #FFB07A; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mm-q { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.2rem, 4.2vw, 1.65rem); line-height: 1.35; letter-spacing: -0.01em; margin: 0; text-wrap: pretty; }
+  .dg-svg { width: 100%; max-width: 300px; height: auto; display: block; }
+  .dg { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linejoin: round; }
+  .dg.dash { stroke-dasharray: 5 4; }
+  .dg-t { fill: var(--fg); font: 600 14px var(--font-body); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .dg-t.dg-q { fill: var(--accent); font-size: 18px; }
+  .answer-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 0; }
+  .num { width: 9rem; max-width: 100%; font: 600 1.25rem var(--font-display); padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); }
+  .num:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .num:disabled { opacity: 0.7; }
+  .unit { color: var(--muted); font-weight: 600; }
+  .feedback { margin: 0; min-height: 1.6em; font-weight: 500; }
+  .feedback.ok { color: var(--ok); }
+  .feedback.warn { color: var(--warn); }
+  .btn:not(.primary).quiet { color: var(--muted); }
+  /* Work */
+  .lbl { display: block; font-weight: 600; margin-bottom: 8px; }
+  .txt { flex: 1 1 14rem; min-width: 0; font: 500 1.05rem var(--font-body); padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); }
+  .txt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .wk-head { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+  .wk-fact { font-size: 1.05rem; line-height: 1.65; margin: 0; max-width: 62ch; text-wrap: pretty; }
+  .wk-fact.fade { animation: fadein 0.35s ease; }
+  @media (prefers-reduced-motion: reduce) { .wk-fact.fade { animation: none; } }
+  .dig { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .saved-item .sh { font-family: var(--font-display); font-size: 1rem; margin: 0; }
+</style>
+
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>Curio</h1>
+      <p class="tagline">A calm start to your morning. Learn one thing, then get on with your day.</p>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button class="tab" role="tab" id="tab-discover" aria-selected="true" aria-controls="discover">Discover</button>
+    <button class="tab" role="tab" id="tab-mind" aria-selected="false" aria-controls="mind">Angles</button>
+    <button class="tab" role="tab" id="tab-saved" aria-selected="false" aria-controls="saved">Saved<span id="savedCount" hidden></span></button>
+  </div>
+
+  <section id="discover" role="tabpanel" aria-labelledby="tab-discover" style="display:flex;flex-direction:column;gap:20px">
+    <div class="cats" id="cats" role="group" aria-label="Choose an area"></div>
+
+    <article class="card">
+      <div class="meta">
+        <span class="dot" id="cardDot"></span>
+        <span id="cardCat"></span>
+      </div>
+      <p class="fact" id="fact" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn primary" id="next" type="button">Next fact</button>
+        <button class="btn" id="save" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+          <span id="saveLabel">Save</span>
+        </button>
+      </div>
+    </article>
+
+  </section>
+
+  <section id="mind" role="tabpanel" aria-labelledby="tab-mind" hidden style="display:flex;flex-direction:column;gap:20px">
+    <article class="card">
+      <div class="meta">
+        <span id="mmTopic"></span>
+      </div>
+      <p class="mm-q" id="mmQ"></p>
+      <div id="mmDiagram"></div>
+      <form class="answer-row" id="mmForm" autocomplete="off">
+        <label class="sr" for="mmAns">Your answer</label>
+        <input class="num" id="mmAns" type="text" inputmode="numeric" placeholder="Answer">
+        <span class="unit" id="mmUnit"></span>
+        <button class="btn primary" id="mmCheck" type="submit">Check</button>
+      </form>
+      <p class="feedback" id="mmFb" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn" id="mmHint" type="button">Hint</button>
+        <button class="btn" id="mmShow" type="button">Show answer</button>
+        <button class="btn" id="mmNext" type="button">Next problem</button>
+      </div>
+    </article>
+    <p class="note">No timer. Work it out in your head, then check. Diagrams are not drawn to scale.</p>
+  </section>
+
+  <section id="saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
+    <h2>Saved facts</h2>
+    <ul class="saved-list" id="savedList"></ul>
+  </section>
+</div>
+
+<script>
+const CATS = [
+  { id: "food", name: "Food", hue: 22, facts: [
+    "Sealed honey barely spoils. Its low water content and acidity keep microbes from growing, and jars thousands of years old have turned up in Egyptian tombs.",
+    "Botanically, a banana is a berry and a strawberry is not. A true berry grows from one flower with a single ovary, and a strawberry grows from a flower with many.",
+    "Ketchup was once sold as medicine. In the 1830s an American physician promoted tomato pills as a cure for indigestion.",
+    "A cashew nut hangs outside its fruit. The fruit is called the cashew apple, and the nut sits in a shell at its tip.",
+    "Saffron is the most expensive spice by weight. Each crocus flower gives only three threads, and every one is picked by hand.",
+    "In 1995, potato plants were grown aboard Space Shuttle Columbia, an early experiment in growing food away from Earth.",
+    "The heat of a chili is still quoted in Scoville units. Pharmacist Wilbur Scoville devised the original test in 1912.",
+    "Aztec traders used cacao beans as currency, and chocolate began as a bitter drink instead of a sweet bar.",
+    "India is the world's largest producer and consumer of spices, and it grows the large majority of the world's turmeric.",
+    "Early cultivated carrots were purple or yellow. Orange carrots became widespread in Europe around the 1600s."
+  ]},
+  { id: "tourism", name: "Tourism", hue: 175, facts: [
+    "Vatican City is the smallest country in the world. It covers about 0.44 square kilometres, around 109 acres.",
+    "The Taj Mahal took roughly 20 years to build. Shah Jahan commissioned it in 1632 for his wife Mumtaz Mahal, and the complex was finished around 1653.",
+    "Machu Picchu was built around 1450 by the Inca and abandoned about a century later. It reached the wider world after Hiram Bingham's 1911 visit.",
+    "Japan has more than 6,800 islands, yet most of its people live on just four: Honshu, Hokkaido, Kyushu and Shikoku.",
+    "You cannot see the Great Wall of China from space with the naked eye. It is very long but narrow, and astronauts say it is hard to pick out.",
+    "Venice is built across roughly 118 small islands, linked by more than 400 bridges.",
+    "Jaisalmer Fort in Rajasthan is a living fort. Families still live inside its old walls.",
+    "Angkor Wat in Cambodia is the largest religious monument in the world, covering more than 160 hectares.",
+    "The Eiffel Tower can grow up to about 15 centimetres taller on a hot day, because its iron expands in the heat.",
+    "Petra in Jordan was carved from rock by the Nabataeans, who grew rich as traders on desert caravan routes."
+  ]},
+  { id: "science", name: "Science", hue: 268, facts: [
+    "Octopuses have three hearts. Two pump blood through the gills and one sends it to the rest of the body.",
+    "Sunlight takes about 8 minutes and 20 seconds to reach Earth, so the Sun you see is how it looked a little over eight minutes ago.",
+    "A day on Venus is longer than its year. It spins once every 243 Earth days but circles the Sun in about 225.",
+    "Bananas are slightly radioactive. They contain potassium-40, though the dose is far too small to matter.",
+    "The DNA in a single human cell would be about two metres long if stretched out, yet it fits inside a nucleus a few micrometres wide.",
+    "Lightning can heat the air around it to about 30,000 kelvin, several times hotter than the surface of the Sun.",
+    "Sound travels about four times faster in water than in air.",
+    "Water can boil and freeze at once. At the triple point, 0.01 degrees Celsius and very low pressure, ice, liquid and vapour exist together.",
+    "Your body holds roughly 37 trillion cells, and your red blood cells are replaced about every four months.",
+    "Old window panes are thicker at the bottom because of how the glass was made, not because glass flows over centuries."
+  ]},
+  { id: "history", name: "History", hue: 345, facts: [
+    "Oxford University is older than the Aztec Empire. Teaching there existed by 1096, and the Aztec city of Tenochtitlan was founded in 1325.",
+    "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.",
+    "Nalanda in Bihar was one of the world's earliest residential universities, drawing students from across Asia from around the 5th century.",
+    "Mohenjo-daro, in the Indus Valley, had planned streets and covered drains about 4,500 years ago.",
+    "The shortest war in history was fought between Britain and Zanzibar in 1896. It lasted roughly 40 minutes.",
+    "Chess began in India as chaturanga around the 6th century, then spread to Persia and later Europe.",
+    "The Rosetta Stone, carved in 196 BCE, carries one decree in three scripts. That let Jean-Francois Champollion decode hieroglyphs in the 1820s.",
+    "The mathematician Brahmagupta set out rules for working with zero in 628 CE, in a book called the Brahmasphutasiddhanta.",
+    "Johannes Gutenberg's movable-type press, built around 1450 in Mainz, made it practical to print books in large numbers.",
+    "The Iron Pillar of Delhi has stood for around 1,600 years with very little rust."
+  ]},
+  { id: "nature", name: "Nature", hue: 128, facts: [
+    "The tallest known living tree is a coast redwood named Hyperion, about 116 metres high.",
+    "Sea otters hold hands while they sleep so they do not drift apart. A floating group of them is called a raft.",
+    "A worker bee makes only about one-twelfth of a teaspoon of honey in her whole life.",
+    "Crows can recognise individual human faces, and they remember people who have threatened them.",
+    "Some bamboo species grow up to 91 centimetres in a single day.",
+    "Wombats produce cube-shaped droppings, the only animal known to do so.",
+    "The Sundarbans, shared by India and Bangladesh, is the largest mangrove forest on Earth and home to Bengal tigers that swim between islands.",
+    "Tardigrades survived exposure to the vacuum of space in a 2007 experiment.",
+    "Antarctica holds roughly 70 percent of the world's fresh water, locked up as ice.",
+    "A group of flamingos is called a flamboyance."
+  ]},
+  { id: "space", name: "Space", hue: 215, facts: [
+    "A teaspoon of neutron star material would weigh roughly a billion tonnes on Earth.",
+    "Astronaut footprints on the Moon can last millions of years, since there is no wind or water to erase them.",
+    "In August 2023, India's Chandrayaan-3 became the first mission to land near the Moon's south pole.",
+    "Olympus Mons on Mars is about 22 kilometres high, roughly two and a half times the height of Mount Everest.",
+    "Jupiter's Great Red Spot is a storm that has been observed for more than 150 years, and it has been shrinking.",
+    "A year on Mercury lasts only 88 Earth days.",
+    "Saturn is less dense than water. In a bathtub big enough to hold it, it would float.",
+    "The International Space Station circles Earth about every 90 minutes, so its crew sees around 16 sunrises a day.",
+    "Voyager 1 launched in 1977, entered interstellar space in 2012 and remains the most distant human-made object.",
+    "The observable universe is about 93 billion light years across, even though it is only about 13.8 billion years old."
+  ]},
+  { id: "tech", name: "Technology", hue: 48, facts: [
+    "The first computer bug was a real moth, found in a Harvard Mark II relay in 1947 and taped into the logbook.",
+    "The first website went online in 1991 at CERN, built by Tim Berners-Lee.",
+    "Ray Tomlinson sent the first networked email in 1971 and picked the @ symbol to separate the user from the machine.",
+    "The Apollo Guidance Computer that helped land astronauts on the Moon had about 4 KB of erasable memory.",
+    "UPI, India's payments system, passed 10 billion transactions in a single month in August 2023.",
+    "The first handheld mobile phone call was made in 1973 by Martin Cooper of Motorola.",
+    "The name Google is a play on googol, the number 1 followed by 100 zeros.",
+    "The word robot comes from the Czech robota, meaning forced labour, and first appeared in Karel Capek's 1920 play R.U.R.",
+    "India's first satellite, Aryabhata, was launched in 1975 and named after the 5th-century mathematician.",
+    "The QWERTY keyboard layout was designed by Christopher Latham Sholes in the 1870s for early typewriters."
+  ]}
+];
+
+const ANY = { id: "any", name: "Surprise me", hue: 220 };
+const ALL = [];
+const BY_ID = {};
+const CAT = {};
+CATS.forEach(c => {
+  CAT[c.id] = c;
+  c.facts.forEach((text, i) => {
+    const f = { id: c.id + "-" + String(i + 1).padStart(2, "0"), cat: c.id, text };
+    ALL.push(f); BY_ID[f.id] = f;
+  });
+});
+
+const KEY = "curio:v1";
+let state = { cat: "any", current: null, seen: [], saved: [], notes: [], work: { field: "", flavour: "any" } };
+let seen = new Set();
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    if (o && typeof o === "object") {
+      if (o.cat === "any" || CAT[o.cat]) state.cat = o.cat;
+      if (o.current && BY_ID[o.current]) state.current = o.current;
+      if (Array.isArray(o.seen)) state.seen = o.seen.filter(id => BY_ID[id]);
+      if (Array.isArray(o.notes)) state.notes = o.notes.filter(n => n && typeof n.id === "string" && typeof n.text === "string").slice(0, 200).map(n => ({ id: n.id, field: String(n.field || ""), heading: String(n.heading || ""), text: n.text }));
+      if (Array.isArray(o.saved)) state.saved = o.saved.filter(id => BY_ID[id] || state.notes.some(n => n.id === id));
+      if (o.work && typeof o.work === "object") {
+        if (typeof o.work.field === "string") state.work.field = o.work.field.slice(0, 80);
+        if (["any", "idea", "new"].includes(o.work.flavour)) state.work.flavour = o.work.flavour;
+      }
+    }
+  } catch (e) {}
+}
+function persist() {
+  state.seen = Array.from(seen);
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+const $ = s => document.querySelector(s);
+const catColor = id => (id === "any" ? 220 : CAT[id].hue);
+
+function pool() { return state.cat === "any" ? ALL : ALL.filter(f => f.cat === state.cat); }
+
+function nextFact() {
+  let p = pool();
+  let fresh = p.filter(f => !seen.has(f.id) && f.id !== state.current);
+  if (!fresh.length) {
+    p.forEach(f => seen.delete(f.id));
+    fresh = p.filter(f => f.id !== state.current);
+  }
+  const f = fresh[Math.floor(Math.random() * fresh.length)];
+  state.current = f.id;
+  seen.add(f.id);
+  persist();
+  renderAll(true);
+}
+
+function renderChips() {
+  const box = $("#cats");
+  box.innerHTML = "";
+  [ANY].concat(CATS).forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.setAttribute("aria-pressed", String(state.cat === c.id));
+    const d = document.createElement("span");
+    d.className = "dot";
+    d.style.setProperty("--h", c.hue);
+    if (c.id === "any") d.style.background = "var(--accent)";
+    const t = document.createElement("span");
+    t.textContent = c.name;
+    b.append(d, t);
+    b.addEventListener("click", () => {
+      if (state.cat === c.id) return;
+      state.cat = c.id;
+      nextFact();
+    });
+    box.appendChild(b);
+  });
+}
+
+function renderCard(animate) {
+  const f = BY_ID[state.current];
+  if (!f) return;
+  const c = CAT[f.cat];
+  $("#cardDot").style.setProperty("--h", c.hue);
+  $("#cardCat").textContent = c.name;
+  const el = $("#fact");
+  el.textContent = f.text;
+  if (animate) { el.classList.remove("fade"); void el.offsetWidth; el.classList.add("fade"); }
+  const isSaved = state.saved.includes(f.id);
+  $("#save").setAttribute("aria-pressed", String(isSaved));
+  $("#saveLabel").textContent = isSaved ? "Saved" : "Save";
+}
+
+function savedEntry(id) {
+  const f = BY_ID[id];
+  if (f) return { label: CAT[f.cat].name, hue: CAT[f.cat].hue, text: f.text };
+  const n = state.notes.find(x => x.id === id);
+  return n ? { label: n.field, hue: null, heading: n.heading, text: n.text } : null;
+}
+
+function renderSaved() {
+  $("#savedCount").textContent = "(" + state.saved.length + ")";
+  const ul = $("#savedList");
+  ul.innerHTML = "";
+  if (!state.saved.length) {
+    const li = document.createElement("li");
+    li.className = "empty";
+    li.textContent = "Nothing saved yet. Tap Save on a fact and it will show up here.";
+    ul.appendChild(li);
+    return;
+  }
+  state.saved.slice().reverse().forEach(id => {
+    const e = savedEntry(id);
+    if (!e) return;
+    const li = document.createElement("li");
+    li.className = "saved-item";
+    li.innerHTML = '<div class="top"><span class="dot"></span><span class="cn"></span><button class="rm" type="button">Remove</button></div><h3 class="sh" hidden></h3><p></p>';
+    const dot = li.querySelector(".dot");
+    if (e.hue === null) dot.style.background = "var(--accent)"; else dot.style.setProperty("--h", e.hue);
+    li.querySelector(".cn").textContent = e.label;
+    if (e.heading) { const h = li.querySelector(".sh"); h.hidden = false; h.textContent = e.heading; }
+    li.querySelector("p").textContent = e.text;
+    li.querySelector(".rm").addEventListener("click", () => {
+      state.saved = state.saved.filter(x => x !== id);
+      state.notes = state.notes.filter(n => n.id !== id);
+      persist(); renderAll(false);
+    });
+    ul.appendChild(li);
+  });
+}
+
+function renderAll(animate) {
+  renderChips();
+  renderCard(animate);
+  renderSaved();
+}
+
+function showTab(name) {
+  ["discover", "mind", "saved"].forEach(n => {
+    $("#" + n).hidden = n !== name;
+    $("#tab-" + n).setAttribute("aria-selected", String(n === name));
+  });
+}
+
+$("#tab-discover").addEventListener("click", () => showTab("discover"));
+$("#tab-mind").addEventListener("click", () => showTab("mind"));
+$("#tab-saved").addEventListener("click", () => showTab("saved"));
+$("#next").addEventListener("click", nextFact);
+$("#save").addEventListener("click", () => {
+  const id = state.current;
+  if (!id) return;
+  state.saved = state.saved.includes(id) ? state.saved.filter(x => x !== id) : state.saved.concat(id);
+  persist(); renderAll(false);
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" && !e.target.closest("button") && !$("#discover").hidden) nextFact();
+});
+
+load();
+seen = new Set(state.seen);
+const okCurrent = state.current && (state.cat === "any" || BY_ID[state.current].cat === state.cat);
+if (okCurrent) { seen.add(state.current); persist(); renderAll(false); } else { nextFact(); }
+
+/* ---------- Angle puzzles ---------- */
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const r5 = (a, b) => 5 * rnd(Math.ceil(a / 5), Math.floor(b / 5));
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+const deg = n => n + "°";
+const andList = arr => arr.length === 2 ? arr[0] + " and " + arr[1] : arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1];
+const labelsWithUnknown = (vals, u) => vals.map((v, i) => i === u ? "?" : deg(v));
+const givens = (vals, u) => vals.filter((_, i) => i !== u).map(deg);
+
+const GEN = {
+  tri3() {
+    const a = r5(30, 85), b = r5(30, 85), v = [a, b, 180 - a - b], u = rnd(0, 2), g = givens(v, u);
+    return { title: "Triangle", ans: v[u],
+      q: "Two angles of a triangle are " + g[0] + " and " + g[1] + ". Find the angle marked ?.",
+      hint: "The three angles of a triangle add up to 180°.",
+      why: "180° − " + g[0] + " − " + g[1] + " = " + deg(v[u]),
+      draw: { kind: "poly", shape: "tri", labels: labelsWithUnknown(v, u) } };
+  },
+  iso() {
+    if (rnd(0, 1)) {
+      const apex = 10 * rnd(2, 10), base = (180 - apex) / 2;
+      return { title: "Isosceles triangle", ans: base,
+        q: "An isosceles triangle has a top angle of " + deg(apex) + ". Find each base angle, marked ?.",
+        hint: "The two base angles are equal. Take the top angle from 180°, then halve what is left.",
+        why: "(180° − " + deg(apex) + ") ÷ 2 = " + deg(base),
+        draw: { kind: "poly", shape: "iso", labels: ["?", "?", deg(apex)] } };
+    }
+    const base = r5(30, 75), apex = 180 - 2 * base;
+    return { title: "Isosceles triangle", ans: apex,
+      q: "An isosceles triangle has two equal base angles of " + deg(base) + " each. Find the top angle, marked ?.",
+      hint: "Add the two base angles, then take that from 180°.",
+      why: "180° − " + deg(base) + " − " + deg(base) + " = " + deg(apex),
+      draw: { kind: "poly", shape: "iso", labels: [deg(base), deg(base), "?"] } };
+  },
+  ratio() {
+    const R = [[1, 2, 3], [1, 1, 2], [2, 3, 4], [1, 3, 5], [3, 4, 5], [2, 2, 5], [1, 4, 4], [1, 5, 6]];
+    const r = shuffle(R[rnd(0, R.length - 1)]), sum = r[0] + r[1] + r[2], x = 180 / sum, big = Math.max(r[0], r[1], r[2]);
+    return { title: "Triangle ratio", ans: big * x,
+      q: "The angles of a triangle are in the ratio " + r.join(" : ") + ". Find the largest angle.",
+      hint: "Add the parts of the ratio, then share 180° equally between them.",
+      why: "Parts: " + sum + ". 180° ÷ " + sum + " = " + deg(x) + ". " + big + " × " + deg(x) + " = " + deg(big * x),
+      draw: { kind: "poly", shape: "tri", labels: r.map(n => (n === 1 ? "" : n) + "x°") } };
+  },
+  ext() {
+    const a = r5(30, 85), c = r5(30, 85), e = a + c, atA = rnd(0, 1) === 1;
+    const g = atA ? a : c, ans = atA ? c : a;
+    return { title: "Exterior angle", ans,
+      q: "One side of a triangle is extended, making an exterior angle of " + deg(e) + ". One of the two opposite interior angles is " + deg(g) + ". Find the other, marked ?.",
+      hint: "An exterior angle equals the sum of the two opposite interior angles.",
+      why: deg(e) + " − " + deg(g) + " = " + deg(ans),
+      draw: { kind: "ext", labels: [atA ? deg(g) : "?", atA ? "?" : deg(g), deg(e)] } };
+  },
+  line3() {
+    const a = r5(30, 75), b = r5(30, 75), v = [a, b, 180 - a - b], u = rnd(0, 2), g = givens(v, u);
+    return { title: "Straight line", ans: v[u],
+      q: "Three angles sit together on a straight line. Two of them are " + andList(g) + ". Find the angle marked ?.",
+      hint: "Angles on a straight line add up to 180°.",
+      why: "180° − " + g[0] + " − " + g[1] + " = " + deg(v[u]),
+      draw: { kind: "rays", full: false, angs: v, labels: labelsWithUnknown(v, u) } };
+  },
+  point() {
+    let v, s;
+    do { v = [r5(45, 135), r5(45, 135), r5(45, 135)]; s = v[0] + v[1] + v[2]; } while (360 - s < 45 || 360 - s > 135);
+    v.push(360 - s);
+    const u = rnd(0, 3), g = givens(v, u);
+    return { title: "Around a point", ans: v[u],
+      q: "Four angles meet at a point. Three of them are " + andList(g) + ". Find the angle marked ?.",
+      hint: "Angles around a point add up to 360°.",
+      why: "360° − " + g[0] + " − " + g[1] + " − " + g[2] + " = " + deg(v[u]),
+      draw: { kind: "rays", full: true, angs: v, labels: labelsWithUnknown(v, u) } };
+  },
+  quad() {
+    let v, s;
+    do { v = [r5(70, 110), r5(70, 110), r5(70, 110)]; s = v[0] + v[1] + v[2]; } while (360 - s < 30);
+    v.push(360 - s);
+    const u = rnd(0, 3), g = givens(v, u);
+    return { title: "Quadrilateral", ans: v[u],
+      q: "Three angles of a quadrilateral are " + andList(g) + ". Find the fourth angle, marked ?.",
+      hint: "The four angles of a quadrilateral add up to 360°.",
+      why: "360° − " + g[0] + " − " + g[1] + " − " + g[2] + " = " + deg(v[u]),
+      draw: { kind: "poly", shape: "quad", labels: labelsWithUnknown(v, u) } };
+  },
+  par() {
+    const a = r5(50, 80);
+    const val = q => (q === "NE" || q === "SW") ? a : 180 - a;
+    const REL = [
+      { g: "NE", k: "NE", rel: "corresponding", eq: true }, { g: "SW", k: "SW", rel: "corresponding", eq: true },
+      { g: "NW", k: "NW", rel: "corresponding", eq: true }, { g: "SE", k: "SE", rel: "corresponding", eq: true },
+      { g: "SW", k: "NE", rel: "alternate", eq: true }, { g: "SE", k: "NW", rel: "alternate", eq: true },
+      { g: "SW", k: "NW", rel: "co-interior", eq: false }, { g: "SE", k: "NE", rel: "co-interior", eq: false }
+    ];
+    const R = REL[rnd(0, REL.length - 1)], swap = rnd(0, 1) === 1;
+    const gq = swap ? R.k : R.g, aq = swap ? R.g : R.k;
+    const gAt = swap ? "low" : "up", aAt = swap ? "up" : "low";
+    const gv = val(gq), ans = val(aq);
+    return { title: "Parallel lines", ans,
+      q: "Two parallel lines are cut by a straight line. One angle is " + deg(gv) + ". Find the angle marked ?.",
+      hint: "Look for a pair of " + R.rel + " angles. " + (R.eq ? "They are equal." : "They add up to 180°."),
+      why: R.eq ? "Equal angles: " + deg(ans) : "180° − " + deg(gv) + " = " + deg(ans),
+      draw: { kind: "par", theta: a, marks: [{ at: gAt, q: gq, text: deg(gv) }, { at: aAt, q: aq, text: "?" }] } };
+  }
+};
+
+const SHAPES = {
+  tri: [[25, 104], [215, 104], [150, 16]],
+  iso: [[30, 104], [210, 104], [120, 14]],
+  quad: [[35, 104], [215, 104], [190, 20], [60, 30]]
+};
+
+function lab(x, y, s) {
+  return '<text class="dg-t' + (s === "?" ? " dg-q" : "") + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" dy=".35em" text-anchor="middle">' + s + "</text>";
+}
+function inward(pts, labels) {
+  const n = pts.length;
+  return pts.map((p, i) => {
+    if (!labels[i]) return "";
+    const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n];
+    const u1 = [a[0] - p[0], a[1] - p[1]], u2 = [b[0] - p[0], b[1] - p[1]];
+    const l1 = Math.hypot(u1[0], u1[1]), l2 = Math.hypot(u2[0], u2[1]);
+    u1[0] /= l1; u1[1] /= l1; u2[0] /= l2; u2[1] /= l2;
+    let bx = u1[0] + u2[0], by = u1[1] + u2[1];
+    const bl = Math.hypot(bx, by); bx /= bl; by /= bl;
+    const theta = Math.acos(Math.max(-1, Math.min(1, u1[0] * u2[0] + u1[1] * u2[1])));
+    const d = Math.min(Math.max(14 / Math.sin(theta / 2), 26), 46);
+    return lab(p[0] + bx * d, p[1] + by * d, labels[i]);
+  }).join("");
+}
+function svgOpen(vb) { return '<svg class="dg-svg" viewBox="' + vb + '" role="img" aria-label="Angle diagram, not to scale">'; }
+const polyPts = pts => pts.map(p => p.join(",")).join(" ");
+
+function diagram(d) {
+  if (!d) return "";
+  if (d.kind === "poly") {
+    const pts = SHAPES[d.shape];
+    return svgOpen("0 0 240 120") + '<polygon class="dg" points="' + polyPts(pts) + '"/>' + inward(pts, d.labels) + "</svg>";
+  }
+  if (d.kind === "ext") {
+    const A = [30, 104], B = [150, 104], C = [95, 28], D = [225, 104];
+    const bc = [C[0] - B[0], C[1] - B[1]], bn = Math.hypot(bc[0], bc[1]);
+    let bx = 1 + bc[0] / bn, by = bc[1] / bn; const bl = Math.hypot(bx, by); bx /= bl; by /= bl;
+    return svgOpen("0 0 240 120") +
+      '<polygon class="dg" points="' + polyPts([A, B, C]) + '"/>' +
+      '<line class="dg dash" x1="' + B[0] + '" y1="' + B[1] + '" x2="' + D[0] + '" y2="' + D[1] + '"/>' +
+      inward([A, B, C], [d.labels[0], "", d.labels[1]]) + lab(B[0] + bx * 36, B[1] + by * 36, d.labels[2]) + "</svg>";
+  }
+  if (d.kind === "rays") {
+    const full = d.full, cx = 130, cy = full ? 100 : 108, R = full ? 84 : 92, r = full ? 50 : 56;
+    const pt = (phi, rad) => [cx + rad * Math.cos(phi * Math.PI / 180), cy - rad * Math.sin(phi * Math.PI / 180)];
+    let s = svgOpen(full ? "0 0 260 200" : "0 0 260 130"), phi = full ? 20 : 0;
+    if (!full) s += '<line class="dg" x1="' + (cx - R) + '" y1="' + cy + '" x2="' + (cx + R) + '" y2="' + cy + '"/>';
+    d.angs.forEach((a, i) => {
+      if (full || i > 0) { const p = pt(phi, R); s += '<line class="dg" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>'; }
+      const m = pt(phi + a / 2, r);
+      s += lab(m[0], m[1], d.labels[i]);
+      phi += a;
+    });
+    return s + "</svg>";
+  }
+  if (d.kind === "par") {
+    const th = d.theta * Math.PI / 180, t = Math.tan(th), x2 = 140, y2 = 35, y1 = 85, x1 = x2 - 50 / t;
+    const mid = { NE: d.theta / 2, NW: 90 + d.theta / 2, SW: 180 + d.theta / 2, SE: 270 + d.theta / 2 };
+    let s = svgOpen("0 0 260 120") +
+      '<line class="dg" x1="20" y1="' + y2 + '" x2="240" y2="' + y2 + '"/>' +
+      '<line class="dg" x1="20" y1="' + y1 + '" x2="240" y2="' + y1 + '"/>' +
+      '<line class="dg" x1="' + (x2 - 80 / t).toFixed(1) + '" y1="115" x2="' + (x2 + 30 / t).toFixed(1) + '" y2="5"/>' +
+      '<text class="dg-t" x="244" y="' + y2 + '" dy=".35em" text-anchor="end">›</text>' +
+      '<text class="dg-t" x="244" y="' + y1 + '" dy=".35em" text-anchor="end">›</text>';
+    d.marks.forEach(m => {
+      const c = m.at === "up" ? [x2, y2] : [x1, y1], phi = mid[m.q] * Math.PI / 180;
+      s += lab(c[0] + 28 * Math.cos(phi), c[1] - 28 * Math.sin(phi), m.text);
+    });
+    return s + "</svg>";
+  }
+  return "";
+}
+
+let mm = null, lastKey = null;
+
+function mmFeedback(text, kind) {
+  const fb = $("#mmFb");
+  fb.textContent = text;
+  fb.className = "feedback" + (kind ? " " + kind : "");
+}
+
+function renderMath() {
+  $("#mmTopic").textContent = mm.title;
+  $("#mmQ").textContent = mm.q;
+  $("#mmDiagram").innerHTML = diagram(mm.draw);
+  $("#mmUnit").textContent = "°";
+  $("#mmAns").disabled = mm.done;
+  $("#mmCheck").disabled = mm.done;
+  $("#mmShow").disabled = mm.done;
+  $("#mmHint").disabled = mm.done;
+  $("#mmNext").className = "btn" + (mm.done ? " primary" : "");
+}
+
+function newProblem(initial, focus) {
+  const ks = Object.keys(GEN);
+  let k = initial ? "tri3" : ks[rnd(0, ks.length - 1)];
+  if (!initial) { let n = 0; while (k === lastKey && n++ < 20) k = ks[rnd(0, ks.length - 1)]; }
+  lastKey = k;
+  mm = GEN[k]();
+  mm.first = true;
+  mm.done = false;
+  $("#mmAns").value = "";
+  mmFeedback("", "");
+  renderMath();
+  if (focus !== false && !initial) $("#mmAns").focus();
+}
+
+$("#mmForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!mm || mm.done) return;
+  const raw = $("#mmAns").value.trim();
+  if (!/^-?\d+$/.test(raw)) { mmFeedback("Type a whole number.", "warn"); return; }
+  if (parseInt(raw, 10) === mm.ans) {
+    mm.done = true;
+    mmFeedback("Correct. " + mm.why, "ok");
+    renderMath();
+    $("#mmNext").focus();
+  } else {
+    mmFeedback("Not quite. Take a breath and try again, or ask for a hint.", "warn");
+    $("#mmAns").select();
+  }
+});
+
+$("#mmHint").addEventListener("click", () => { if (mm && !mm.done) mmFeedback("Hint: " + mm.hint, ""); });
+$("#mmShow").addEventListener("click", () => {
+  if (!mm || mm.done) return;
+  mm.done = true;
+  mmFeedback("Answer: " + deg(mm.ans) + ". " + mm.why, "");
+  renderMath();
+  $("#mmNext").focus();
+});
+$("#mmNext").addEventListener("click", () => newProblem(false, true));
+
+newProblem(true);
+
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>
