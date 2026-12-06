@@ -1,6 +1,6 @@
 /* Curio service worker: keeps the app working offline.
    Change CACHE (for example to "curio-v2") whenever you replace the files. */
-const CACHE = "curio-v1";
+const CACHE = "curio-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

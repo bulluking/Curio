@@ -70,8 +70,8 @@
   h1 { font-family: var(--font-display); font-size: 2rem; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
   .tagline { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
 
-  .tabs { display: inline-flex; align-self: flex-start; max-width: 100%; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
-  .tab { border: 0; background: transparent; padding: 8px 14px; border-radius: 999px; font-weight: 500; color: var(--muted); }
+  .tabs { display: flex; align-self: stretch; max-width: 100%; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+  .tab { flex: 1 1 auto; text-align: center; white-space: nowrap; border: 0; background: transparent; padding: 8px 6px; font-size: 0.9rem; border-radius: 999px; font-weight: 500; color: var(--muted); }
   .tab[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); }
 
   .cats { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -135,6 +135,35 @@
   @media (prefers-reduced-motion: reduce) { .wk-fact.fade { animation: none; } }
   .dig { margin: 0; color: var(--muted); font-size: 0.9rem; }
   .saved-item .sh { font-family: var(--font-display); font-size: 1rem; margin: 0; }
+  /* Puzzles */
+  @media (min-width: 560px) { .tabs { align-self: flex-start; } .tab { flex: 0 0 auto; padding: 8px 16px; } }
+  :root { --warn-soft: #FBE7D6; --pz-l: 86%; --pz-s: 60%; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --warn-soft: #3B2A1E; --pz-l: 28%; --pz-s: 38%; } }
+  :root[data-theme="dark"] { --warn-soft: #3B2A1E; --pz-l: 28%; --pz-s: 38%; }
+  .pz-lead { margin: 0; color: var(--muted); }
+  .pz-stack { display: flex; flex-direction: column; gap: 14px; }
+  .sd-grid { display: grid; grid-template-columns: repeat(6, 1fr); width: min(100%, 360px); aspect-ratio: 1 / 1; border: 2px solid var(--fg); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .sd-cell { min-width: 0; padding: 0; border: 0; border-radius: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; font: 600 1.45rem var(--font-display); color: var(--accent); }
+  .sd-cell.bR { border-right: 2px solid var(--fg); }
+  .sd-cell.bB { border-bottom: 2px solid var(--fg); }
+  .sd-cell.lastC { border-right: 0; }
+  .sd-cell.lastR { border-bottom: 0; }
+  .sd-cell.given { background: var(--bg); color: var(--fg); font-weight: 700; }
+  .sd-cell.peer, .sd-cell.same { background: var(--accent-soft); }
+  .sd-cell.bad { background: var(--warn-soft); }
+  .sd-cell.sel { background: var(--accent); color: var(--accent-fg); }
+  .sd-cell:focus-visible, .ws-cell:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .sd-pad { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: min(100%, 360px); }
+  .sd-pad button { min-width: 0; padding: 11px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font: 600 1.1rem var(--font-display); }
+  .sd-pad .er { font-size: 0.78rem; font-family: var(--font-body); }
+  .ws-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; width: min(100%, 360px); }
+  .ws-cell { min-width: 0; aspect-ratio: 1 / 1; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: 600 1.1rem var(--font-display); color: var(--fg); }
+  .ws-cell.found { background: hsl(var(--h, 220) var(--pz-s) var(--pz-l)); border-color: transparent; }
+  .ws-cell.start { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  .ws-cell.hint { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .wlist { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .wlist li { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; }
+  .wlist li.done { color: var(--muted); text-decoration: line-through; background: hsl(var(--h, 220) var(--pz-s) var(--pz-l)); border-color: transparent; }
 </style>
 
 </head>
@@ -150,6 +179,7 @@
   <div class="tabs" role="tablist" aria-label="Views">
     <button class="tab" role="tab" id="tab-discover" aria-selected="true" aria-controls="discover">Discover</button>
     <button class="tab" role="tab" id="tab-mind" aria-selected="false" aria-controls="mind">Angles</button>
+    <button class="tab" role="tab" id="tab-puzzles" aria-selected="false" aria-controls="puzzles">Puzzles</button>
     <button class="tab" role="tab" id="tab-saved" aria-selected="false" aria-controls="saved">Saved<span id="savedCount" hidden></span></button>
   </div>
 
@@ -194,6 +224,29 @@
       </div>
     </article>
     <p class="note">No timer. Work it out in your head, then check. Diagrams are not drawn to scale.</p>
+  </section>
+
+  <section id="puzzles" role="tabpanel" aria-labelledby="tab-puzzles" hidden style="display:flex;flex-direction:column;gap:20px">
+    <div class="cats" id="pzKinds" role="group" aria-label="Choose a puzzle"></div>
+    <article class="card">
+      <div class="meta"><span id="pzTitle"></span></div>
+      <p class="pz-lead" id="pzLead"></p>
+      <div class="pz-stack" id="pzSd">
+        <div class="sd-grid" id="sdGrid" role="group" aria-label="Number grid"></div>
+        <div class="sd-pad" id="sdPad" role="group" aria-label="Numbers"></div>
+      </div>
+      <div class="pz-stack" id="pzWs" hidden>
+        <div class="ws-grid" id="wsGrid" role="group" aria-label="Letter grid"></div>
+        <ul class="wlist" id="wsList"></ul>
+      </div>
+      <p class="feedback" id="pzMsg" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn" id="pzHint" type="button">Give me a hint</button>
+        <button class="btn" id="pzCheck" type="button">Check gently</button>
+        <button class="btn" id="pzNew" type="button">New puzzle</button>
+      </div>
+    </article>
+    <p class="note">No clock, no score. Come back whenever you like. Your place is kept on this phone.</p>
   </section>
 
   <section id="saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
@@ -303,7 +356,7 @@ CATS.forEach(c => {
 });
 
 const KEY = "curio:v1";
-let state = { cat: "any", current: null, seen: [], saved: [], notes: [], work: { field: "", flavour: "any" } };
+let state = { cat: "any", current: null, seen: [], saved: [], notes: [], work: { field: "", flavour: "any" }, pz: null };
 let seen = new Set();
 
 function load() {
@@ -321,6 +374,7 @@ function load() {
         if (typeof o.work.field === "string") state.work.field = o.work.field.slice(0, 80);
         if (["any", "idea", "new"].includes(o.work.flavour)) state.work.flavour = o.work.flavour;
       }
+      if (o.pz && typeof o.pz === "object") state.pz = o.pz;
     }
   } catch (e) {}
 }
@@ -431,7 +485,7 @@ function renderAll(animate) {
 }
 
 function showTab(name) {
-  ["discover", "mind", "saved"].forEach(n => {
+  ["discover", "mind", "puzzles", "saved"].forEach(n => {
     $("#" + n).hidden = n !== name;
     $("#tab-" + n).setAttribute("aria-selected", String(n === name));
   });
@@ -439,6 +493,7 @@ function showTab(name) {
 
 $("#tab-discover").addEventListener("click", () => showTab("discover"));
 $("#tab-mind").addEventListener("click", () => showTab("mind"));
+$("#tab-puzzles").addEventListener("click", () => showTab("puzzles"));
 $("#tab-saved").addEventListener("click", () => showTab("saved"));
 $("#next").addEventListener("click", nextFact);
 $("#save").addEventListener("click", () => {
@@ -694,6 +749,370 @@ $("#mmShow").addEventListener("click", () => {
 $("#mmNext").addEventListener("click", () => newProblem(false, true));
 
 newProblem(true);
+
+/* ---------- Quiet puzzles ---------- */
+const WS_N = 8;
+const WS_WORDS = ["BREATHE", "QUIET", "MORNING", "SLOW", "TEA", "LIGHT", "CALM", "STILL", "DRIFT", "MOSS", "RAIN", "LEAF", "SOFT", "WARM", "DAWN", "PEACE", "BREEZE", "RIVER", "STONE", "HUSH", "WAVE", "GENTLE", "REST", "BLOOM", "TIDE", "MIST"];
+const WS_HUES = [28, 175, 268, 345, 128, 215];
+const PZ_KINDS = { sd: "Number grid", ws: "Word search" };
+const PZ_LEAD = {
+  sd: "Fill every row, column and 2 by 3 box with the numbers 1 to 6. There is no clock, so take your time.",
+  ws: "Find the hidden words. They run across, down or diagonally. Tap the first letter, then the last."
+};
+
+function sdUsed(grid, i) {
+  const r = Math.floor(i / 6), c = i % 6, used = new Set();
+  for (let k = 0; k < 6; k++) { used.add(grid[r * 6 + k]); used.add(grid[k * 6 + c]); }
+  const br = r - (r % 2), bc = c - (c % 3);
+  for (let dr = 0; dr < 2; dr++) for (let dc = 0; dc < 3; dc++) used.add(grid[(br + dr) * 6 + bc + dc]);
+  return used;
+}
+function sdCands(grid, i) {
+  const u = sdUsed(grid, i), out = [];
+  for (let v = 1; v <= 6; v++) if (!u.has(v)) out.push(v);
+  return out;
+}
+function sdSolveCount(start, limit) {
+  const grid = start.slice();
+  let count = 0;
+  (function rec() {
+    if (count >= limit) return;
+    let best = -1, bc = null;
+    for (let i = 0; i < 36; i++) {
+      if (grid[i]) continue;
+      const cs = sdCands(grid, i);
+      if (!cs.length) return;
+      if (!bc || cs.length < bc.length) { best = i; bc = cs; if (cs.length === 1) break; }
+    }
+    if (best < 0) { count++; return; }
+    for (const v of bc) { grid[best] = v; rec(); if (count >= limit) break; }
+    grid[best] = 0;
+  })();
+  return count;
+}
+function sdFill() {
+  const grid = new Array(36).fill(0);
+  (function rec() {
+    let best = -1, bc = null;
+    for (let i = 0; i < 36; i++) {
+      if (grid[i]) continue;
+      const cs = sdCands(grid, i);
+      if (!cs.length) return false;
+      if (!bc || cs.length < bc.length) { best = i; bc = cs; }
+    }
+    if (best < 0) return true;
+    for (const v of shuffle(bc)) { grid[best] = v; if (rec()) return true; }
+    grid[best] = 0;
+    return false;
+  })();
+  return grid;
+}
+function sdGenerate() {
+  const sol = sdFill(), puz = sol.slice(), order = shuffle(Array.from({ length: 36 }, (_, i) => i));
+  let givens = 36;
+  for (const i of order) {
+    if (givens <= 21) break;
+    const keep = puz[i];
+    puz[i] = 0;
+    if (sdSolveCount(puz, 2) === 1) givens--; else puz[i] = keep;
+  }
+  return { puz: puz, sol: sol, cur: puz.slice() };
+}
+function sdValid(o) {
+  if (!o || !Array.isArray(o.puz) || !Array.isArray(o.sol) || !Array.isArray(o.cur)) return false;
+  if (o.puz.length !== 36 || o.sol.length !== 36 || o.cur.length !== 36) return false;
+  const ok = a => a.every(v => Number.isInteger(v) && v >= 0 && v <= 6);
+  if (!ok(o.puz) || !ok(o.sol) || !ok(o.cur) || o.sol.some(v => v === 0)) return false;
+  for (let i = 0; i < 36; i++) {
+    if (o.puz[i] && o.puz[i] !== o.sol[i]) return false;
+    const g = o.sol.slice(); g[i] = 0;
+    if (sdUsed(g, i).has(o.sol[i])) return false;
+  }
+  return true;
+}
+
+function wsGenerate() {
+  const DIRS = [[0, 1], [1, 0], [1, 1]];
+  for (let attempt = 0; attempt < 300; attempt++) {
+    const grid = new Array(WS_N * WS_N).fill("");
+    const picks = shuffle(WS_WORDS).slice(0, 6);
+    const order = picks.slice().sort((a, b) => b.length - a.length);
+    const placed = {};
+    let ok = true;
+    for (const w of order) {
+      let done = false;
+      for (let t = 0; t < 120 && !done; t++) {
+        const d = DIRS[rnd(0, 2)];
+        const r = rnd(0, WS_N - 1 - d[0] * (w.length - 1)), c = rnd(0, WS_N - 1 - d[1] * (w.length - 1));
+        let fits = true;
+        for (let k = 0; k < w.length; k++) {
+          const ch = grid[(r + d[0] * k) * WS_N + c + d[1] * k];
+          if (ch && ch !== w[k]) { fits = false; break; }
+        }
+        if (!fits) continue;
+        for (let k = 0; k < w.length; k++) grid[(r + d[0] * k) * WS_N + c + d[1] * k] = w[k];
+        placed[w] = { w: w, r: r, c: c, dr: d[0], dc: d[1] };
+        done = true;
+      }
+      if (!done) { ok = false; break; }
+    }
+    if (!ok) continue;
+    const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    for (let i = 0; i < grid.length; i++) if (!grid[i]) grid[i] = A[rnd(0, 25)];
+    return { grid: grid, words: picks.map(w => placed[w]), found: [] };
+  }
+  return null;
+}
+function wsValid(o) {
+  if (!o || !Array.isArray(o.grid) || o.grid.length !== WS_N * WS_N || !o.grid.every(c => typeof c === "string" && /^[A-Z]$/.test(c))) return false;
+  if (!Array.isArray(o.words) || o.words.length < 3 || !Array.isArray(o.found)) return false;
+  for (const w of o.words) {
+    if (!w || typeof w.w !== "string" || !/^[A-Z]{3,8}$/.test(w.w)) return false;
+    if (![w.r, w.c, w.dr, w.dc].every(Number.isInteger)) return false;
+    for (let k = 0; k < w.w.length; k++) {
+      const rr = w.r + w.dr * k, cc = w.c + w.dc * k;
+      if (rr < 0 || cc < 0 || rr >= WS_N || cc >= WS_N || o.grid[rr * WS_N + cc] !== w.w[k]) return false;
+    }
+  }
+  for (const f of o.found) {
+    if (!f || !o.words.some(w => w.w === f.w) || !Array.isArray(f.cells) || !f.cells.every(i => Number.isInteger(i) && i >= 0 && i < WS_N * WS_N) || !Number.isInteger(f.hue)) return false;
+  }
+  return true;
+}
+
+/* puzzle screen */
+let PZ = null, sdSel = null, sdBad = new Set(), wsStart = null, wsHintCell = null, pzNewTimer = null;
+
+function pzSay(text, kind) {
+  const m = $("#pzMsg");
+  m.textContent = text || "";
+  m.className = "feedback" + (kind ? " " + kind : "");
+}
+function sdSolved() { return PZ.sd.cur.every((v, i) => v === PZ.sd.sol[i]); }
+
+function sdBuild() {
+  const g = $("#sdGrid");
+  g.innerHTML = "";
+  for (let i = 0; i < 36; i++) {
+    const r = Math.floor(i / 6), c = i % 6;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "sd-cell" + (c === 2 ? " bR" : "") + (c === 5 ? " lastC" : "") + (r === 1 || r === 3 ? " bB" : "") + (r === 5 ? " lastR" : "");
+    b.addEventListener("click", () => { sdSel = i; sdRender(); });
+    g.appendChild(b);
+  }
+  const pad = $("#sdPad");
+  pad.innerHTML = "";
+  for (let v = 1; v <= 6; v++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = String(v);
+    b.setAttribute("aria-label", "Put " + v);
+    b.addEventListener("click", () => sdSet(v));
+    pad.appendChild(b);
+  }
+  const er = document.createElement("button");
+  er.type = "button";
+  er.className = "er";
+  er.textContent = "Erase";
+  er.addEventListener("click", () => sdSet(0));
+  pad.appendChild(er);
+}
+function sdRender() {
+  const sd = PZ.sd, cells = $("#sdGrid").children;
+  const sv = sdSel === null ? 0 : sd.cur[sdSel];
+  for (let i = 0; i < 36; i++) {
+    const el = cells[i], r = Math.floor(i / 6), c = i % 6;
+    let peer = false;
+    if (sdSel !== null && i !== sdSel) {
+      const sr = Math.floor(sdSel / 6), sc = sdSel % 6;
+      peer = sr === r || sc === c || (Math.floor(sr / 2) === Math.floor(r / 2) && Math.floor(sc / 3) === Math.floor(c / 3));
+    }
+    el.textContent = sd.cur[i] ? String(sd.cur[i]) : "";
+    el.classList.toggle("given", !!sd.puz[i]);
+    el.classList.toggle("sel", i === sdSel);
+    el.classList.toggle("peer", peer);
+    el.classList.toggle("same", !!sv && sd.cur[i] === sv && i !== sdSel);
+    el.classList.toggle("bad", sdBad.has(i));
+    el.setAttribute("aria-label", "Row " + (r + 1) + ", column " + (c + 1) + ", " + (sd.cur[i] ? sd.cur[i] : "empty") + (sd.puz[i] ? ", given" : ""));
+  }
+}
+function sdSet(v) {
+  if (sdSel === null) { pzSay("Tap a square first.", ""); return; }
+  if (PZ.sd.puz[sdSel]) { pzSay("That one is already given.", ""); return; }
+  PZ.sd.cur[sdSel] = v;
+  sdBad.clear();
+  persist(); sdRender();
+  if (sdSolved()) pzSay("Beautifully done. Take a slow breath.", "ok"); else pzSay("", "");
+}
+function sdCheck() {
+  const sd = PZ.sd;
+  sdBad = new Set();
+  sd.cur.forEach((v, i) => { if (v && v !== sd.sol[i]) sdBad.add(i); });
+  sdRender();
+  if (sdBad.size) pzSay("A few numbers do not fit yet. They are softly highlighted.", "warn");
+  else if (sdSolved()) pzSay("Beautifully done. Take a slow breath.", "ok");
+  else pzSay("Everything you have placed fits so far.", "ok");
+}
+function sdHint() {
+  const sd = PZ.sd;
+  let t = null;
+  if (sdSel !== null && !sd.puz[sdSel] && sd.cur[sdSel] !== sd.sol[sdSel]) t = sdSel;
+  else {
+    const open = [];
+    sd.cur.forEach((v, i) => { if (v !== sd.sol[i]) open.push(i); });
+    if (!open.length) { pzSay("Nothing left to hint. All done.", "ok"); return; }
+    t = open[rnd(0, open.length - 1)];
+  }
+  sd.cur[t] = sd.sol[t];
+  sdSel = t;
+  sdBad.clear();
+  persist(); sdRender();
+  pzSay(sdSolved() ? "Beautifully done. Take a slow breath." : "Here is one for you.", sdSolved() ? "ok" : "");
+}
+
+function wsBuild() {
+  const g = $("#wsGrid");
+  g.innerHTML = "";
+  for (let i = 0; i < WS_N * WS_N; i++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ws-cell";
+    b.addEventListener("click", () => wsTap(i));
+    g.appendChild(b);
+  }
+}
+function wsRender() {
+  const ws = PZ.ws, cells = $("#wsGrid").children, hueOf = {};
+  ws.found.forEach(f => f.cells.forEach(i => { hueOf[i] = f.hue; }));
+  for (let i = 0; i < ws.grid.length; i++) {
+    const el = cells[i];
+    el.textContent = ws.grid[i];
+    el.classList.toggle("start", i === wsStart);
+    el.classList.toggle("hint", i === wsHintCell);
+    if (hueOf[i] !== undefined) { el.classList.add("found"); el.style.setProperty("--h", hueOf[i]); }
+    else { el.classList.remove("found"); el.style.removeProperty("--h"); }
+    el.setAttribute("aria-label", "Row " + (Math.floor(i / WS_N) + 1) + ", column " + (i % WS_N + 1) + ", letter " + ws.grid[i]);
+  }
+  const ul = $("#wsList");
+  ul.innerHTML = "";
+  ws.words.forEach(w => {
+    const f = ws.found.find(x => x.w === w.w);
+    const li = document.createElement("li");
+    if (f) { li.className = "done"; li.style.setProperty("--h", f.hue); }
+    li.textContent = w.w;
+    ul.appendChild(li);
+  });
+}
+function wsTap(i) {
+  const ws = PZ.ws;
+  wsHintCell = null;
+  if (wsStart === null) { wsStart = i; pzSay("", ""); wsRender(); return; }
+  if (wsStart === i) { wsStart = null; wsRender(); return; }
+  const r1 = Math.floor(wsStart / WS_N), c1 = wsStart % WS_N, r2 = Math.floor(i / WS_N), c2 = i % WS_N;
+  const dr = r2 - r1, dc = c2 - c1;
+  if (!(dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc))) {
+    wsStart = i;
+    pzSay("Words run in a straight line: across, down or diagonal.", "");
+    wsRender();
+    return;
+  }
+  const len = Math.max(Math.abs(dr), Math.abs(dc)) + 1, sr = Math.sign(dr), sc = Math.sign(dc);
+  const idxs = [];
+  let letters = "";
+  for (let k = 0; k < len; k++) {
+    const idx = (r1 + sr * k) * WS_N + c1 + sc * k;
+    idxs.push(idx);
+    letters += ws.grid[idx];
+  }
+  const rev = letters.split("").reverse().join("");
+  const hit = ws.words.find(w => !ws.found.some(f => f.w === w.w) && (w.w === letters || w.w === rev));
+  wsStart = null;
+  if (hit) {
+    ws.found.push({ w: hit.w, cells: idxs, hue: WS_HUES[ws.found.length % WS_HUES.length] });
+    persist();
+    pzSay(ws.found.length === ws.words.length ? "Every word found. Lovely. Breathe out." : "Found " + hit.w + ".", "ok");
+  } else {
+    pzSay("That is not one of the words. Try another.", "");
+  }
+  wsRender();
+}
+function wsHint() {
+  const ws = PZ.ws;
+  const w = ws.words.find(x => !ws.found.some(f => f.w === x.w));
+  if (!w) { pzSay("All the words are found.", "ok"); return; }
+  wsStart = null;
+  wsHintCell = w.r * WS_N + w.c;
+  pzSay("One word starts at the outlined letter.", "");
+  wsRender();
+}
+
+function pzRenderKinds() {
+  const box = $("#pzKinds");
+  box.innerHTML = "";
+  Object.keys(PZ_KINDS).forEach(k => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.setAttribute("aria-pressed", String(PZ.kind === k));
+    b.textContent = PZ_KINDS[k];
+    b.addEventListener("click", () => {
+      if (PZ.kind === k) return;
+      PZ.kind = k; persist(); pzSay("", ""); pzShow();
+    });
+    box.appendChild(b);
+  });
+}
+function pzShow() {
+  const sd = PZ.kind === "sd";
+  $("#pzSd").hidden = !sd;
+  $("#pzWs").hidden = sd;
+  $("#pzCheck").hidden = !sd;
+  $("#pzTitle").textContent = PZ_KINDS[PZ.kind];
+  $("#pzLead").textContent = PZ_LEAD[PZ.kind];
+  pzRenderKinds();
+  if (sd) sdRender(); else wsRender();
+}
+
+$("#pzHint").addEventListener("click", () => { if (PZ.kind === "sd") sdHint(); else wsHint(); });
+$("#pzCheck").addEventListener("click", sdCheck);
+$("#pzNew").addEventListener("click", () => {
+  const b = $("#pzNew");
+  const sd = PZ.kind === "sd";
+  const started = sd ? PZ.sd.cur.some((v, i) => v && !PZ.sd.puz[i]) : PZ.ws.found.length > 0;
+  const finished = sd ? sdSolved() : PZ.ws.found.length === PZ.ws.words.length;
+  if (started && !finished && !pzNewTimer) {
+    b.textContent = "Tap again to start a new one";
+    pzNewTimer = setTimeout(() => { b.textContent = "New puzzle"; pzNewTimer = null; }, 4000);
+    return;
+  }
+  if (pzNewTimer) { clearTimeout(pzNewTimer); pzNewTimer = null; }
+  b.textContent = "New puzzle";
+  if (sd) { PZ.sd = sdGenerate(); sdSel = null; sdBad = new Set(); }
+  else { let w = null; while (!w) w = wsGenerate(); PZ.ws = w; wsStart = null; wsHintCell = null; }
+  persist(); pzSay("", ""); pzShow();
+});
+document.addEventListener("keydown", e => {
+  if (!PZ || $("#puzzles").hidden || PZ.kind !== "sd" || sdSel === null) return;
+  if (e.target && e.target.tagName === "INPUT") return;
+  if (e.key >= "1" && e.key <= "6") { sdSet(Number(e.key)); e.preventDefault(); }
+  else if (e.key === "Backspace" || e.key === "Delete" || e.key === "0") { sdSet(0); e.preventDefault(); }
+  else if (e.key.indexOf("Arrow") === 0) {
+    const r = Math.floor(sdSel / 6), c = sdSel % 6;
+    const nr = Math.max(0, Math.min(5, r + (e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0)));
+    const nc = Math.max(0, Math.min(5, c + (e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0)));
+    sdSel = nr * 6 + nc; sdRender(); e.preventDefault();
+  }
+});
+
+(function pzInit() {
+  const raw = state.pz && typeof state.pz === "object" ? state.pz : {};
+  PZ = { kind: raw.kind === "ws" ? "ws" : "sd", sd: sdValid(raw.sd) ? raw.sd : sdGenerate(), ws: wsValid(raw.ws) ? raw.ws : null };
+  while (!PZ.ws) PZ.ws = wsGenerate();
+  state.pz = PZ;
+  persist();
+  sdBuild(); wsBuild(); pzShow();
+})();
 
 </script>
 <script>
