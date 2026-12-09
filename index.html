@@ -161,6 +161,51 @@
   .ws-cell.found { background: hsl(var(--h, 220) var(--pz-s) var(--pz-l)); border-color: transparent; }
   .ws-cell.start { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
   .ws-cell.hint { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .jg-wrap { position: relative; width: 100%; max-width: 420px; aspect-ratio: 4 / 3; }
+  .jg-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 3px; width: 100%; height: 100%; }
+  .jg-piece { min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 6px; background-repeat: no-repeat; background-color: var(--surface); }
+  .jg-piece.sel { outline: 3px solid var(--accent); outline-offset: -3px; filter: brightness(1.08); }
+  .jg-grid.done { gap: 0; }
+  .jg-grid.done .jg-piece { border-radius: 0; }
+  .jg-full { position: absolute; inset: 0; border-radius: 8px; background-size: 100% 100%; background-repeat: no-repeat; }
+  .jg-cap { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .jg-piece:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  #pzKinds .chip { padding: 6px 12px; font-size: 0.88rem; }
+  .np-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: min(100%, 340px); }
+  .np-cell { aspect-ratio: 1 / 1; min-width: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font: 600 1.15rem var(--font-display); color: var(--fg); }
+  .np-cell.visited { background: hsl(160 var(--pz-s) var(--pz-l)); border-color: transparent; }
+  .np-cell.visited:not(.given) { color: var(--muted); font-weight: 500; }
+  .np-cell.given { border: 2px solid var(--accent); }
+  .np-cell.head { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .np-cell.hint { outline: 3px dashed var(--accent); outline-offset: -3px; }
+  .lo-wrap { width: 100%; max-width: 360px; aspect-ratio: 1 / 1; }
+  .lo-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 3px; width: 100%; height: 100%; }
+  .lo-tile { min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 6px; background-repeat: no-repeat; background-color: var(--surface); transition: filter 0.25s; }
+  .lo-tile.off { filter: brightness(0.16) saturate(0.5); }
+  .lo-tile.hint { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .lo-grid.done { gap: 0; }
+  .lo-grid.done .lo-tile { border-radius: 0; }
+  .pt-board { width: min(100%, 300px); height: auto; }
+  .pt-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(100%, 340px); }
+  .pt-opt { min-width: 0; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .pt-opt svg { width: 100%; height: auto; display: block; }
+  .pt-opt.wrong { opacity: 0.25; }
+  .md-svg, .cd-svg { width: min(100%, 380px); height: auto; aspect-ratio: 1 / 1; display: block; }
+  .cd-svg { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .md-svg path { cursor: pointer; }
+  .md-pal { display: flex; flex-wrap: wrap; gap: 10px; }
+  .md-sw { width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 2px solid var(--line); }
+  .md-sw.on { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .np-cell:focus-visible, .lo-tile:focus-visible, .pt-opt:focus-visible, .md-sw:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .un-prog { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .un-slots, .un-tiles { display: flex; flex-wrap: nowrap; gap: 6px; }
+  .un-slot, .un-tile { flex: 0 1 42px; min-width: 0; height: 48px; padding: 0; border-radius: 10px; font: 600 1.2rem var(--font-display); color: var(--fg); }
+  .un-slot { border: 1.5px dashed var(--muted); background: transparent; }
+  .un-slot.on { border-style: solid; border-color: var(--accent); background: var(--surface); }
+  .un-tile { border: 1px solid var(--line); background: var(--surface); }
+  .un-tile:disabled { opacity: 0.25; }
+  .un-done { margin: 0; color: var(--muted); font-size: 0.9rem; letter-spacing: 0.04em; }
+  .un-tile:focus-visible, .un-slot:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .wlist { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
   .wlist li { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; }
   .wlist li.done { color: var(--muted); text-decoration: line-through; background: hsl(var(--h, 220) var(--pz-s) var(--pz-l)); border-color: transparent; }
@@ -231,6 +276,28 @@
     <article class="card">
       <div class="meta"><span id="pzTitle"></span></div>
       <p class="pz-lead" id="pzLead"></p>
+      <div class="pz-stack" id="pzNp" hidden>
+        <p class="un-prog" id="npProg"></p>
+        <div class="np-grid" id="npGrid" role="group" aria-label="Number path grid"></div>
+      </div>
+      <div class="pz-stack" id="pzLo" hidden>
+        <div class="lo-wrap"><div class="lo-grid" id="loGrid" role="group" aria-label="Light tiles"></div></div>
+        <p class="jg-cap" id="loCap"></p>
+      </div>
+      <div class="pz-stack" id="pzPt" hidden>
+        <p class="un-prog" id="ptProg"></p>
+        <div id="ptBoard"></div>
+        <div class="pt-opts" id="ptOpts" role="group" aria-label="Choices"></div>
+        <button class="btn" id="ptNext" type="button" hidden>Next pattern</button>
+      </div>
+      <div class="pz-stack" id="pzMd" hidden>
+        <svg class="md-svg" id="mdSvg" viewBox="-100 -100 200 200" role="group" aria-label="Mandala to colour"></svg>
+        <div class="md-pal" id="mdPal" role="group" aria-label="Colours"></div>
+      </div>
+      <div class="pz-stack" id="pzCd" hidden>
+        <svg class="cd-svg" id="cdSvg" viewBox="0 0 100 100" role="group" aria-label="Dots to connect"></svg>
+        <p class="jg-cap" id="cdCap"></p>
+      </div>
       <div class="pz-stack" id="pzSd">
         <div class="sd-grid" id="sdGrid" role="group" aria-label="Number grid"></div>
         <div class="sd-pad" id="sdPad" role="group" aria-label="Numbers"></div>
@@ -238,6 +305,18 @@
       <div class="pz-stack" id="pzWs" hidden>
         <div class="ws-grid" id="wsGrid" role="group" aria-label="Letter grid"></div>
         <ul class="wlist" id="wsList"></ul>
+      </div>
+      <div class="pz-stack" id="pzJg" hidden>
+        <div class="jg-wrap" id="jgWrap">
+          <div class="jg-grid" id="jgGrid" role="group" aria-label="Picture pieces"></div>
+        </div>
+        <p class="jg-cap" id="jgCap"></p>
+      </div>
+      <div class="pz-stack" id="pzUn" hidden>
+        <p class="un-prog" id="unProg"></p>
+        <div class="un-slots" id="unSlots" role="group" aria-label="Your word"></div>
+        <div class="un-tiles" id="unTiles" role="group" aria-label="Letters"></div>
+        <p class="un-done" id="unDone"></p>
       </div>
       <p class="feedback" id="pzMsg" aria-live="polite"></p>
       <div class="actions">
@@ -755,10 +834,17 @@ newProblem(true);
 const WS_N = 8;
 const WS_WORDS = ["BREATHE", "QUIET", "MORNING", "SLOW", "TEA", "LIGHT", "CALM", "STILL", "DRIFT", "MOSS", "RAIN", "LEAF", "SOFT", "WARM", "DAWN", "PEACE", "BREEZE", "RIVER", "STONE", "HUSH", "WAVE", "GENTLE", "REST", "BLOOM", "TIDE", "MIST"];
 const WS_HUES = [28, 175, 268, 345, 128, 215];
-const PZ_KINDS = { sd: "Number grid", ws: "Word search" };
+const PZ_KINDS = { sd: "Number grid", ws: "Word search", np: "Number path", lo: "Lights out", pt: "Pattern tiles", jg: "Jigsaw", un: "Unscramble", md: "Mandala", cd: "Connect the dots" };
 const PZ_LEAD = {
   sd: "Fill every row, column and 2 by 3 box with the numbers 1 to 6. There is no clock, so take your time.",
-  ws: "Find the hidden words. They run across, down or diagonally. Tap the first letter, then the last."
+  ws: "Find the hidden words. They run across, down or diagonally. Tap the first letter, then the last.",
+  jg: "Tap one piece, then another, to swap them. Put the picture back together at your own pace.",
+  un: "The letters are mixed up. Tap them in order to spell a calm, everyday word.",
+  np: "Draw one path through all 25 squares, from 1 to 25. Move to a touching square each time. Tap a square to step back to it.",
+  lo: "Tap a tile to flip it and its neighbours. Light every tile and a house from somewhere in the world appears.",
+  pt: "Each row and column holds every shape and every colour once. Choose the tile that fits the empty square.",
+  md: "Pick a colour, then tap any part. Tap again with the same colour to clear it. Colour as much or as little as you like.",
+  cd: "Tap the dots in number order and a picture appears."
 };
 
 function sdUsed(grid, i) {
@@ -1048,6 +1134,635 @@ function wsHint() {
   wsRender();
 }
 
+/* Next in line */
+function pzShuf(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function pzInt(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+/* Jigsaw: original scenes, drawn here as small SVG pictures */
+const JG_COLS = 4, JG_ROWS = 3, JG_N = 12;
+const JG_SCENES = [
+  { name: "Harbour at sunrise", svg: () => {
+    let g = "";
+    for (let i = 0; i < 9; i++) g += '<rect x="' + (250 + (i % 3) * 6 - i * 3) + '" y="' + (196 + i * 10) + '" width="' + (80 - i * 5) + '" height="3" rx="1.5" fill="#ffe9b8" opacity="' + (0.8 - i * 0.07) + '"/>';
+    return '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f9fd0"/><stop offset=".55" stop-color="#f4b99a"/><stop offset="1" stop-color="#ffe3b5"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a97bb"/><stop offset="1" stop-color="#2b5b82"/></linearGradient></defs>' +
+      '<rect width="400" height="300" fill="url(#a)"/><circle cx="300" cy="190" r="40" fill="#fff0b8"/>' +
+      '<path d="M0 190 L50 168 L110 186 L170 160 L240 188 L320 170 L400 190 Z" fill="#8a9fc0" opacity=".7"/>' +
+      '<rect y="190" width="400" height="110" fill="url(#b)"/>' + g +
+      '<path d="M20 232 Q70 205 125 232 L135 300 L10 300 Z" fill="#5d5648"/>' +
+      '<polygon points="55,222 95,222 88,120 62,120" fill="#f6f1e7"/><polygon points="59,196 91,196 89,178 61,178" fill="#d9573d"/><polygon points="62,150 88,150 87,134 63,134" fill="#d9573d"/>' +
+      '<rect x="58" y="104" width="34" height="16" fill="#3d4a5c"/><polygon points="52,104 98,104 75,86" fill="#d9573d"/><circle cx="75" cy="112" r="5" fill="#ffe27a"/>' +
+      '<path d="M170 250 L260 250 L246 270 L184 270 Z" fill="#8c4e34"/><rect x="214" y="190" width="3" height="60" fill="#5b3a2a"/><polygon points="217,194 217,246 252,246" fill="#fffaf0"/><polygon points="212,206 212,246 186,246" fill="#f4ddb8"/>' +
+      '<path d="M310 100 q8-9 16 0 q8-9 16 0" stroke="#4b5563" stroke-width="2.5" fill="none"/><path d="M345 124 q6-7 12 0 q6-7 12 0" stroke="#4b5563" stroke-width="2.5" fill="none"/>';
+  } },
+  { name: "Cottage on the hill", svg: () => {
+    let fence = "";
+    for (let i = 0; i < 9; i++) fence += '<rect x="' + (222 + i * 18) + '" y="226" width="9" height="40" fill="#fffaf0"/>';
+    return '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8f0"/><stop offset="1" stop-color="#f0f8ff"/></linearGradient></defs>' +
+      '<rect width="400" height="300" fill="url(#a)"/><circle cx="330" cy="60" r="28" fill="#ffe9a3"/>' +
+      '<ellipse cx="90" cy="60" rx="46" ry="16" fill="#fff"/><ellipse cx="120" cy="52" rx="30" ry="14" fill="#fff"/><ellipse cx="220" cy="94" rx="40" ry="12" fill="#fff" opacity=".9"/>' +
+      '<path d="M0 190 Q100 130 200 175 T400 160 L400 300 L0 300 Z" fill="#9fcf8e"/><path d="M0 230 Q130 180 260 220 T400 210 L400 300 L0 300 Z" fill="#7fbd78"/>' +
+      '<path d="M170 300 Q190 250 150 222" stroke="#e8d6a8" stroke-width="14" fill="none" stroke-linecap="round"/>' + fence +
+      '<rect x="90" y="150" width="110" height="72" fill="#f4e4c8"/><polygon points="80,152 145,100 210,152" fill="#c4553b"/><rect x="170" y="108" width="16" height="28" fill="#9a4a35"/>' +
+      '<rect x="130" y="180" width="30" height="42" rx="3" fill="#7a4a30"/><rect x="100" y="166" width="22" height="22" fill="#a9d8f0" stroke="#7a4a30" stroke-width="3"/><rect x="170" y="170" width="22" height="22" fill="#a9d8f0" stroke="#7a4a30" stroke-width="3"/>' +
+      '<path d="M178 100 q-6-14 4-22 q-8-10 2-20" stroke="#d6dde6" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<rect x="40" y="170" width="10" height="46" fill="#7a5238"/><circle cx="45" cy="150" r="30" fill="#4f9d5a"/><circle cx="30" cy="166" r="18" fill="#5fae69"/><circle cx="62" cy="164" r="16" fill="#5fae69"/>' +
+      '<circle cx="320" cy="250" r="5" fill="#f4a3c0"/><circle cx="345" cy="262" r="5" fill="#ffd36b"/><circle cx="300" cy="270" r="5" fill="#fff"/>';
+  } },
+  { name: "Moonlit lake", svg: () => {
+    let st = "";
+    for (let i = 0; i < 26; i++) st += '<circle cx="' + ((i * 97 + 23) % 390 + 5) + '" cy="' + ((i * 53 + 11) % 120 + 8) + '" r="' + (i % 3 ? 1.2 : 2) + '" fill="#fff6d8" opacity="' + (0.5 + (i % 4) * 0.12) + '"/>';
+    let rf = "";
+    for (let i = 0; i < 7; i++) rf += '<rect x="' + (292 - i * 4) + '" y="' + (196 + i * 12) + '" width="' + (36 + i * 8) + '" height="3" rx="1.5" fill="#fff2c4" opacity="' + (0.7 - i * 0.08) + '"/>';
+    return '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1a3b"/><stop offset="1" stop-color="#34487f"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3d6e"/><stop offset="1" stop-color="#121c3d"/></linearGradient></defs>' +
+      '<rect width="400" height="300" fill="url(#a)"/>' + st +
+      '<path d="M326 42 A30 30 0 1 0 336 92 A24 24 0 1 1 326 42 Z" fill="#fff2c4"/>' +
+      '<path d="M0 190 L70 120 L120 160 L190 100 L260 165 L320 130 L400 185 L400 200 L0 200 Z" fill="#18254d"/>' +
+      '<rect y="196" width="400" height="104" fill="url(#b)"/>' + rf +
+      '<polygon points="40,196 56,150 72,196" fill="#0f1a38"/><polygon points="52,196 70,140 88,196" fill="#0c1631"/><polygon points="20,196 32,166 44,196" fill="#0f1a38"/>' +
+      '<path d="M120 252 q50-12 100 0" stroke="#4d629c" stroke-width="2" fill="none"/><path d="M60 274 q60-12 120 0" stroke="#4d629c" stroke-width="2" fill="none"/>' +
+      '<path d="M236 230 L262 230 L254 242 L244 242 Z" fill="#6b4a3a"/><polygon points="249,208 249,228 232,228" fill="#e8dcc0"/>';
+  } },
+  { name: "Garden in bloom", svg: () => {
+    let fl = "", pk = "";
+    const cols = ["#f4789f", "#ffd36b", "#fff", "#b79cf0", "#ff9a62"];
+    for (let i = 0; i < 14; i++) {
+      const x = 20 + i * 27 + (i % 2) * 6, y = 220 + (i % 3) * 22, c = cols[i % 5];
+      fl += '<rect x="' + (x - 1.5) + '" y="' + y + '" width="3" height="' + (300 - y) + '" fill="#3f8f55"/>' +
+        '<circle cx="' + (x - 7) + '" cy="' + y + '" r="6" fill="' + c + '"/><circle cx="' + (x + 7) + '" cy="' + y + '" r="6" fill="' + c + '"/><circle cx="' + x + '" cy="' + (y - 7) + '" r="6" fill="' + c + '"/><circle cx="' + x + '" cy="' + (y + 7) + '" r="6" fill="' + c + '"/><circle cx="' + x + '" cy="' + y + '" r="4" fill="#ffb938"/>';
+    }
+    for (let i = 0; i < 14; i++) pk += '<polygon points="' + (i * 30 + 2) + ',180 ' + (i * 30 + 12) + ',168 ' + (i * 30 + 22) + ',180 ' + (i * 30 + 22) + ',214 ' + (i * 30 + 2) + ',214" fill="#fffaf0"/>';
+    return '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe4ff"/><stop offset="1" stop-color="#eef8ff"/></linearGradient></defs>' +
+      '<rect width="400" height="300" fill="url(#a)"/><circle cx="60" cy="56" r="26" fill="#ffe9a3"/><ellipse cx="250" cy="60" rx="44" ry="14" fill="#fff"/><ellipse cx="282" cy="52" rx="28" ry="12" fill="#fff"/>' +
+      '<path d="M0 150 Q80 120 160 148 T320 140 T400 150 L400 220 L0 220 Z" fill="#7fc08a"/>' + pk +
+      '<rect y="196" width="400" height="104" fill="#6fb372"/><rect y="236" width="400" height="64" fill="#5aa15f"/>' + fl +
+      '<g transform="translate(300 120)"><ellipse cx="-9" cy="0" rx="10" ry="14" fill="#f6a04d" transform="rotate(-20 -9 0)"/><ellipse cx="9" cy="0" rx="10" ry="14" fill="#f6a04d" transform="rotate(20 9 0)"/><rect x="-1.5" y="-10" width="3" height="20" rx="1.5" fill="#5b3a2a"/></g>' +
+      '<g transform="translate(130 100) scale(.7)"><ellipse cx="-9" cy="0" rx="10" ry="14" fill="#8fb7f0" transform="rotate(-20 -9 0)"/><ellipse cx="9" cy="0" rx="10" ry="14" fill="#8fb7f0" transform="rotate(20 9 0)"/><rect x="-1.5" y="-10" width="3" height="20" rx="1.5" fill="#5b3a2a"/></g>';
+  } }
+];
+const jgUrls = {};
+function jgUrl(i) {
+  if (!jgUrls[i]) {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' + JG_SCENES[i].svg() + '</svg>';
+    jgUrls[i] = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")';
+  }
+  return jgUrls[i];
+}
+let jgSel = null, jgPeekTimer = null, jgMoved = false;
+function jgGenerate(prev) {
+  let scene;
+  do { scene = pzInt(0, JG_SCENES.length - 1); } while (scene === prev && JG_SCENES.length > 1);
+  let order;
+  do { order = pzShuf(Array.from({ length: JG_N }, (_, i) => i)); } while (order.every((v, i) => v === i) || order.filter((v, i) => v === i).length > 2);
+  return { scene, order };
+}
+function jgValid(j) {
+  return !!j && Number.isInteger(j.scene) && j.scene >= 0 && j.scene < JG_SCENES.length &&
+    Array.isArray(j.order) && j.order.length === JG_N && j.order.slice().sort((a, b) => a - b).every((v, i) => v === i);
+}
+function jgSolved() { return PZ.jg.order.every((v, i) => v === i); }
+function jgRender() {
+  const g = $("#jgGrid"), j = PZ.jg, done = jgSolved();
+  g.innerHTML = "";
+  g.classList.toggle("done", done);
+  const img = jgUrl(j.scene);
+  j.order.forEach((piece, pos) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "jg-piece" + (pos === jgSel ? " sel" : "");
+    const c = piece % JG_COLS, r = Math.floor(piece / JG_COLS);
+    b.style.backgroundImage = img;
+    b.style.backgroundSize = (JG_COLS * 100) + "% " + (JG_ROWS * 100) + "%";
+    b.style.backgroundPosition = (c / (JG_COLS - 1) * 100) + "% " + (r / (JG_ROWS - 1) * 100) + "%";
+    b.setAttribute("aria-label", "Piece at row " + (Math.floor(pos / JG_COLS) + 1) + ", column " + (pos % JG_COLS + 1) + (pos === jgSel ? ", selected" : ""));
+    b.addEventListener("click", () => jgTap(pos));
+    g.appendChild(b);
+  });
+  $("#jgCap").textContent = done ? JG_SCENES[j.scene].name : "";
+}
+function jgTap(pos) {
+  const j = PZ.jg;
+  if (jgSolved()) return;
+  if (jgSel === null) { jgSel = pos; }
+  else if (jgSel === pos) { jgSel = null; }
+  else {
+    const t = j.order[jgSel]; j.order[jgSel] = j.order[pos]; j.order[pos] = t;
+    jgSel = null; jgMoved = true; persist();
+    pzSay(jgSolved() ? "The picture is whole. Lovely. Take a slow breath." : "", jgSolved() ? "ok" : "");
+  }
+  jgRender();
+}
+function jgHint() {
+  const j = PZ.jg;
+  const i = j.order.findIndex((v, k) => v !== k);
+  if (i < 0) { pzSay("Every piece is in place.", "ok"); return; }
+  const k = j.order.indexOf(i);
+  j.order[k] = j.order[i]; j.order[i] = i;
+  jgSel = null; persist();
+  pzSay(jgSolved() ? "The picture is whole. Lovely. Take a slow breath." : "One piece moved into place.", jgSolved() ? "ok" : "");
+  jgRender();
+}
+function jgPeek() {
+  const wrap = $("#jgWrap");
+  if (jgPeekTimer) return;
+  const full = document.createElement("div");
+  full.className = "jg-full";
+  full.style.backgroundImage = jgUrl(PZ.jg.scene);
+  wrap.appendChild(full);
+  pzSay("Here is the whole picture for a moment.", "");
+  jgPeekTimer = setTimeout(() => { full.remove(); jgPeekTimer = null; pzSay("", ""); }, 3500);
+}
+
+/* Unscramble */
+const UN_WORDS = ["GARDEN", "RIVER", "MEADOW", "BREEZE", "SUNRISE", "LANTERN", "BLOSSOM", "PEBBLE", "WILLOW", "HARBOUR", "FOREST", "CANDLE", "MORNING", "SILENCE", "ORCHARD", "TEAPOT", "BLANKET", "FEATHER", "COTTAGE", "LAKESIDE", "SUNSHINE", "MOUNTAIN", "WHISPER", "CLOUDS", "MEADOWS", "PLANET", "VELVET", "COZY", "WINDOW", "LAVENDER"];
+function unScramble(w) {
+  let t = w.split(""), k = 0;
+  do { t = pzShuf(w.split("")); k++; } while (t.join("") === w && k < 50);
+  return t.join("");
+}
+function unGenerate() {
+  const words = pzShuf(UN_WORDS).slice(0, 5).map(w => ({ w, scr: unScramble(w) }));
+  return { words, i: 0, built: [] };
+}
+function unValid(u) {
+  if (!u || !Array.isArray(u.words) || u.words.length !== 5 || !Number.isInteger(u.i) || u.i < 0 || u.i > 5 || !Array.isArray(u.built)) return false;
+  if (!u.words.every(x => x && typeof x.w === "string" && typeof x.scr === "string" && x.w.length === x.scr.length && x.w.split("").sort().join("") === x.scr.split("").sort().join(""))) return false;
+  if (u.i === 5) return u.built.length === 0;
+  const n = u.words[u.i].w.length, seen = new Set();
+  return u.built.length <= n && u.built.every(b => Number.isInteger(b) && b >= 0 && b < n && !seen.has(b) && seen.add(b));
+}
+function unRender() {
+  const un = PZ.un, slots = $("#unSlots"), tiles = $("#unTiles");
+  slots.innerHTML = ""; tiles.innerHTML = "";
+  slots.classList.remove("good");
+  $("#unDone").textContent = un.words.slice(0, un.i).map(x => x.w).join("  ·  ");
+  if (un.i >= 5) { $("#unProg").textContent = "All five words found."; return; }
+  const cur = un.words[un.i];
+  $("#unProg").textContent = "Word " + (un.i + 1) + " of 5, " + cur.w.length + " letters";
+  for (let k = 0; k < cur.w.length; k++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    const has = k < un.built.length;
+    b.className = "un-slot" + (has ? " on" : "");
+    b.textContent = has ? cur.scr[un.built[k]] : "";
+    b.setAttribute("aria-label", has ? "Letter " + (k + 1) + ", " + cur.scr[un.built[k]] + ". Tap to take back" : "Empty letter " + (k + 1));
+    b.addEventListener("click", () => { if (k < un.built.length) { un.built.length = k; persist(); pzSay("", ""); unRender(); } });
+    slots.appendChild(b);
+  }
+  cur.scr.split("").forEach((ch, k) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "un-tile";
+    b.textContent = ch;
+    b.disabled = un.built.includes(k);
+    b.addEventListener("click", () => unTap(k));
+    tiles.appendChild(b);
+  });
+}
+function unSpelled() { const un = PZ.un, c = un.words[un.i]; return un.built.map(k => c.scr[k]).join(""); }
+function unTap(k) {
+  const un = PZ.un;
+  if (un.i >= 5 || un.built.includes(k)) return;
+  un.built.push(k);
+  unAfter();
+}
+function unAfter() {
+  const un = PZ.un, cur = un.words[un.i];
+  if (un.built.length === cur.w.length) {
+    if (unSpelled() === cur.w) {
+      un.i += 1; un.built = [];
+      pzSay(un.i >= 5 ? "All five found. Lovely. Breathe out." : "Yes, " + cur.w.toLowerCase() + ".", "ok");
+    } else {
+      pzSay("Not quite. Tap a letter in your word to take it back.", "");
+    }
+  } else { pzSay("", ""); }
+  persist(); unRender();
+}
+function unHint() {
+  const un = PZ.un;
+  if (un.i >= 5) { pzSay("All the words are found.", "ok"); return; }
+  const cur = un.words[un.i];
+  let n = 0;
+  while (n < un.built.length && cur.scr[un.built[n]] === cur.w[n]) n++;
+  un.built.length = n;
+  const want = cur.w[n];
+  const k = cur.scr.split("").findIndex((ch, i) => ch === want && !un.built.includes(i));
+  un.built.push(k);
+  pzSay("One letter placed for you.", "");
+  unAfter();
+  if (un.i < 5 && un.words[un.i] === cur) pzSay("One letter placed for you.", "");
+}
+
+/* ---------- Number path ---------- */
+const NP_N = 5, NP_T = 25, NP_G = [1, 5, 9, 13, 17, 21, 25];
+function npNb(c) {
+  const N = NP_N, r = Math.floor(c / N), k = c % N, o = [];
+  if (r > 0) o.push(c - N);
+  if (r < N - 1) o.push(c + N);
+  if (k > 0) o.push(c - 1);
+  if (k < N - 1) o.push(c + 1);
+  return o;
+}
+function npGenerate() {
+  for (;;) {
+    const used = new Array(NP_T).fill(false), path = [];
+    let nodes = 0;
+    const go = c => {
+      if (++nodes > 30000) return false;
+      used[c] = true; path.push(c);
+      if (path.length === NP_T) return true;
+      const open = x => npNb(x).filter(y => !used[y]).length;
+      const cand = pzShuf(npNb(c).filter(x => !used[x])).sort((a, b) => open(a) - open(b));
+      for (const x of cand) if (go(x)) return true;
+      used[c] = false; path.pop();
+      return false;
+    };
+    if (go(pzInt(0, NP_T - 1))) {
+      const nums = new Array(NP_T).fill(0);
+      NP_G.forEach(g => { nums[path[g - 1]] = g; });
+      return { sol: path.slice(), nums, path: [path[0]] };
+    }
+  }
+}
+function npValid(n) {
+  if (!n || !Array.isArray(n.sol) || n.sol.length !== NP_T || !Array.isArray(n.nums) || n.nums.length !== NP_T || !Array.isArray(n.path)) return false;
+  if (new Set(n.sol).size !== NP_T || !n.sol.every(c => Number.isInteger(c) && c >= 0 && c < NP_T)) return false;
+  for (let i = 1; i < NP_T; i++) if (!npNb(n.sol[i - 1]).includes(n.sol[i])) return false;
+  if (!NP_G.every(g => n.nums[n.sol[g - 1]] === g) || n.nums.filter(Boolean).length !== NP_G.length) return false;
+  if (n.path.length < 1 || n.path.length > NP_T || n.path[0] !== n.sol[0] || new Set(n.path).size !== n.path.length) return false;
+  for (let i = 1; i < n.path.length; i++) {
+    if (!npNb(n.path[i - 1]).includes(n.path[i])) return false;
+    if (n.nums[n.path[i]] && n.nums[n.path[i]] !== i + 1) return false;
+  }
+  return true;
+}
+function npDone() { return PZ.np.path.length === NP_T; }
+function npRender() {
+  const g = $("#npGrid"), np = PZ.np;
+  g.innerHTML = "";
+  const idx = new Map(np.path.map((c, i) => [c, i + 1]));
+  const head = np.path[np.path.length - 1];
+  for (let c = 0; c < NP_T; c++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "np-cell" + (np.nums[c] ? " given" : "") + (idx.has(c) ? " visited" : "") + (c === head ? " head" : "") + (c === npHintCell ? " hint" : "");
+    b.textContent = np.nums[c] ? String(np.nums[c]) : (idx.has(c) ? String(idx.get(c)) : "");
+    b.setAttribute("aria-label", "Row " + (Math.floor(c / NP_N) + 1) + ", column " + (c % NP_N + 1) + (np.nums[c] ? ", number " + np.nums[c] : idx.has(c) ? ", step " + idx.get(c) : ", empty"));
+    b.addEventListener("click", () => npTap(c));
+    g.appendChild(b);
+  }
+  $("#npProg").textContent = npDone() ? "Every square is joined." : "Step " + np.path.length + " of " + NP_T;
+}
+let npHintCell = null;
+function npTap(c) {
+  const np = PZ.np, p = np.path;
+  npHintCell = null;
+  if (npDone()) return;
+  const at = p.indexOf(c);
+  if (at >= 0) {
+    if (at > 0) { p.length = at; persist(); pzSay("", ""); }
+    npRender(); return;
+  }
+  if (!npNb(p[p.length - 1]).includes(c)) { pzSay("Step to a square that touches the last one.", ""); npRender(); return; }
+  if (np.nums[c] && np.nums[c] !== p.length + 1) { pzSay("That is number " + np.nums[c] + ". It is for later.", ""); npRender(); return; }
+  p.push(c); persist();
+  pzSay(npDone() ? "The whole path is drawn. Lovely. Breathe out." : "", npDone() ? "ok" : "");
+  npRender();
+}
+function npHint() {
+  const np = PZ.np;
+  if (npDone()) { pzSay("The path is complete.", "ok"); return; }
+  let m = 0;
+  while (m < np.path.length && np.path[m] === np.sol[m]) m++;
+  np.path.length = m;
+  np.path.push(np.sol[m]);
+  npHintCell = null; persist();
+  pzSay(npDone() ? "The whole path is drawn. Lovely. Breathe out." : "One step added for you.", npDone() ? "ok" : "");
+  npRender();
+}
+
+/* ---------- Lights out, with a house from around the world ---------- */
+const LO_N = 4;
+const LO_HOUSES = [
+  { name: "Minka farmhouse, Japan", note: "Deep thatched roofs shed heavy rain and snow.", svg: () => `<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcdcef"/><stop offset="1" stop-color="#f7efe0"/></linearGradient></defs><rect width="300" height="300" fill="url(#a)"/><polygon points="40,205 150,50 260,205" fill="#a9b8d6"/><polygon points="150,50 128,82 140,76 150,88 160,76 172,82" fill="#fff"/><rect y="215" width="300" height="85" fill="#8fb27a"/><rect x="62" y="150" width="176" height="75" fill="#f3ead7"/><rect x="62" y="200" width="176" height="25" fill="#6b4a38"/><polygon points="40,156 78,96 222,96 260,156" fill="#b99a5b"/><rect x="78" y="90" width="144" height="9" rx="3" fill="#8a6d3b"/><rect x="80" y="165" width="34" height="34" fill="#fff8e6" stroke="#6b4a38" stroke-width="3"/><path d="M97 165v34M80 182h34" stroke="#6b4a38" stroke-width="2"/><rect x="186" y="165" width="34" height="34" fill="#fff8e6" stroke="#6b4a38" stroke-width="3"/><path d="M203 165v34M186 182h34" stroke="#6b4a38" stroke-width="2"/><rect x="128" y="168" width="44" height="57" fill="#7a5238"/><rect x="262" y="176" width="8" height="46" fill="#6b4a38"/><polygon points="266,112 246,166 286,166" fill="#3f7d4f"/><polygon points="266,138 242,192 290,192" fill="#4f9d5a"/><path d="M20 255h260" stroke="#7aa06a" stroke-width="3"/>` },
+  { name: "Ger, Mongolia", note: "A round felt tent that folds up and travels with its family.", svg: () => `<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0ea"/><stop offset="1" stop-color="#f3e6c4"/></linearGradient></defs><rect width="300" height="300" fill="url(#a)"/><circle cx="244" cy="60" r="24" fill="#fff1b8"/><path d="M0 205 Q80 160 160 196 T300 186 L300 300 L0 300Z" fill="#b8c88a"/><path d="M0 240 Q100 215 200 238 T300 232 L300 300 L0 300Z" fill="#cdbb86"/><rect x="86" y="160" width="128" height="68" fill="#f7f2e6"/><polygon points="72,166 150,102 228,166" fill="#efe7d4" stroke="#cfc3a6" stroke-width="2"/><circle cx="150" cy="106" r="7" fill="#c8553d"/><rect x="86" y="192" width="128" height="5" fill="#c8553d"/><rect x="86" y="172" width="128" height="3" fill="#c8553d" opacity=".6"/><rect x="134" y="188" width="32" height="40" rx="2" fill="#d86a3f"/><path d="M150 188v40M134 208h32" stroke="#a84a2c" stroke-width="2"/><ellipse cx="246" cy="250" rx="14" ry="9" fill="#fff"/><circle cx="262" cy="244" r="6" fill="#4b4b4b"/><rect x="236" y="256" width="3" height="10" fill="#4b4b4b"/><rect x="252" y="256" width="3" height="10" fill="#4b4b4b"/><path d="M40 258q20-10 40 0" stroke="#a89a68" stroke-width="3" fill="none"/>` },
+  { name: "Whitewashed house, Cyclades, Greece", note: "Lime-white walls reflect the summer sun.", svg: () => `<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc2ea"/><stop offset="1" stop-color="#eaf5fb"/></linearGradient></defs><rect width="300" height="300" fill="url(#a)"/><circle cx="46" cy="52" r="22" fill="#fff1b8"/><rect y="190" width="300" height="110" fill="#2e78b8"/><path d="M20 210h60M120 224h90M60 248h70M190 256h80" stroke="#8cc3ea" stroke-width="3" stroke-linecap="round"/><path d="M0 232 L70 214 L300 214 L300 300 L0 300Z" fill="#f1efe6"/><rect x="60" y="120" width="120" height="102" fill="#fff" stroke="#e1e7ea" stroke-width="2"/><rect x="180" y="152" width="72" height="70" fill="#fbfdfe" stroke="#e1e7ea" stroke-width="2"/><path d="M186 152a30 30 0 0 1 60 0Z" fill="#2f6fb5"/><rect x="214" y="116" width="4" height="14" fill="#2f6fb5"/><path d="M102 222v-34a16 16 0 0 1 32 0v34Z" fill="#2f6fb5"/><rect x="72" y="140" width="22" height="26" fill="#2f6fb5"/><rect x="146" y="140" width="22" height="26" fill="#2f6fb5"/><rect x="198" y="170" width="18" height="22" fill="#2f6fb5"/><circle cx="62" cy="128" r="9" fill="#e0508f"/><circle cx="76" cy="120" r="8" fill="#ea6aa3"/><circle cx="52" cy="142" r="8" fill="#d8437f"/><circle cx="84" cy="130" r="7" fill="#ea6aa3"/>` },
+  { name: "Canal house, Netherlands", note: "Narrow fronts with stepped gables line the canals.", svg: () => `<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3f3"/><stop offset="1" stop-color="#f4f6f8"/></linearGradient></defs><rect width="300" height="300" fill="url(#a)"/><ellipse cx="230" cy="52" rx="42" ry="13" fill="#fff"/><rect y="236" width="300" height="64" fill="#5e8fa8"/><path d="M20 262h80M150 276h110M60 286h60" stroke="#9ec3d4" stroke-width="3" stroke-linecap="round"/><rect y="226" width="300" height="12" fill="#b9a78a"/><polygon points="30,226 30,100 44,100 44,88 58,88 58,76 72,76 72,64 86,64 86,76 100,76 100,88 114,88 114,100 120,100 120,226" fill="#b5523b"/><polygon points="120,226 120,120 134,120 134,108 150,108 150,96 166,96 166,108 182,108 182,120 190,120 190,226" fill="#e2c58f"/><polygon points="190,226 190,110 202,110 202,98 216,98 216,86 230,86 230,98 244,98 244,110 258,110 258,226" fill="#8a5a44"/><g fill="#fff" stroke="#6b4a38" stroke-width="2"><rect x="44" y="118" width="22" height="30"/><rect x="84" y="118" width="22" height="30"/><rect x="44" y="164" width="22" height="30"/><rect x="84" y="164" width="22" height="30"/><rect x="132" y="138" width="22" height="30"/><rect x="156" y="138" width="22" height="30"/><rect x="132" y="180" width="22" height="30"/><rect x="204" y="130" width="22" height="30"/><rect x="228" y="130" width="22" height="30"/><rect x="204" y="176" width="22" height="30"/></g><rect x="64" y="198" width="26" height="28" fill="#3d3a39"/><rect x="164" y="190" width="18" height="36" fill="#6b4a38"/><rect x="232" y="176" width="18" height="50" fill="#3d3a39"/>` },
+  { name: "Stilt house, Thailand", note: "Raised on posts to stay cool and dry in flood season.", svg: () => `<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6d8"/><stop offset="1" stop-color="#f4f1d2"/></linearGradient></defs><rect width="300" height="300" fill="url(#a)"/><circle cx="244" cy="54" r="22" fill="#fff1b8"/><rect y="232" width="300" height="68" fill="#6fb3a2"/><path d="M20 254h60M120 268h90M200 246h70" stroke="#a7d8cb" stroke-width="3" stroke-linecap="round"/><g fill="#7a5a3a"><rect x="86" y="170" width="8" height="70"/><rect x="128" y="170" width="8" height="70"/><rect x="170" y="170" width="8" height="70"/><rect x="206" y="170" width="8" height="70"/></g><rect x="76" y="162" width="148" height="10" fill="#9a7348"/><rect x="92" y="108" width="116" height="54" fill="#b98a58"/><path d="M70 112 Q150 40 230 112 L220 118 Q150 62 80 118Z" fill="#7a3b2e"/><path d="M70 112 Q64 108 60 100M230 112 Q236 108 240 100" stroke="#7a3b2e" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="104" y="122" width="24" height="30" fill="#f3e7c8" stroke="#6b4a38" stroke-width="3"/><rect x="172" y="122" width="24" height="30" fill="#f3e7c8" stroke="#6b4a38" stroke-width="3"/><rect x="138" y="124" width="24" height="38" fill="#6b4a38"/><path d="M104 172l-14 66M118 172l-14 66" stroke="#6b4a38" stroke-width="3"/><rect x="40" y="140" width="7" height="100" fill="#8a6d3b"/><path d="M43 140q-26-4-34 10M43 140q22-10 40-2M43 140q-14-18-30-16M43 140q16-18 34-12" stroke="#3f8f55" stroke-width="6" fill="none" stroke-linecap="round"/>` },
+  { name: "Riad, Morocco", note: "Rooms face an inner courtyard, away from the street.", svg: () => `<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c78a"/><stop offset="1" stop-color="#f3e4c6"/></linearGradient></defs><rect width="300" height="300" fill="url(#a)"/><circle cx="240" cy="60" r="26" fill="#fff0c2"/><rect y="228" width="300" height="72" fill="#e6c78e"/><rect x="52" y="112" width="196" height="120" fill="#d98d5a"/><g fill="#d98d5a"><rect x="52" y="98" width="20" height="16"/><rect x="92" y="98" width="20" height="16"/><rect x="132" y="98" width="20" height="16"/><rect x="172" y="98" width="20" height="16"/><rect x="212" y="98" width="20" height="16"/></g><rect x="52" y="128" width="196" height="12" fill="#2a6f77"/><g fill="#f3e4c6"><rect x="62" y="130" width="8" height="8"/><rect x="90" y="130" width="8" height="8"/><rect x="118" y="130" width="8" height="8"/><rect x="146" y="130" width="8" height="8"/><rect x="174" y="130" width="8" height="8"/><rect x="202" y="130" width="8" height="8"/><rect x="230" y="130" width="8" height="8"/></g><path d="M126 232v-50a24 24 0 0 1 48 0v50Z" fill="#2a6f77"/><path d="M134 232v-48a16 16 0 0 1 32 0v48Z" fill="#1d4f56"/><circle cx="160" cy="210" r="3" fill="#f2cc8f"/><path d="M68 214v-22a12 12 0 0 1 24 0v22Z" fill="#7a3a22"/><path d="M208 214v-22a12 12 0 0 1 24 0v22Z" fill="#7a3a22"/><rect x="268" y="150" width="6" height="84" fill="#7a5a3a"/><path d="M271 150q-22-2-26 12M271 150q18-8 28 2M271 150q-10-16-26-12M271 150q12-16 28-8" stroke="#3f8f55" stroke-width="6" fill="none" stroke-linecap="round"/>` },
+  { name: "Chalet, Switzerland", note: "Wide eaves keep snow off the walls.", svg: () => `<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d4f2"/><stop offset="1" stop-color="#eef7fd"/></linearGradient></defs><rect width="300" height="300" fill="url(#a)"/><polygon points="0,170 70,70 140,170" fill="#9fb3cc"/><polygon points="90,170 190,50 290,170" fill="#8aa0bd"/><polygon points="70,70 52,98 62,94 70,104 80,94 88,98" fill="#fff"/><polygon points="190,50 166,88 178,84 190,96 202,84 214,88" fill="#fff"/><path d="M0 214 Q100 180 200 208 T300 200 L300 300 L0 300Z" fill="#8fc27a"/><rect x="70" y="172" width="160" height="58" fill="#efe4d0"/><rect x="70" y="134" width="160" height="40" fill="#9b6a3f"/><path d="M70 150h160M70 164h160" stroke="#7d5330" stroke-width="2"/><polygon points="40,138 150,70 260,138" fill="#6b4a38"/><polygon points="52,136 150,76 248,136" fill="#7d5a44"/><rect x="82" y="182" width="28" height="30" fill="#fff8e6" stroke="#9b6a3f" stroke-width="3"/><rect x="74" y="182" width="8" height="30" fill="#c8453d"/><rect x="110" y="182" width="8" height="30" fill="#c8453d"/><rect x="190" y="182" width="28" height="30" fill="#fff8e6" stroke="#9b6a3f" stroke-width="3"/><rect x="182" y="182" width="8" height="30" fill="#c8453d"/><rect x="218" y="182" width="8" height="30" fill="#c8453d"/><rect x="134" y="186" width="32" height="44" fill="#6b4a38"/><path d="M150 108c-8-8-2-16 0-10 2-6 8 2 0 10z" fill="#c8453d"/><rect x="70" y="170" width="160" height="5" fill="#7d5330"/><rect x="252" y="170" width="8" height="48" fill="#6b4a38"/><polygon points="256,110 238,166 274,166" fill="#3f7d4f"/><polygon points="256,134 234,190 278,190" fill="#4f9d5a"/>` },
+  { name: "Adobe house, Mexico", note: "Thick clay walls stay cool through the heat of the day.", svg: () => `<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc8e8"/><stop offset="1" stop-color="#f8efd0"/></linearGradient></defs><rect width="300" height="300" fill="url(#a)"/><circle cx="50" cy="56" r="24" fill="#fff1b8"/><rect y="232" width="300" height="68" fill="#d9b783"/><rect x="60" y="116" width="180" height="116" fill="#e8a33d"/><rect x="60" y="206" width="180" height="26" fill="#2b6ca3"/><rect x="54" y="106" width="192" height="14" fill="#d68f28"/><path d="M60 106 l12 20 l12 -20 l12 20 l12 -20 l12 20 l12 -20 l12 20 l12 -20 l12 20 l12 -20 l12 20 l12 -20 l12 20 l12 -20 Z" fill="#e0527a" opacity=".85"/><path d="M128 232v-44a22 22 0 0 1 44 0v44Z" fill="#d9467a"/><path d="M136 232v-42a14 14 0 0 1 28 0v42Z" fill="#8a2a52"/><rect x="76" y="152" width="30" height="34" fill="#a9d4f2" stroke="#2b6ca3" stroke-width="4"/><rect x="194" y="152" width="30" height="34" fill="#a9d4f2" stroke="#2b6ca3" stroke-width="4"/><path d="M91 152v34M76 169h30M209 152v34M194 169h30" stroke="#2b6ca3" stroke-width="2"/><rect x="262" y="196" width="12" height="40" rx="6" fill="#3f8f55"/><rect x="250" y="208" width="8" height="18" rx="4" fill="#3f8f55"/><rect x="278" y="204" width="8" height="16" rx="4" fill="#3f8f55"/><path d="M26 236h26l-4 20H30Z" fill="#b5523b"/><circle cx="39" cy="228" r="10" fill="#5fae69"/>` }
+];
+const loUrls = {};
+function loUrl(i) {
+  if (!loUrls[i]) {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">' + LO_HOUSES[i].svg() + '</svg>';
+    loUrls[i] = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")';
+  }
+  return loUrls[i];
+}
+function loPress(lit, i) {
+  const r = Math.floor(i / LO_N), c = i % LO_N;
+  [i, r > 0 ? i - LO_N : -1, r < LO_N - 1 ? i + LO_N : -1, c > 0 ? i - 1 : -1, c < LO_N - 1 ? i + 1 : -1].forEach(j => { if (j >= 0) lit[j] = !lit[j]; });
+}
+function loGenerate(prev) {
+  let house;
+  do { house = pzInt(0, LO_HOUSES.length - 1); } while (house === prev && LO_HOUSES.length > 1);
+  for (;;) {
+    const need = new Array(16).fill(false), lit = new Array(16).fill(true);
+    pzShuf(Array.from({ length: 16 }, (_, i) => i)).slice(0, pzInt(5, 8)).forEach(i => { need[i] = true; loPress(lit, i); });
+    if (lit.filter(x => !x).length >= 4) return { house, lit, need };
+  }
+}
+function loValid(l) {
+  if (!l || !Number.isInteger(l.house) || l.house < 0 || l.house >= LO_HOUSES.length) return false;
+  if (!Array.isArray(l.lit) || l.lit.length !== 16 || !Array.isArray(l.need) || l.need.length !== 16) return false;
+  if (!l.lit.every(v => typeof v === "boolean") || !l.need.every(v => typeof v === "boolean")) return false;
+  const t = l.lit.slice();
+  l.need.forEach((v, i) => { if (v) loPress(t, i); });
+  return t.every(Boolean);
+}
+let loHintCell = null;
+function loSolved() { return PZ.lo.lit.every(Boolean); }
+function loRender() {
+  const g = $("#loGrid"), l = PZ.lo, done = loSolved();
+  g.innerHTML = "";
+  g.classList.toggle("done", done);
+  const img = loUrl(l.house);
+  l.lit.forEach((on, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "lo-tile" + (on ? "" : " off") + (i === loHintCell ? " hint" : "");
+    const c = i % LO_N, r = Math.floor(i / LO_N);
+    b.style.backgroundImage = img;
+    b.style.backgroundSize = (LO_N * 100) + "% " + (LO_N * 100) + "%";
+    b.style.backgroundPosition = (c / (LO_N - 1) * 100) + "% " + (r / (LO_N - 1) * 100) + "%";
+    b.setAttribute("aria-label", "Tile row " + (r + 1) + ", column " + (c + 1) + (on ? ", lit" : ", dark"));
+    b.addEventListener("click", () => loTap(i));
+    g.appendChild(b);
+  });
+  $("#loCap").textContent = done ? LO_HOUSES[l.house].name + ". " + LO_HOUSES[l.house].note : "";
+}
+function loTap(i) {
+  if (loSolved()) return;
+  loPress(PZ.lo.lit, i);
+  PZ.lo.need[i] = !PZ.lo.need[i];
+  loHintCell = null; loMoved = true; persist();
+  pzSay(loSolved() ? "Every light is on. Lovely. Take a slow breath." : "", loSolved() ? "ok" : "");
+  loRender();
+}
+function loHint() {
+  if (loSolved()) { pzSay("Every light is already on.", "ok"); return; }
+  const opts = PZ.lo.need.map((v, i) => v ? i : -1).filter(i => i >= 0);
+  loHintCell = opts[pzInt(0, opts.length - 1)];
+  pzSay("Try the outlined tile.", "");
+  loRender();
+}
+
+/* ---------- Pattern tiles ---------- */
+const PT_COL = ["#e07a5f", "#3d85c6", "#81b29a", "#e9b949", "#a98bd6"];
+function ptShape(code, cx, cy, r) {
+  const s = Math.floor(code / 10), f = PT_COL[code % 10];
+  if (s === 0) return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + f + '"/>';
+  if (s === 1) return '<rect x="' + (cx - r) + '" y="' + (cy - r) + '" width="' + (2 * r) + '" height="' + (2 * r) + '" rx="3" fill="' + f + '"/>';
+  if (s === 2) return '<polygon points="' + cx + ',' + (cy - r * 1.1) + ' ' + (cx + r * 1.1) + ',' + (cy + r * 0.9) + ' ' + (cx - r * 1.1) + ',' + (cy + r * 0.9) + '" fill="' + f + '"/>';
+  return '<polygon points="' + cx + ',' + (cy - r * 1.2) + ' ' + (cx + r * 1.2) + ',' + cy + ' ' + cx + ',' + (cy + r * 1.2) + ' ' + (cx - r * 1.2) + ',' + cy + '" fill="' + f + '"/>';
+}
+function ptItem() {
+  const sh = pzShuf([0, 1, 2, 3]).slice(0, 3), co = pzShuf([0, 1, 2, 3, 4]).slice(0, 3);
+  let a1, b1, a2, b2;
+  do { a1 = pzInt(1, 2); b1 = pzInt(1, 2); a2 = pzInt(1, 2); b2 = pzInt(1, 2); } while (((a1 * b2 - a2 * b1) % 3 + 3) % 3 === 0);
+  const cells = [];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) cells.push(sh[(a1 * r + b1 * c) % 3] * 10 + co[(a2 * r + b2 * c) % 3]);
+  const miss = pzInt(0, 8), ans = cells[miss];
+  const others = pzShuf(cells.filter(v => v !== ans)).slice(0, 3);
+  return { cells, miss, ans, opts: pzShuf([ans].concat(others)), pick: null, wrong: [] };
+}
+function ptGenerate() { return { i: 0, items: [ptItem(), ptItem(), ptItem()] }; }
+function ptValid(p) {
+  if (!p || !Number.isInteger(p.i) || p.i < 0 || p.i > 2 || !Array.isArray(p.items) || p.items.length !== 3) return false;
+  const ok = p.items.every(it => it && Array.isArray(it.cells) && it.cells.length === 9 && it.cells.every(Number.isInteger) &&
+    Number.isInteger(it.miss) && it.miss >= 0 && it.miss < 9 && it.ans === it.cells[it.miss] &&
+    Array.isArray(it.opts) && it.opts.length === 4 && new Set(it.opts).size === 4 && it.opts.includes(it.ans) &&
+    Array.isArray(it.wrong) && (it.pick === null || it.pick === it.ans));
+  return ok && p.items.slice(0, p.i).every(it => it.pick !== null);
+}
+function ptDone() { return PZ.pt.i === 2 && PZ.pt.items[2].pick !== null; }
+function ptRender() {
+  const pt = PZ.pt, it = pt.items[pt.i];
+  let svg = '<svg viewBox="0 0 190 190" class="pt-board" role="img" aria-label="Three by three pattern with one tile missing">';
+  for (let k = 0; k < 9; k++) {
+    const x = 5 + (k % 3) * 60, y = 5 + Math.floor(k / 3) * 60;
+    svg += '<rect x="' + x + '" y="' + y + '" width="56" height="56" rx="8" fill="var(--surface)" stroke="var(--line)"/>';
+    if (k === it.miss && it.pick === null) svg += '<text x="' + (x + 28) + '" y="' + (y + 37) + '" text-anchor="middle" font-size="26" fill="var(--accent)">?</text>';
+    else svg += ptShape(it.cells[k], x + 28, y + 28, 15);
+  }
+  $("#ptBoard").innerHTML = svg + "</svg>";
+  const box = $("#ptOpts");
+  box.innerHTML = "";
+  if (it.pick === null) {
+    it.opts.forEach(v => {
+      const b = document.createElement("button");
+      b.type = "button";
+      const bad = it.wrong.includes(v);
+      b.className = "pt-opt" + (bad ? " wrong" : "");
+      b.innerHTML = '<svg viewBox="0 0 56 56" aria-hidden="true">' + ptShape(v, 28, 28, 15) + "</svg>";
+      b.setAttribute("aria-label", "Choice " + (it.opts.indexOf(v) + 1) + (bad ? ", not this one" : ""));
+      b.addEventListener("click", () => ptPick(v));
+      box.appendChild(b);
+    });
+  }
+  $("#ptProg").textContent = "Pattern " + (pt.i + 1) + " of 3";
+  $("#ptNext").hidden = !(it.pick !== null && pt.i < 2);
+}
+function ptPick(v) {
+  const it = PZ.pt.items[PZ.pt.i];
+  if (it.pick !== null) return;
+  if (v === it.ans) {
+    it.pick = v; persist();
+    pzSay(ptDone() ? "All three done. Lovely." : "Yes. Every shape and colour appears once in each row and column.", "ok");
+  } else {
+    if (!it.wrong.includes(v)) it.wrong.push(v);
+    persist();
+    pzSay("Not that one. Look at which pairs are already in the grid.", "");
+  }
+  ptRender();
+}
+function ptHint() {
+  const it = PZ.pt.items[PZ.pt.i];
+  if (it.pick !== null) { pzSay(PZ.pt.i < 2 ? "This one is done. Tap Next pattern." : "All done.", "ok"); return; }
+  const w = it.opts.find(v => v !== it.ans && !it.wrong.includes(v));
+  if (w === undefined) { pzSay("Only the right choice is left.", ""); return; }
+  it.wrong.push(w); persist();
+  pzSay("One choice faded away.", "");
+  ptRender();
+}
+$("#ptNext").addEventListener("click", () => {
+  if (PZ.pt.i < 2 && PZ.pt.items[PZ.pt.i].pick !== null) { PZ.pt.i += 1; persist(); pzSay("", ""); ptRender(); }
+});
+
+/* ---------- Mandala colouring ---------- */
+const MD_PAL = ["#e07a5f", "#f2cc8f", "#81b29a", "#3d85c6", "#b392d6", "#f4a6c0", "#6fb7b7", "#8d6e63"];
+let mdCol = 0;
+function mdGenerate() {
+  const n = [6, 8, 10, 12][pzInt(0, 3)], rings = pzInt(4, 5), cnt = [], style = [];
+  for (let k = 0; k < rings; k++) { cnt.push(k >= rings - 2 && Math.random() < 0.5 ? n * 2 : n); style.push(Math.random() < 0.35 ? "p" : "a"); }
+  return { n, rings, cnt, style, fills: {} };
+}
+function mdTotal(m) { return 1 + m.cnt.reduce((a, b) => a + b, 0); }
+function mdValid(m) {
+  if (!m || ![6, 8, 10, 12].includes(m.n) || ![4, 5].includes(m.rings)) return false;
+  if (!Array.isArray(m.cnt) || m.cnt.length !== m.rings || !m.cnt.every(c => c === m.n || c === m.n * 2)) return false;
+  if (!Array.isArray(m.style) || m.style.length !== m.rings || !m.style.every(s => s === "a" || s === "p")) return false;
+  if (!m.fills || typeof m.fills !== "object") return false;
+  return Object.keys(m.fills).every(k => /^(c|\d_\d+)$/.test(k) && Number.isInteger(m.fills[k]) && m.fills[k] >= 0 && m.fills[k] < MD_PAL.length);
+}
+function mdRegions(m) {
+  const out = [{ id: "c", d: "M14 0A14 14 0 1 1 -14 0A14 14 0 1 1 14 0Z" }];
+  const w = (96 - 14) / m.rings;
+  const P = (r, a) => (r * Math.cos(a)).toFixed(2) + " " + (r * Math.sin(a)).toFixed(2);
+  for (let k = 0; k < m.rings; k++) {
+    const r0 = 14 + k * w, r1 = r0 + w, cnt = m.cnt[k], step = Math.PI * 2 / cnt;
+    for (let j = 0; j < cnt; j++) {
+      const a0 = -Math.PI / 2 + j * step, a1 = a0 + step;
+      let d;
+      if (m.style[k] === "a") {
+        d = "M" + P(r1, a0) + "A" + r1.toFixed(2) + " " + r1.toFixed(2) + " 0 0 1 " + P(r1, a1) + "L" + P(r0, a1) + "A" + r0.toFixed(2) + " " + r0.toFixed(2) + " 0 0 0 " + P(r0, a0) + "Z";
+      } else {
+        const mid = (a0 + a1) / 2, half = step / 2, rm = (r0 + r1) / 2;
+        d = "M" + P(r0, mid) + "Q" + P(rm * 1.08, mid - half * 1.3) + " " + P(r1, mid) + "Q" + P(rm * 1.08, mid + half * 1.3) + " " + P(r0, mid) + "Z";
+      }
+      out.push({ id: k + "_" + j, d });
+    }
+  }
+  return out;
+}
+function mdRender() {
+  const m = PZ.md;
+  let svg = "";
+  mdRegions(m).forEach(r => {
+    const f = m.fills[r.id];
+    svg += '<path data-id="' + r.id + '" d="' + r.d + '" fill="' + (f === undefined ? "var(--surface)" : MD_PAL[f]) + '" stroke="var(--muted)" stroke-width=".6" stroke-linejoin="round"/>';
+  });
+  $("#mdSvg").innerHTML = svg;
+  const pal = $("#mdPal");
+  pal.innerHTML = "";
+  MD_PAL.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "md-sw" + (i === mdCol ? " on" : "");
+    b.style.background = c;
+    b.setAttribute("aria-label", "Colour " + (i + 1));
+    b.setAttribute("aria-pressed", String(i === mdCol));
+    b.addEventListener("click", () => { mdCol = i; mdRender(); });
+    pal.appendChild(b);
+  });
+}
+function mdDone() { return Object.keys(PZ.md.fills).length === mdTotal(PZ.md); }
+$("#mdSvg").addEventListener("click", e => {
+  const t = e.target.closest ? e.target.closest("path") : null;
+  if (!t || !PZ || PZ.kind !== "md") return;
+  const id = t.getAttribute("data-id"), f = PZ.md.fills;
+  if (f[id] === mdCol) delete f[id]; else f[id] = mdCol;
+  persist();
+  pzSay(mdDone() ? "Every part is coloured. Lovely. Take it in." : "", mdDone() ? "ok" : "");
+  mdRender();
+});
+
+/* ---------- Connect the dots ---------- */
+function cdStar() { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 19 : 44; p.push([50 + r * Math.cos(a), 54 + r * Math.sin(a)]); } return p; }
+function cdHeart() { const p = []; for (let i = 0; i < 14; i++) { const t = i / 14 * Math.PI * 2, x = 16 * Math.pow(Math.sin(t), 3), y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); p.push([50 + 2.7 * x, 44 - 2.7 * y]); } return p; }
+function cdSun() { const p = []; for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + i * Math.PI / 8, r = i % 2 ? 24 : 42; p.push([50 + r * Math.cos(a), 50 + r * Math.sin(a)]); } return p; }
+const CD_SHAPES = [
+  { name: "A bright star", fill: "#e9b949", pts: cdStar },
+  { name: "A warm heart", fill: "#e07a5f", pts: cdHeart },
+  { name: "A shining sun", fill: "#f2cc8f", pts: cdSun },
+  { name: "A crescent moon", fill: "#a98bd6", pts: () => [[62,12],[46,14],[32,22],[22,35],[18,50],[22,65],[32,78],[46,86],[62,88],[50,76],[42,64],[40,50],[42,36],[50,24]] },
+  { name: "A little house", fill: "#3d85c6", pts: () => [[20,52],[50,22],[80,52],[70,52],[70,82],[56,82],[56,64],[44,64],[44,82],[30,82],[30,52]] },
+  { name: "A sailboat", fill: "#81b29a", pts: () => [[50,10],[78,60],[54,60],[54,68],[88,68],[74,88],[26,88],[12,68],[46,68],[46,60],[22,60]] },
+  { name: "A quiet fish", fill: "#6fb7b7", pts: () => [[12,50],[26,36],[44,28],[62,32],[76,44],[92,32],[88,50],[92,68],[76,56],[62,68],[44,72],[26,64]] },
+  { name: "A green leaf", fill: "#81b29a", pts: () => [[50,92],[46,76],[32,66],[24,50],[28,30],[40,16],[50,8],[60,16],[72,30],[76,50],[68,66],[54,76]] }
+];
+let cdHint = null;
+function cdGenerate(prev) {
+  let s;
+  do { s = pzInt(0, CD_SHAPES.length - 1); } while (s === prev && CD_SHAPES.length > 1);
+  return { shape: s, next: 0 };
+}
+function cdValid(c) { return !!c && Number.isInteger(c.shape) && c.shape >= 0 && c.shape < CD_SHAPES.length && Number.isInteger(c.next) && c.next >= 0 && c.next <= CD_SHAPES[c.shape].pts().length; }
+function cdDone() { return PZ.cd.next === CD_SHAPES[PZ.cd.shape].pts().length; }
+function cdRender() {
+  const cd = PZ.cd, S = CD_SHAPES[cd.shape], pts = S.pts(), N = pts.length, done = cd.next === N;
+  const cx = pts.reduce((a, p) => a + p[0], 0) / N, cy = pts.reduce((a, p) => a + p[1], 0) / N;
+  const f = n => n.toFixed(1);
+  let svg = "";
+  if (done) svg += '<polygon points="' + pts.map(p => f(p[0]) + "," + f(p[1])).join(" ") + '" fill="' + S.fill + '" fill-opacity=".85" stroke="var(--fg)" stroke-width="1" stroke-linejoin="round"/>';
+  else if (cd.next > 1) svg += '<polyline points="' + pts.slice(0, cd.next).map(p => f(p[0]) + "," + f(p[1])).join(" ") + '" fill="none" stroke="var(--fg)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>';
+  if (!done) pts.forEach((p, i) => {
+    const dx = p[0] - cx, dy = p[1] - cy, L = Math.sqrt(dx * dx + dy * dy) || 1;
+    const lx = p[0] + dx / L * 6.2, ly = p[1] + dy / L * 6.2 + 1.5;
+    svg += '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="2.2" fill="' + (i < cd.next ? "var(--accent)" : "var(--surface)") + '" stroke="var(--fg)" stroke-width=".6"/>';
+    if (i === cdHint) svg += '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="4.4" fill="none" stroke="var(--accent)" stroke-width="1.2"/>';
+    svg += '<text x="' + f(lx) + '" y="' + f(ly) + '" text-anchor="middle" font-size="4.6" fill="var(--fg)" font-family="var(--font-display)" font-weight="600">' + (i + 1) + "</text>";
+    svg += '<circle data-i="' + i + '" cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="4.2" fill="transparent"/>';
+  });
+  $("#cdSvg").innerHTML = svg;
+  $("#cdCap").textContent = done ? S.name + "." : (cd.next === 0 ? "Start at dot 1." : "Dot " + (cd.next + 1) + " is next.");
+}
+$("#cdSvg").addEventListener("click", e => {
+  const t = e.target.closest ? e.target.closest("[data-i]") : null;
+  if (!t || !PZ || PZ.kind !== "cd" || cdDone()) return;
+  const i = Number(t.getAttribute("data-i")), cd = PZ.cd;
+  if (i === cd.next) {
+    cd.next += 1; cdHint = null; persist();
+    pzSay(cdDone() ? "Joined up. " + CD_SHAPES[cd.shape].name + ". Well done." : "", cdDone() ? "ok" : "");
+  } else if (i > cd.next) {
+    pzSay("Look for dot " + (cd.next + 1) + ".", "");
+  }
+  cdRender();
+});
+function cdHintFn() {
+  if (cdDone()) { pzSay("The picture is complete.", "ok"); return; }
+  cdHint = PZ.cd.next;
+  pzSay("Dot " + (cdHint + 1) + " is outlined for you.", "");
+  cdRender();
+}
+
+/* ---------- Puzzle registry ---------- */
+const PZK = {
+  sd: { stack: "#pzSd", render: () => sdRender(), hint: sdHint, check: { label: "Check gently", fn: () => sdCheck() },
+    started: () => PZ.sd.cur.some((v, i) => v && !PZ.sd.puz[i]), finished: () => sdSolved(),
+    fresh: () => { PZ.sd = sdGenerate(); sdSel = null; sdBad = new Set(); } },
+  ws: { stack: "#pzWs", render: () => wsRender(), hint: wsHint, check: null,
+    started: () => PZ.ws.found.length > 0, finished: () => PZ.ws.found.length === PZ.ws.words.length,
+    fresh: () => { let w = null; while (!w) w = wsGenerate(); PZ.ws = w; wsStart = null; wsHintCell = null; } },
+  np: { stack: "#pzNp", render: () => npRender(), hint: npHint, check: null,
+    started: () => PZ.np.path.length > 1, finished: () => npDone(),
+    fresh: () => { PZ.np = npGenerate(); npHintCell = null; } },
+  lo: { stack: "#pzLo", render: () => loRender(), hint: loHint, check: null,
+    started: () => loMoved, finished: () => loSolved(),
+    fresh: () => { PZ.lo = loGenerate(PZ.lo.house); loHintCell = null; loMoved = false; } },
+  pt: { stack: "#pzPt", render: () => ptRender(), hint: ptHint, check: null,
+    started: () => PZ.pt.i > 0 || PZ.pt.items[PZ.pt.i].pick !== null || PZ.pt.items[PZ.pt.i].wrong.length > 0, finished: () => ptDone(),
+    fresh: () => { PZ.pt = ptGenerate(); } },
+  jg: { stack: "#pzJg", render: () => jgRender(), hint: jgHint, check: { label: "Peek at the picture", fn: () => jgPeek() },
+    started: () => PZ.jg.order.some((v, i) => v !== i) && !jgSolved() && jgMoved, finished: () => jgSolved(),
+    fresh: () => { PZ.jg = jgGenerate(PZ.jg.scene); jgSel = null; jgMoved = false; } },
+  un: { stack: "#pzUn", render: () => unRender(), hint: unHint, check: null,
+    started: () => PZ.un.i > 0 || PZ.un.built.length > 0, finished: () => PZ.un.i >= 5,
+    fresh: () => { PZ.un = unGenerate(); } },
+  md: { stack: "#pzMd", render: () => mdRender(), hint: null,
+    check: { label: "Clear colours", fn: () => { PZ.md.fills = {}; persist(); pzSay("", ""); mdRender(); } },
+    started: () => Object.keys(PZ.md.fills).length > 0, finished: () => mdDone(),
+    fresh: () => { PZ.md = mdGenerate(); } },
+  cd: { stack: "#pzCd", render: () => cdRender(), hint: cdHintFn, check: null,
+    started: () => PZ.cd.next > 0, finished: () => cdDone(),
+    fresh: () => { PZ.cd = cdGenerate(PZ.cd.shape); cdHint = null; } }
+};
+let loMoved = false;
+
 function pzRenderKinds() {
   const box = $("#pzKinds");
   box.innerHTML = "";
@@ -1065,32 +1780,29 @@ function pzRenderKinds() {
   });
 }
 function pzShow() {
-  const sd = PZ.kind === "sd";
-  $("#pzSd").hidden = !sd;
-  $("#pzWs").hidden = sd;
-  $("#pzCheck").hidden = !sd;
-  $("#pzTitle").textContent = PZ_KINDS[PZ.kind];
-  $("#pzLead").textContent = PZ_LEAD[PZ.kind];
+  const k = PZ.kind, K = PZK[k];
+  Object.keys(PZK).forEach(x => { $(PZK[x].stack).hidden = x !== k; });
+  $("#pzCheck").hidden = !K.check;
+  if (K.check) $("#pzCheck").textContent = K.check.label;
+  $("#pzHint").hidden = !K.hint;
+  $("#pzTitle").textContent = PZ_KINDS[k];
+  $("#pzLead").textContent = PZ_LEAD[k];
   pzRenderKinds();
-  if (sd) sdRender(); else wsRender();
+  K.render();
 }
 
-$("#pzHint").addEventListener("click", () => { if (PZ.kind === "sd") sdHint(); else wsHint(); });
-$("#pzCheck").addEventListener("click", sdCheck);
+$("#pzHint").addEventListener("click", () => { const K = PZK[PZ.kind]; if (K.hint) K.hint(); });
+$("#pzCheck").addEventListener("click", () => { const K = PZK[PZ.kind]; if (K.check) K.check.fn(); });
 $("#pzNew").addEventListener("click", () => {
-  const b = $("#pzNew");
-  const sd = PZ.kind === "sd";
-  const started = sd ? PZ.sd.cur.some((v, i) => v && !PZ.sd.puz[i]) : PZ.ws.found.length > 0;
-  const finished = sd ? sdSolved() : PZ.ws.found.length === PZ.ws.words.length;
-  if (started && !finished && !pzNewTimer) {
+  const b = $("#pzNew"), K = PZK[PZ.kind];
+  if (K.started() && !K.finished() && !pzNewTimer) {
     b.textContent = "Tap again to start a new one";
     pzNewTimer = setTimeout(() => { b.textContent = "New puzzle"; pzNewTimer = null; }, 4000);
     return;
   }
   if (pzNewTimer) { clearTimeout(pzNewTimer); pzNewTimer = null; }
   b.textContent = "New puzzle";
-  if (sd) { PZ.sd = sdGenerate(); sdSel = null; sdBad = new Set(); }
-  else { let w = null; while (!w) w = wsGenerate(); PZ.ws = w; wsStart = null; wsHintCell = null; }
+  K.fresh();
   persist(); pzSay("", ""); pzShow();
 });
 document.addEventListener("keydown", e => {
@@ -1108,7 +1820,14 @@ document.addEventListener("keydown", e => {
 
 (function pzInit() {
   const raw = state.pz && typeof state.pz === "object" ? state.pz : {};
-  PZ = { kind: raw.kind === "ws" ? "ws" : "sd", sd: sdValid(raw.sd) ? raw.sd : sdGenerate(), ws: wsValid(raw.ws) ? raw.ws : null };
+  PZ = {
+    kind: PZ_KINDS[raw.kind] ? raw.kind : "sd",
+    sd: sdValid(raw.sd) ? raw.sd : sdGenerate(), ws: wsValid(raw.ws) ? raw.ws : null,
+    jg: jgValid(raw.jg) ? raw.jg : jgGenerate(-1), un: unValid(raw.un) ? raw.un : unGenerate(),
+    np: npValid(raw.np) ? raw.np : npGenerate(), lo: loValid(raw.lo) ? raw.lo : loGenerate(-1),
+    pt: ptValid(raw.pt) ? raw.pt : ptGenerate(), md: mdValid(raw.md) ? raw.md : mdGenerate(),
+    cd: cdValid(raw.cd) ? raw.cd : cdGenerate(-1)
+  };
   while (!PZ.ws) PZ.ws = wsGenerate();
   state.pz = PZ;
   persist();

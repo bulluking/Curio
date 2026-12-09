@@ -1,6 +1,6 @@
 /* Viram service worker: keeps the app working offline.
-   Change CACHE (for example to "viram-v3") whenever you replace the files. */
-const CACHE = "viram-v3";
+   Change CACHE (for example to "viram-v6") whenever you replace the files. */
+const CACHE = "viram-v6";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
