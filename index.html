@@ -82,6 +82,14 @@
   header { position: relative; flex-wrap: nowrap; align-items: flex-start; }
   header > div:first-child { flex: 1 1 0; min-width: 0; }
   .feel { align-self: flex-start; }
+  .pet .p { transform-box: fill-box; transform-origin: 50% 50%; }
+  .pet .lid { transform: scaleY(0); }
+  .pet { overflow: visible; }
+  .owl .wingL { transform-origin: 85% 5%; } .owl .wingR { transform-origin: 15% 5%; } .owl .head { transform-origin: 50% 90%; } .owl .legL, .owl .legR { transform-origin: 50% 0%; }
+  .panda .armL, .panda .armR { transform-origin: 50% 6%; } .panda .legL, .panda .legR { transform-origin: 50% 0%; } .panda .tail { transform-origin: 5% 90%; } .panda .head { transform-origin: 50% 88%; }
+  .frog .legL { transform-origin: 80% 50%; } .frog .legR { transform-origin: 20% 50%; } .frog .belly { transform-origin: 50% 20%; } .frog .head { transform-origin: 50% 90%; } .frog .lid { transform-origin: 50% 0%; }
+  .cat .armL, .cat .armR { transform-origin: 50% 6%; } .cat .tail { transform-origin: 8% 85%; } .cat .head { transform-origin: 50% 90%; } .cat .lid { transform-origin: 50% 0%; }
+  .owl .lid, .panda .lid { transform-origin: 50% 0%; }
   .owl, .panda, .frog, .cat { display: none; position: absolute; right: 10px; top: -13px; width: 46px; height: 50px; pointer-events: auto; cursor: pointer; transform-origin: 50% 92%; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   .panda { filter: drop-shadow(0 1px 3px rgba(120, 60, 30, 0.25)); }
   .cat { filter: drop-shadow(0 0 7px rgba(190, 200, 255, 0.55)); }
@@ -282,73 +290,103 @@
       <h1>Viram</h1>
       <p class="tagline">A calm start to your morning. Learn one thing, then get on with your day.</p>
     </div>
-    <svg class="owl" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
+    <svg class="owl pet" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
       <defs><radialGradient id="owlGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE9A0" stop-opacity=".55"/><stop offset=".6" stop-color="#FFE08A" stop-opacity=".18"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient></defs>
       <circle class="owl-halo" cx="24" cy="28" r="24" fill="url(#owlGlow)"/>
-      <path d="M13 14 L15 6 L21 11 Z M35 14 L33 6 L27 11 Z" fill="#F4F1E8"/>
-      <ellipse cx="24" cy="33" rx="11.5" ry="13" fill="#F6F3EA"/>
-      <circle cx="24" cy="21" r="11" fill="#F6F3EA"/>
-      <path d="M15 33 q3 9 9 9 q6 0 9 -9" fill="none" stroke="#DCD6C4" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M17 29 q2 3 4 0 M27 29 q2 3 4 0 M22 35 q2 3 4 0" fill="none" stroke="#DCD6C4" stroke-width="1.1" stroke-linecap="round"/>
-      <circle cx="19.2" cy="21" r="4.3" fill="#FFE9A0"/><circle cx="28.8" cy="21" r="4.3" fill="#FFE9A0"/>
-      <circle cx="19.6" cy="21.2" r="1.9" fill="#2A2418"/><circle cx="28.4" cy="21.2" r="1.9" fill="#2A2418"/>
-      <circle cx="20.2" cy="20.4" r=".6" fill="#fff"/><circle cx="29" cy="20.4" r=".6" fill="#fff"/>
-      <path d="M22.4 24.6 L24 27.6 L25.6 24.6 Z" fill="#E9A84C"/>
-      <path d="M20 45.5 h-1.5 M20 45.5 v-2.6 M22 45.5 v-2.6 M26 45.5 v-2.6 M28 45.5 v-2.6 M28 45.5 h1.5" stroke="#E9A84C" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse class="p shadow" cx="24" cy="47" rx="11" ry="1.7" fill="#000" opacity=".25"/>
+      <g class="p body">
+        <ellipse cx="24" cy="33" rx="11.5" ry="13" fill="#F6F3EA"/>
+        <path d="M15 33 q3 9 9 9 q6 0 9 -9" fill="none" stroke="#DCD6C4" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M17 29 q2 3 4 0 M27 29 q2 3 4 0 M22 35 q2 3 4 0" fill="none" stroke="#DCD6C4" stroke-width="1.1" stroke-linecap="round"/>
+      </g>
+      <g class="p wingL"><path d="M13.2 27 Q7.4 36 12.4 45 Q16.8 41 17.2 33 Z" fill="#EDE8D8" stroke="#D5CEB8" stroke-width=".8" stroke-linejoin="round"/></g>
+      <g class="p wingR"><path d="M34.8 27 Q40.6 36 35.6 45 Q31.2 41 30.8 33 Z" fill="#EDE8D8" stroke="#D5CEB8" stroke-width=".8" stroke-linejoin="round"/></g>
+      <g class="p head">
+        <path d="M13 14 L15 6 L21 11 Z M35 14 L33 6 L27 11 Z" fill="#F4F1E8"/>
+        <circle cx="24" cy="21" r="11" fill="#F6F3EA"/>
+        <circle cx="19.2" cy="21" r="4.3" fill="#FFE9A0"/><circle cx="28.8" cy="21" r="4.3" fill="#FFE9A0"/>
+        <circle cx="19.6" cy="21.2" r="1.9" fill="#2A2418"/><circle cx="28.4" cy="21.2" r="1.9" fill="#2A2418"/>
+        <circle cx="20.2" cy="20.4" r=".6" fill="#fff"/><circle cx="29" cy="20.4" r=".6" fill="#fff"/>
+        <circle class="p lid" cx="19.2" cy="21" r="4.5" fill="#F6F3EA"/><circle class="p lid" cx="28.8" cy="21" r="4.5" fill="#F6F3EA"/>
+        <path d="M22.4 24.6 L24 27.6 L25.6 24.6 Z" fill="#E9A84C"/>
+      </g>
+      <g class="p legL"><path d="M20 45.5 h-1.5 M20 45.5 v-2.6 M22 45.5 v-2.6" fill="none" stroke="#E9A84C" stroke-width="1.6" stroke-linecap="round"/></g>
+      <g class="p legR"><path d="M26 45.5 v-2.6 M28 45.5 v-2.6 M28 45.5 h1.5" fill="none" stroke="#E9A84C" stroke-width="1.6" stroke-linecap="round"/></g>
     </svg>
-    <svg class="panda" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
-      <path d="M33 43 Q47 41 45 29 Q43 22 38 26 Q40 33 32 37 Z" fill="#C65A2C"/>
-      <path d="M40.2 37 q3.2 -1 4.2 -3.6 M41.6 31 q2.6 0 3.6 1.8" fill="none" stroke="#7F3418" stroke-width="1.8" stroke-linecap="round"/>
-      <ellipse cx="22" cy="35" rx="11" ry="11" fill="#C65A2C"/>
-      <ellipse cx="22" cy="38.5" rx="7" ry="6.5" fill="#4A2C22"/>
-      <ellipse cx="16.5" cy="44.5" rx="3.4" ry="2.4" fill="#33201A"/><ellipse cx="27.5" cy="44.5" rx="3.4" ry="2.4" fill="#33201A"/>
-      <circle cx="12.5" cy="12.5" r="4.4" fill="#C65A2C"/><circle cx="31.5" cy="12.5" r="4.4" fill="#C65A2C"/>
-      <circle cx="12.7" cy="12.9" r="2.3" fill="#F3E6D5"/><circle cx="31.3" cy="12.9" r="2.3" fill="#F3E6D5"/>
-      <ellipse cx="22" cy="20" rx="11.5" ry="9.5" fill="#C65A2C"/>
-      <ellipse cx="15.8" cy="23" rx="5.2" ry="4" fill="#F7EDE0"/><ellipse cx="28.2" cy="23" rx="5.2" ry="4" fill="#F7EDE0"/>
-      <ellipse cx="22" cy="24.2" rx="4" ry="3" fill="#F7EDE0"/>
-      <ellipse cx="17.6" cy="14.8" rx="2.2" ry="1.2" fill="#F7EDE0"/><ellipse cx="26.4" cy="14.8" rx="2.2" ry="1.2" fill="#F7EDE0"/>
-      <path d="M17.4 19.6 q-1.2 2.6 0 5 M26.6 19.6 q1.2 2.6 0 5" fill="none" stroke="#7F3418" stroke-width="1.2" stroke-linecap="round"/>
-      <circle cx="17.8" cy="18.6" r="1.6" fill="#2A1A14"/><circle cx="26.2" cy="18.6" r="1.6" fill="#2A1A14"/>
-      <circle cx="18.3" cy="18" r=".5" fill="#fff"/><circle cx="26.7" cy="18" r=".5" fill="#fff"/>
-      <ellipse cx="22" cy="22.4" rx="2" ry="1.4" fill="#2A1A14"/>
-      <path d="M22 23.6 v1.4 M19.8 25.4 q2.2 1.5 4.4 0" fill="none" stroke="#2A1A14" stroke-width=".9" stroke-linecap="round"/>
+    <svg class="panda pet" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
+      <ellipse class="p shadow" cx="23" cy="47" rx="13" ry="1.8" fill="#000" opacity=".22"/>
+      <g class="p tail">
+        <path d="M33 43 Q47 41 45 29 Q43 22 38 26 Q40 33 32 37 Z" fill="#C65A2C"/>
+        <path d="M40.2 37 q3.2 -1 4.2 -3.6 M41.6 31 q2.6 0 3.6 1.8" fill="none" stroke="#7F3418" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <g class="p body"><ellipse cx="22" cy="35" rx="11" ry="11" fill="#C65A2C"/><ellipse cx="22" cy="38.5" rx="7" ry="6.5" fill="#4A2C22"/></g>
+      <g class="p legL"><ellipse cx="15.2" cy="44.4" rx="4.2" ry="2.7" fill="#33201A"/></g>
+      <g class="p legR"><ellipse cx="28.8" cy="44.4" rx="4.2" ry="2.7" fill="#33201A"/></g>
+      <g class="p armL"><ellipse cx="12.6" cy="38.6" rx="2.9" ry="6.2" fill="#3A241C"/></g>
+      <g class="p armR"><ellipse cx="31.4" cy="38.6" rx="2.9" ry="6.2" fill="#3A241C"/></g>
+      <g class="p head">
+        <circle cx="12.5" cy="12.5" r="4.4" fill="#C65A2C"/><circle cx="31.5" cy="12.5" r="4.4" fill="#C65A2C"/>
+        <circle cx="12.7" cy="12.9" r="2.3" fill="#F3E6D5"/><circle cx="31.3" cy="12.9" r="2.3" fill="#F3E6D5"/>
+        <ellipse cx="22" cy="20" rx="11.5" ry="9.5" fill="#C65A2C"/>
+        <ellipse cx="15.8" cy="23" rx="5.2" ry="4" fill="#F7EDE0"/><ellipse cx="28.2" cy="23" rx="5.2" ry="4" fill="#F7EDE0"/>
+        <ellipse cx="22" cy="24.2" rx="4" ry="3" fill="#F7EDE0"/>
+        <ellipse cx="17.6" cy="14.8" rx="2.2" ry="1.2" fill="#F7EDE0"/><ellipse cx="26.4" cy="14.8" rx="2.2" ry="1.2" fill="#F7EDE0"/>
+        <path d="M17.4 19.6 q-1.2 2.6 0 5 M26.6 19.6 q1.2 2.6 0 5" fill="none" stroke="#7F3418" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="17.8" cy="18.6" r="1.6" fill="#2A1A14"/><circle cx="26.2" cy="18.6" r="1.6" fill="#2A1A14"/>
+        <circle cx="18.3" cy="18" r=".5" fill="#fff"/><circle cx="26.7" cy="18" r=".5" fill="#fff"/>
+        <circle class="p lid" cx="17.8" cy="18.6" r="2.1" fill="#C65A2C"/><circle class="p lid" cx="26.2" cy="18.6" r="2.1" fill="#C65A2C"/>
+        <ellipse cx="22" cy="22.4" rx="2" ry="1.4" fill="#2A1A14"/>
+        <path d="M22 23.6 v1.4 M19.8 25.4 q2.2 1.5 4.4 0" fill="none" stroke="#2A1A14" stroke-width=".9" stroke-linecap="round"/>
+      </g>
     </svg>
-    <svg class="frog" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
-      <ellipse cx="11" cy="42" rx="6" ry="3.4" fill="#6AAE76" stroke="#3F8F57" stroke-width=".9"/><ellipse cx="37" cy="42" rx="6" ry="3.4" fill="#6AAE76" stroke="#3F8F57" stroke-width=".9"/>
-      <ellipse cx="24" cy="36" rx="12.5" ry="9.5" fill="#86C38A"/>
-      <path d="M11.8 34 Q24 21 36.2 34 Q24 29.5 11.8 34 Z" fill="#3F8F57"/>
-      <ellipse cx="24" cy="39.5" rx="7.6" ry="5.6" fill="#DDF1D0"/>
-      <ellipse cx="24" cy="27" rx="11.2" ry="7.6" fill="#7DBB83"/>
-      <path d="M13 25.6 Q24 14.5 35 25.6 Q24 21 13 25.6 Z" fill="#3F8F57"/>
-      <circle cx="17" cy="32.5" r="1.1" fill="#2F7A48" opacity=".75"/><circle cx="22" cy="30.6" r="1" fill="#2F7A48" opacity=".75"/><circle cx="27.5" cy="31" r="1.1" fill="#2F7A48" opacity=".75"/><circle cx="32" cy="33" r="1" fill="#2F7A48" opacity=".75"/>
-      <circle cx="16.4" cy="19.6" r="4.8" fill="#7DBB83" stroke="#3F8F57" stroke-width="1"/><circle cx="31.6" cy="19.6" r="4.8" fill="#7DBB83" stroke="#3F8F57" stroke-width="1"/>
-      <circle cx="16.4" cy="19.8" r="3.1" fill="#F2D98B"/><circle cx="31.6" cy="19.8" r="3.1" fill="#F2D98B"/>
-      <ellipse cx="16.4" cy="19.9" rx="2.3" ry="1.1" fill="#1F3B2A"/><ellipse cx="31.6" cy="19.9" rx="2.3" ry="1.1" fill="#1F3B2A"/>
-      <circle cx="15.5" cy="18.7" r=".6" fill="#fff"/><circle cx="30.7" cy="18.7" r=".6" fill="#fff"/>
-      <path d="M17 29.6 Q24 33.2 31 29.6" fill="none" stroke="#2E6B45" stroke-width="1.2" stroke-linecap="round"/>
-      <circle cx="22.2" cy="26" r=".55" fill="#2E6B45"/><circle cx="25.8" cy="26" r=".55" fill="#2E6B45"/>
+    <svg class="frog pet" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
+      <ellipse class="p shadow" cx="24" cy="47" rx="14" ry="1.8" fill="#000" opacity=".2"/>
+      <g class="p legL"><ellipse cx="11" cy="42" rx="6" ry="3.4" fill="#6AAE76" stroke="#3F8F57" stroke-width=".9"/></g>
+      <g class="p legR"><ellipse cx="37" cy="42" rx="6" ry="3.4" fill="#6AAE76" stroke="#3F8F57" stroke-width=".9"/></g>
+      <g class="p body">
+        <ellipse cx="24" cy="36" rx="12.5" ry="9.5" fill="#86C38A"/>
+        <path d="M11.8 34 Q24 21 36.2 34 Q24 29.5 11.8 34 Z" fill="#3F8F57"/>
+        <g class="p belly"><ellipse cx="24" cy="39.5" rx="7.6" ry="5.6" fill="#DDF1D0"/></g>
+      </g>
+      <g class="p head">
+        <ellipse cx="24" cy="27" rx="11.2" ry="7.6" fill="#7DBB83"/>
+        <path d="M13 25.6 Q24 14.5 35 25.6 Q24 21 13 25.6 Z" fill="#3F8F57"/>
+        <circle cx="17" cy="32.5" r="1.1" fill="#2F7A48" opacity=".75"/><circle cx="22" cy="30.6" r="1" fill="#2F7A48" opacity=".75"/><circle cx="27.5" cy="31" r="1.1" fill="#2F7A48" opacity=".75"/><circle cx="32" cy="33" r="1" fill="#2F7A48" opacity=".75"/>
+        <circle cx="16.4" cy="19.6" r="4.8" fill="#7DBB83" stroke="#3F8F57" stroke-width="1"/><circle cx="31.6" cy="19.6" r="4.8" fill="#7DBB83" stroke="#3F8F57" stroke-width="1"/>
+        <circle cx="16.4" cy="19.8" r="3.1" fill="#F2D98B"/><circle cx="31.6" cy="19.8" r="3.1" fill="#F2D98B"/>
+        <ellipse cx="16.4" cy="19.9" rx="2.3" ry="1.1" fill="#1F3B2A"/><ellipse cx="31.6" cy="19.9" rx="2.3" ry="1.1" fill="#1F3B2A"/>
+        <circle cx="15.5" cy="18.7" r=".6" fill="#fff"/><circle cx="30.7" cy="18.7" r=".6" fill="#fff"/>
+        <ellipse class="p lid" cx="16.4" cy="19.6" rx="4.6" ry="4.6" fill="#7DBB83"/><ellipse class="p lid" cx="31.6" cy="19.6" rx="4.6" ry="4.6" fill="#7DBB83"/>
+        <path d="M17 29.6 Q24 33.2 31 29.6" fill="none" stroke="#2E6B45" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="22.2" cy="26" r=".55" fill="#2E6B45"/><circle cx="25.8" cy="26" r=".55" fill="#2E6B45"/>
+      </g>
       <ellipse cx="18" cy="45.6" rx="3.8" ry="1.7" fill="#A8D8A0" stroke="#3F8F57" stroke-width=".8"/><ellipse cx="30" cy="45.6" rx="3.8" ry="1.7" fill="#A8D8A0" stroke="#3F8F57" stroke-width=".8"/>
     </svg>
-    <svg class="cat" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
+    <svg class="cat pet" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
       <defs><radialGradient id="catGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#CFD6FF" stop-opacity=".5"/><stop offset=".6" stop-color="#CFD6FF" stop-opacity=".16"/><stop offset="1" stop-color="#CFD6FF" stop-opacity="0"/></radialGradient></defs>
       <circle class="cat-halo" cx="24" cy="29" r="25" fill="url(#catGlow)"/>
-      <path d="M31 46 Q45 47 44 35.4 Q43.6 30.4 40 31.4" fill="none" stroke="#8E9AD6" stroke-width="4.4" stroke-linecap="round"/>
-      <path d="M31 46 Q45 47 44 35.4 Q43.6 30.4 40 31.4" fill="none" stroke="#2B3350" stroke-width="3" stroke-linecap="round"/>
-      <ellipse cx="23.5" cy="37" rx="8.6" ry="10.2" fill="#2B3350" stroke="#8E9AD6" stroke-width="1"/>
-      <ellipse cx="23.5" cy="40" rx="4" ry="6" fill="#3C4672"/>
-      <ellipse cx="20" cy="45.6" rx="2.9" ry="1.8" fill="#3C4672" stroke="#8E9AD6" stroke-width=".8"/><ellipse cx="27" cy="45.6" rx="2.9" ry="1.8" fill="#3C4672" stroke="#8E9AD6" stroke-width=".8"/>
-      <path d="M14.4 18.5 L15 7.6 L22 13.4 Z M32.6 18.5 L32 7.6 L25 13.4 Z" fill="#2B3350" stroke="#8E9AD6" stroke-width="1" stroke-linejoin="round"/>
-      <path d="M16.3 15.6 L16.6 10.8 L20 13.4 Z M30.7 15.6 L30.4 10.8 L27 13.4 Z" fill="#D69AB0" opacity=".8"/>
-      <ellipse cx="23.5" cy="22" rx="10" ry="8.8" fill="#2B3350" stroke="#8E9AD6" stroke-width="1"/>
-      <circle cx="19.3" cy="22" r="5.6" fill="#FFE9A8" opacity=".18"/><circle cx="27.7" cy="22" r="5.6" fill="#FFE9A8" opacity=".18"/>
-      <circle cx="19.3" cy="22" r="3.4" fill="#FFE9A8"/><circle cx="27.7" cy="22" r="3.4" fill="#FFE9A8"/>
-      <ellipse cx="19.3" cy="22.2" rx="1.5" ry="2.5" fill="#1A1F36"/><ellipse cx="27.7" cy="22.2" rx="1.5" ry="2.5" fill="#1A1F36"/>
-      <circle cx="18.5" cy="20.9" r=".85" fill="#fff"/><circle cx="26.9" cy="20.9" r=".85" fill="#fff"/><circle cx="20.3" cy="23.4" r=".4" fill="#fff"/><circle cx="28.7" cy="23.4" r=".4" fill="#fff"/>
-      <ellipse cx="15.4" cy="26.4" rx="1.8" ry="1" fill="#F2A6BC" opacity=".55"/><ellipse cx="31.6" cy="26.4" rx="1.8" ry="1" fill="#F2A6BC" opacity=".55"/>
-      <path d="M22.7 25.8 h1.6 l-.8 1.1 Z" fill="#F2A6BC"/>
-      <path d="M23.5 26.9 q-1.2 1.3 -2.3 .5 M23.5 26.9 q1.2 1.3 2.3 .5" fill="none" stroke="#AEB8E6" stroke-width=".7" stroke-linecap="round"/>
-      <path d="M13.8 25.8 l-5 -.8 M13.8 27.2 l-5 1.2 M33.2 25.8 l5 -.8 M33.2 27.2 l5 1.2" stroke="#AEB8E6" stroke-width=".5" stroke-linecap="round"/>
+      <ellipse class="p shadow" cx="24" cy="47" rx="12" ry="1.7" fill="#000" opacity=".3"/>
+      <g class="p tail">
+        <path d="M31 46 Q45 47 44 35.4 Q43.6 30.4 40 31.4" fill="none" stroke="#8E9AD6" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M31 46 Q45 47 44 35.4 Q43.6 30.4 40 31.4" fill="none" stroke="#2B3350" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="p body"><ellipse cx="23.5" cy="37" rx="8.6" ry="10.2" fill="#2B3350" stroke="#8E9AD6" stroke-width="1"/><ellipse cx="23.5" cy="40" rx="4" ry="6" fill="#3C4672"/></g>
+      <g class="p armL"><ellipse cx="20.2" cy="41.4" rx="2.6" ry="5.8" fill="#3C4672" stroke="#8E9AD6" stroke-width=".8"/><ellipse cx="20" cy="46" rx="2.9" ry="1.8" fill="#3C4672" stroke="#8E9AD6" stroke-width=".8"/></g>
+      <g class="p armR"><ellipse cx="26.8" cy="41.4" rx="2.6" ry="5.8" fill="#3C4672" stroke="#8E9AD6" stroke-width=".8"/><ellipse cx="27" cy="46" rx="2.9" ry="1.8" fill="#3C4672" stroke="#8E9AD6" stroke-width=".8"/></g>
+      <g class="p head">
+        <path d="M14.4 18.5 L15 7.6 L22 13.4 Z M32.6 18.5 L32 7.6 L25 13.4 Z" fill="#2B3350" stroke="#8E9AD6" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M16.3 15.6 L16.6 10.8 L20 13.4 Z M30.7 15.6 L30.4 10.8 L27 13.4 Z" fill="#D69AB0" opacity=".8"/>
+        <ellipse cx="23.5" cy="22" rx="10" ry="8.8" fill="#2B3350" stroke="#8E9AD6" stroke-width="1"/>
+        <circle cx="19.3" cy="22" r="5.6" fill="#FFE9A8" opacity=".18"/><circle cx="27.7" cy="22" r="5.6" fill="#FFE9A8" opacity=".18"/>
+        <circle cx="19.3" cy="22" r="3.4" fill="#FFE9A8"/><circle cx="27.7" cy="22" r="3.4" fill="#FFE9A8"/>
+        <ellipse cx="19.3" cy="22.2" rx="1.5" ry="2.5" fill="#1A1F36"/><ellipse cx="27.7" cy="22.2" rx="1.5" ry="2.5" fill="#1A1F36"/>
+        <circle cx="18.5" cy="20.9" r=".85" fill="#fff"/><circle cx="26.9" cy="20.9" r=".85" fill="#fff"/><circle cx="20.3" cy="23.4" r=".4" fill="#fff"/><circle cx="28.7" cy="23.4" r=".4" fill="#fff"/>
+        <ellipse class="p lid" cx="19.3" cy="22" rx="3.9" ry="3.9" fill="#2B3350"/><ellipse class="p lid" cx="27.7" cy="22" rx="3.9" ry="3.9" fill="#2B3350"/>
+        <ellipse cx="15.4" cy="26.4" rx="1.8" ry="1" fill="#F2A6BC" opacity=".55"/><ellipse cx="31.6" cy="26.4" rx="1.8" ry="1" fill="#F2A6BC" opacity=".55"/>
+        <path d="M22.7 25.8 h1.6 l-.8 1.1 Z" fill="#F2A6BC"/>
+        <path d="M23.5 26.9 q-1.2 1.3 -2.3 .5 M23.5 26.9 q1.2 1.3 2.3 .5" fill="none" stroke="#AEB8E6" stroke-width=".7" stroke-linecap="round"/>
+        <path d="M13.8 25.8 l-5 -.8 M13.8 27.2 l-5 1.2 M33.2 25.8 l5 -.8 M33.2 27.2 l5 1.2" stroke="#AEB8E6" stroke-width=".5" stroke-linecap="round"/>
+      </g>
     </svg>
     <details class="feel" id="feel">
       <summary>Feel</summary>
@@ -487,7 +525,97 @@ const CATS = [
     "The heat of a chili is still quoted in Scoville units. Pharmacist Wilbur Scoville devised the original test in 1912.",
     "Aztec traders used cacao beans as currency, and chocolate began as a bitter drink instead of a sweet bar.",
     "India is the world's largest producer and consumer of spices, and it grows the large majority of the world's turmeric.",
-    "Early cultivated carrots were purple or yellow. Orange carrots became widespread in Europe around the 1600s."
+    "Early cultivated carrots were purple or yellow. Orange carrots became widespread in Europe around the 1600s.",
+    "Much of the wasabi served outside Japan is horseradish dyed green. Real wasabi is hard to grow, and its sharp flavor fades within minutes of being grated.",
+    "Tomatoes came to Europe from the Americas in the 1500s. Many Europeans were wary of them for years, long before they became central to Italian cooking.",
+    "Sourdough rises without packaged yeast. Wild yeast and lactic acid bacteria live together in the starter, and the bacteria give the loaf its gentle tang.",
+    "Cheddar cheese takes its name from the village of Cheddar in Somerset, England. It was first made there centuries ago and was aged in the nearby caves of Cheddar Gorge.",
+    "Kimchi once had no chili in it. Chili peppers reached Korea only after the late 1500s, so earlier kimchi was seasoned with salt, garlic and other flavors.",
+    "A coffee bean is the seed of a small red fruit called the coffee cherry. Each cherry usually holds two seeds, which are dried and then roasted.",
+    "Vanilla comes from an orchid. Outside Mexico the flowers must be pollinated by hand, a method found in 1841 by Edmond Albius, a young enslaved boy on Reunion Island.",
+    "The pineapple was named by European explorers who thought it looked like a pine cone. The word apple was then added because it was a fruit.",
+    "Peanuts are not true nuts. They are legumes, related to beans and lentils, and the pods ripen underground after the flower stalk bends down and buries them.",
+    "It takes about 40 litres of maple sap to make one litre of maple syrup. The sap is boiled until most of its water has evaporated.",
+    "Early sushi was a way to keep fish for months. Cooks packed it in fermented rice, and the rice was thrown away. This method began in Southeast Asia.",
+    "Gluten forms when wheat flour meets water and is kneaded. The more the dough is worked, the stronger and stretchier the network becomes.",
+    "Popcorn pops because each kernel holds a tiny drop of water. As it heats, the water turns to steam, pressure builds, and the hard shell finally bursts open.",
+    "Cinnamon is the inner bark of a tree. Harvesters peel thin strips, which curl into the familiar quills as they dry.",
+    "Black pepper comes from the Malabar coast of India. Traders carried it across the Indian Ocean for thousands of years, and it was once among the most valued goods in Europe.",
+    "Raw olives are far too bitter to eat. A compound called oleuropein must be removed by curing in brine, lye or salt before they become pleasant.",
+    "Mexican cooks have long soaked dried corn in limewater, a process called nixtamalization. It softens the kernels for tortilla dough and makes the corn more nourishing.",
+    "Umami was named in 1908 by Japanese chemist Kikunae Ikeda. He traced the savory taste of kombu broth to glutamate and gave the fifth taste its name.",
+    "Fortune cookies are not a Chinese tradition. Their history is tied to Japanese American bakeries in California, and they became popular in Chinese restaurants in the United States.",
+    "Injera, the sour flatbread of Ethiopia and Eritrea, is made from teff. This tiny grain is ground into batter and left to ferment for a few days.",
+    "Turkish coffee is made by simmering finely ground coffee in a small pot called a cezve. UNESCO recognized its culture and tradition in 2013.",
+    "In 2017, UNESCO recognized the art of the Neapolitan pizzaiolo, the skill of Naples pizza makers, as part of the world's intangible cultural heritage.",
+    "In France, a baguette sold as de tradition is governed by a 1993 decree. It must be made on site from flour, water, salt and yeast or sourdough. UNESCO honored baguette craft in 2022.",
+    "Tofu has been made in China for well over a thousand years. Soy milk is curdled with a coagulant, then pressed into blocks much as cheese is.",
+    "Natto, a Japanese dish of fermented soybeans, gets its sticky strings from the bacterium Bacillus subtilis. Its strong smell and stretchy texture surprise many first-time eaters.",
+    "Cassava is a staple root for hundreds of millions of people in the tropics. Cooks must peel, soak or cook it properly to remove natural compounds in the raw root.",
+    "The name basmati is often translated as fragrant. This long-grain rice from the foothills of the Himalayas lengthens rather than widens as it cooks.",
+    "Miso is made by fermenting soybeans with salt and koji, a mold called Aspergillus oryzae. Depending on the recipe, it can age from a few weeks to several years.",
+    "White, green, oolong and black tea all come from the same plant, Camellia sinensis. The differences come from how the leaves are processed after picking.",
+    "Chili peppers are native to the Americas. Before Columbus, the cuisines of India, Thailand and Sichuan had no chilies, and used black pepper and ginger for heat.",
+    "Peru is home to thousands of potato varieties. Andean farmers began cultivating the potato many thousands of years ago, and they still grow it in many colors and shapes.",
+    "Almost all the bananas in international trade are Cavendish bananas. They are grown from cuttings, so the plants are nearly genetic copies of one another.",
+    "Paella takes its name from the wide, shallow pan it is cooked in. In Valencian, the word paella simply means pan.",
+    "Tacos al pastor were shaped by Lebanese immigrants to Mexico. They brought the vertical spit used for shawarma, and cooks there adapted it to pork and local spices.",
+    "Couscous is steamed granules of semolina, long eaten across North Africa. In 2020, UNESCO recognized its knowledge and practices, a joint listing from four countries.",
+    "In 2013, UNESCO recognized kimjang, the Korean tradition of making and sharing kimchi in late autumn. Families and neighbors often prepare huge batches together.",
+    "Mochi is made from glutinous rice pounded into a smooth, stretchy dough. At Japanese New Year it is traditionally pounded by hand with a heavy wooden mallet.",
+    "Soy sauce is made by fermenting soybeans and roasted wheat with salt. Traditional brewers let the mixture age for months to develop its deep flavor.",
+    "A mango is related to the cashew and the pistachio. All three belong to the same plant family, Anacardiaceae.",
+    "Many Indigenous peoples of North America grew the three sisters together: corn, beans and squash. The corn holds up the beans, and the squash leaves shade the soil.",
+    "Wheat was first domesticated about 10,000 years ago in the Fertile Crescent, which stretches across parts of the modern Middle East.",
+    "A Sumerian hymn to Ninkasi, goddess of beer, was written down around 1800 BCE. It is often read as a brewing recipe that uses barley bread to make beer.",
+    "Evidence of winemaking about 8,000 years ago has been found in Georgia. Wine there is still fermented in large clay vessels called qvevri, buried in the ground.",
+    "Sake is brewed, not distilled, and its rice is polished before use. The more of the outer grain is removed, the cleaner and more delicate the sake tends to taste.",
+    "Tequila can only be made from blue agave. By Mexican law it must be produced in designated regions, mainly the state of Jalisco.",
+    "Dim sum is closely tied to the tea houses of southern China. Small plates came to be served alongside tea, which is why going for dim sum is called yum cha, meaning drink tea.",
+    "Ceviche, a Peruvian dish of raw fish cured in citrus juice, works because the acid firms the fish. Peru has declared it part of its national heritage.",
+    "Garlic gets its sharp smell only when it is cut or crushed. This breaks cells apart and lets a compound called alliin turn into allicin.",
+    "Onions make people cry because cutting them releases a gas. It irritates the eyes, and the tears are the body's way of rinsing it away.",
+    "Avocados do not ripen on the tree. They soften only after being picked, and the word comes from the Nahuatl ahuacatl.",
+    "Brown and white eggs differ mainly in the breed of hen that laid them. Shell color is set by genetics, and it does not change the taste or nutrition.",
+    "Bibimbap is a Korean rice dish whose name means mixed rice. It is served with vegetables, egg and chili paste, and stirred together just before eating.",
+    "Tempura came to Japan through Portuguese traders and missionaries in the 1500s. Japanese cooks later refined the light, crisp batter into a cuisine of its own.",
+    "The word curry is usually traced to the Tamil word kari, meaning sauce. British traders later turned it into a general name for spiced dishes from South Asia.",
+    "Rooibos, the red bush tea, is grown almost entirely in the Cederberg region of South Africa. It is naturally free of caffeine.",
+    "Matcha tea plants are shaded for several weeks before harvest. The shade raises the amount of chlorophyll in the leaves, and the dried leaves are then ground into powder.",
+    "The word vinegar comes from the French vin aigre, meaning sour wine. Vinegar forms when bacteria turn the alcohol in wine or cider into acetic acid.",
+    "Tamarind trees are native to Africa, yet the sour pulp of the pods is now vital to dishes in India, Thailand and Mexico.",
+    "Pad Thai became a national dish in the 1930s and 1940s. Thailand's government promoted rice noodles then, partly to encourage a shared national identity.",
+    "Cocoa butter melts at close to body temperature, which is why good chocolate snaps in the hand but melts smoothly on the tongue.",
+    "Worcestershire sauce was created in Worcester, England, in the 1830s. It is made by aging ingredients including vinegar and anchovies for a long time.",
+    "The kiwifruit is native to China. It was once called Chinese gooseberry, and New Zealand growers renamed it kiwifruit in the mid 1900s for export.",
+    "Quinoa is not a true grain but the seed of a plant related to spinach. It was grown in the Andes for thousands of years.",
+    "Sugar cane was first cultivated in New Guinea thousands of years ago. It then spread through Asia, the Middle East and eventually the Americas.",
+    "Sweet potatoes are not close relatives of potatoes. The sweet potato belongs to the morning glory family, while the potato belongs to the nightshade family.",
+    "Truffles grow underground, attached to tree roots. Because they cannot be seen, hunters have long used trained pigs and dogs to find them by smell.",
+    "Brazil nuts grow on very tall Amazon trees and are pollinated by large native bees. This makes them hard to farm, so most are still gathered from wild forests.",
+    "An almond is the seed of a fruit related to the peach. The tree's fruit looks like a small, leathery green peach with a stone inside.",
+    "Bubble tea began in Taiwan in the 1980s. Chewy tapioca pearls were added to sweet milk tea, and the drink spread across the world.",
+    "Bagels are boiled briefly before they are baked. The boiling sets the crust and gives the bagel its shiny skin and dense, chewy texture.",
+    "Ancient Romans loved garum, a fish sauce made by fermenting fish in salt. Similar sauces are still used daily in Thai and Vietnamese cooking.",
+    "Maize was domesticated from a wild grass called teosinte in southern Mexico around 9,000 years ago. The first small cobs were far smaller than modern corn.",
+    "The browning of seared steak and baked bread is called the Maillard reaction. French chemist Louis-Camille Maillard described it in 1912.",
+    "Dutch process cocoa is cocoa treated with an alkali. Dutch chemist Coenraad van Houten developed the method in 1828, giving darker, milder chocolate.",
+    "The orange is a natural hybrid of pomelo and mandarin. The grapefruit is a later cross of the pomelo and the sweet orange.",
+    "Nutmeg and mace come from the same fruit. The seed is nutmeg, and the lacy red coating around it is dried to make mace.",
+    "Cloves are the unopened flower buds of a tropical tree. Harvesters pick them by hand and dry them until they turn dark brown.",
+    "Capers are the unopened flower buds of a Mediterranean shrub. They are pickled in brine or packed in salt, which mellows their sharp, tangy flavor.",
+    "Sichuan peppercorns are not related to black pepper. They are the dried husks of a prickly ash tree, and they cause a tingling, numbing feeling on the tongue.",
+    "Birds do not feel the heat of chili peppers, though mammals do. This helps the plants, as birds eat the fruit and spread the seeds.",
+    "Cranberries grow on low vines in bogs and are often harvested by flooding the field. The berries have tiny air pockets, so they float to the surface.",
+    "Cacao trees grow only in a narrow band around the equator, within roughly 20 degrees north and south, where it is warm, humid and shaded.",
+    "Arepas are round cornmeal cakes eaten daily in Venezuela and Colombia. Cooks grill, fry or bake them and then fill them or serve them on the side.",
+    "Pomegranates are native to Persia and the surrounding region. Their jewel-like seeds feature in Persian stews such as fesenjan, where the juice is cooked into a rich sauce.",
+    "Dates have been grown in the deserts of the Middle East and North Africa for thousands of years. Date palms thrive in heat with roots reaching down to underground water.",
+    "Lentils are one of the oldest cultivated crops. Remains found in the Near East show that people were growing them more than 8,000 years ago.",
+    "Congee, a rice porridge eaten across Asia, is made by cooking rice in much more water than usual. Each region has its own toppings, from salted egg to ginger.",
+    "Ghee is butter simmered until its water and milk solids are removed. This clarified butter keeps well without refrigeration, one reason it became a staple in South Asia.",
+    "Mustard seeds taste mild until they are crushed and mixed with liquid. This triggers a reaction that creates the pungent heat of mustard.",
+    "Banana leaves are used as plates and cooking wrappers across South and Southeast Asia and Latin America. They add a faint grassy aroma when steamed or grilled."
   ]},
   { id: "tourism", name: "Tourism", hue: 175, facts: [
     "Vatican City is the smallest country in the world. It covers about 0.44 square kilometres, around 109 acres.",
@@ -499,7 +627,97 @@ const CATS = [
     "Jaisalmer Fort in Rajasthan is a living fort. Families still live inside its old walls.",
     "Angkor Wat in Cambodia is the largest religious monument in the world, covering more than 160 hectares.",
     "The Eiffel Tower can grow up to about 15 centimetres taller on a hot day, because its iron expands in the heat.",
-    "Petra in Jordan was carved from rock by the Nabataeans, who grew rich as traders on desert caravan routes."
+    "Petra in Jordan was carved from rock by the Nabataeans, who grew rich as traders on desert caravan routes.",
+    "Iceland's Blue Lagoon is not a natural spring. Its milky blue water is runoff from a nearby geothermal power plant, rich in silica and minerals.",
+    "Climbing Uluru in Australia was closed in 2019. The rock is sacred to the Anangu people, who have long asked visitors to respect it from the ground.",
+    "Salar de Uyuni in Bolivia is the largest salt flat on Earth. After a thin layer of rain settles, it turns into a vast natural mirror of the sky.",
+    "Lake Baikal in Siberia is the deepest lake on Earth. It holds about one fifth of the planet's unfrozen fresh water.",
+    "Paro Taktsang, the Tiger's Nest monastery in Bhutan, clings to a cliff roughly 900 metres above the valley floor. Visitors reach it on foot or by mule.",
+    "Hagia Sophia in Istanbul was completed in 537 under Emperor Justinian. Its great dome helped it remain the largest cathedral in the world for almost a thousand years.",
+    "Derinkuyu in Cappadocia, Turkey, is an underground city carved from soft volcanic rock. It reaches about 85 metres down and could shelter as many as 20,000 people along with their livestock and food.",
+    "Easter Island has nearly 900 moai statues. Most were carved from volcanic rock at a single quarry on the Rano Raraku volcano.",
+    "Charles Darwin visited the Galapagos Islands in 1835. The differences he saw among the local wildlife later helped shape his ideas about evolution.",
+    "Victoria Falls on the Zambia and Zimbabwe border is known locally as Mosi-oa-Tunya. The name means the smoke that thunders.",
+    "Mount Fuji became a World Heritage Site in 2013 as a cultural landscape. It was honoured as a sacred peak and a long-standing source of inspiration for artists.",
+    "Kyoto was the imperial capital of Japan for more than a thousand years, from 794 until 1868. That is why it holds so many old temples and shrines.",
+    "Ha Long Bay in Vietnam contains close to 2,000 limestone islands and islets. Many rise steeply from calm green water.",
+    "Bagan in Myanmar was a royal capital between the 11th and 13th centuries. Its plain is dotted with more than 2,000 surviving temples and pagodas.",
+    "Borobudur in Indonesia is the largest Buddhist temple in the world. Built in the 9th century, it lay hidden under ash and jungle until it was rediscovered in the early 1800s.",
+    "The Great Barrier Reef is not one reef but a chain of nearly 3,000 individual reefs. Together they stretch for more than 2,000 kilometres along Australia's coast.",
+    "The Trans-Siberian Railway links Moscow with Vladivostok and crosses eight time zones. The journey covers more than 9,000 kilometres.",
+    "Amsterdam's 17th century canal ring is a World Heritage Site. It was planned as a series of curving waterways, and the city still follows that design.",
+    "Mont Saint-Michel in France becomes an island for a few hours, only at the highest tides. The bay around it has a tidal range of up to about 15 metres, the largest in continental Europe.",
+    "Santorini's curved shape is the rim of a volcanic caldera. A huge eruption around 1600 BCE blew out the centre and left a bay behind.",
+    "The name Great Zimbabwe comes from Shona words meaning stone houses. This medieval city was built from carefully fitted granite blocks without any mortar.",
+    "Timbuktu in Mali was a centre of learning and trade in the 15th and 16th centuries. Its libraries still hold thousands of old handwritten manuscripts.",
+    "Lalibela in Ethiopia has eleven churches carved down into solid rock, in the 12th and 13th centuries. Each was cut from the top, not built from the ground up.",
+    "The Great Pyramid of Giza was the tallest human-made structure in the world for more than 3,800 years. It was built around 2560 BCE.",
+    "Sossusvlei in Namibia is famous for red desert dunes. Some of them rise more than 300 metres, among the highest dunes anywhere.",
+    "Each year more than a million wildebeest travel in a great circle through the Serengeti and Kenya's Maasai Mara. They follow the rains and fresh grass.",
+    "Table Mountain in Cape Town has a flat top and sits inside the Cape Floral Region. This is the smallest of the world's six plant kingdoms, yet it is very rich in species.",
+    "Six of the world's baobab species grow only in Madagascar. The Avenue of the Baobabs near Morondava, lined with giant Grandidier's baobabs, is one of the island's most famous sights.",
+    "The coco de mer palm grows wild only on two Seychelles islands, Praslin and Curieuse. It produces the largest seed of any plant, which can weigh up to about 25 kilograms.",
+    "The Maldives is the lowest-lying country on Earth. Its islands average only about 1.5 metres above sea level.",
+    "Singapore's name comes from the Sanskrit Singapura, meaning lion city. Despite the name, no lions are known to have lived on the island.",
+    "Japan's first Shinkansen bullet train began running in 1964, just before the Tokyo Olympics. It linked Tokyo and Osaka in about four hours.",
+    "Himeji Castle in Japan is nicknamed the White Heron for its bright walls. Most of it dates from the early 1600s, and it has survived wars and earthquakes.",
+    "Nara Park in Japan is home to more than a thousand free-roaming deer. They are traditionally seen as messengers of the gods at the nearby Kasuga shrine.",
+    "On Jeju Island in South Korea, the haenyeo are women who dive for seafood without breathing equipment. Their tradition is listed by UNESCO as intangible heritage.",
+    "The Terracotta Army near Xi'an was found in 1974 by farmers digging a well. The thousands of clay soldiers were buried with China's first emperor.",
+    "The Forbidden City in Beijing has around 980 buildings. It was the home of 24 emperors during the Ming and Qing dynasties.",
+    "Machu Picchu was built around 1450 as a royal estate for the Inca ruler Pachacuti. It sits high in the Andes of Peru, at about 2,430 metres above sea level.",
+    "Lumbini in Nepal is the birthplace of the Buddha, and it draws pilgrims from across Asia. A pillar set up by Emperor Ashoka in the 3rd century BCE marks the site.",
+    "Sigiriya in Sri Lanka is a fortress palace on top of a huge rock, built in the 5th century. Its gardens at the base include ponds and fountains.",
+    "The Darjeeling Himalayan Railway in India opened in 1881. Its narrow-gauge steam trains still climb through tea country, and the line is a World Heritage Site.",
+    "Wadi Rum in Jordan is also called the Valley of the Moon. Its red sand and tall sandstone cliffs have been used as a backdrop for many films.",
+    "The shore of the Dead Sea is about 430 metres below sea level, the lowest dry land on Earth. The water is so salty that swimmers float with ease.",
+    "Persepolis in Iran was begun around 518 BCE by Darius I. It served as a ceremonial capital of the Persian Empire.",
+    "Samarkand in Uzbekistan was a major stop on the Silk Road. Its Registan square is framed by three grand madrasas covered in blue tilework.",
+    "Mongolia's Naadam festival celebrates three traditional sports: wrestling, archery and horse racing. It takes place each summer and has deep roots in nomadic life.",
+    "Saint Petersburg was founded in 1703 by Peter the Great. In early summer its white nights bring a soft glow that lasts almost until dawn.",
+    "The Hurtigruten coastal ferry has sailed along the Norwegian coast since 1893. It calls at dozens of small ports on its way north past the Arctic Circle.",
+    "Thingvellir in Iceland is where the Althing, one of the world's oldest parliaments, first met in 930. The valley also lies on the rift between two tectonic plates.",
+    "The Giant's Causeway in Northern Ireland has about 40,000 interlocking basalt columns. They formed from cooling lava roughly 60 million years ago.",
+    "Some of the stones at Stonehenge were brought from the Preseli Hills in Wales, about 240 kilometres away. The monument was raised in stages over many centuries.",
+    "Construction of the Sagrada Familia in Barcelona began in 1882. Architect Antoni Gaudi worked on it for more than forty years and left detailed models that builders still study today.",
+    "The Camino de Santiago is a network of pilgrim routes ending at Santiago de Compostela in Spain. People have walked it for more than a thousand years.",
+    "Pompeii was buried by ash from Mount Vesuvius in 79 CE. The ash preserved streets, shops and even painted walls with remarkable detail.",
+    "The Leaning Tower of Pisa began to tilt while it was still being built in the 12th century. The soft ground beneath one side could not carry the weight.",
+    "The Meteora monasteries in Greece sit on top of tall sandstone pillars. Monks began building them in the 14th century, reaching them by ladders and nets.",
+    "The Prague Astronomical Clock was first installed in 1410. It is one of the oldest of its kind still working, and it shows the positions of the Sun and Moon.",
+    "The Wieliczka Salt Mine in Poland has been worked since the Middle Ages. Miners carved chapels and statues from rock salt, deep underground.",
+    "Valletta in Malta was built by the Knights of St John after the Great Siege of 1565. It was laid out on a planned grid of straight streets.",
+    "The Bay of Fundy in Canada has the highest tides in the world, with a mean spring range of about 14.5 metres at Burntcoat Head. Boats are left sitting on the sea floor at low tide.",
+    "Measured from its base on the ocean floor, Mauna Kea in Hawaii is taller than Mount Everest. Most of the volcano is hidden below the sea.",
+    "The Grand Canyon in Arizona is more than 1.5 kilometres deep in places. The Colorado River carved it over millions of years, exposing layers of ancient rock.",
+    "At Chichen Itza in Mexico, the Maya pyramid El Castillo casts a serpent-shaped shadow on its staircase around the spring and autumn equinoxes.",
+    "The Yucatan Peninsula has thousands of cenotes, natural sinkholes filled with clear water. The Maya considered many of them sacred.",
+    "The Nazca Lines in Peru are huge drawings of animals and shapes made in the desert floor between about 500 BCE and 500 CE. They are best seen from above.",
+    "The Uros people of Lake Titicaca live on floating islands made of layered totora reeds. They renew the reeds regularly as the lower layers rot away.",
+    "The Atacama Desert in Chile is one of the driest places on Earth. Its very clear, dark skies make it a world leader for stargazing and telescopes.",
+    "Iguazu Falls on the border of Argentina and Brazil is a set of about 275 separate waterfalls. They spread across nearly three kilometres of the river's edge.",
+    "Christ the Redeemer in Rio de Janeiro was completed in 1931. The statue is covered in thousands of small soapstone tiles.",
+    "The Teatro Amazonas opera house in Manaus, Brazil, was finished in 1896 in the middle of the rainforest. It was funded by the wealth of the rubber trade.",
+    "Ecuador is Spanish for equator, which crosses the country just north of its capital, Quito. Visitors can stand astride the line at several monuments and museums near the city.",
+    "Most travellers to Antarctica sail from Ushuaia in Argentina. The crossing of the Drake Passage takes about two days.",
+    "The Waitomo Caves in New Zealand glow with thousands of glowworms. Each tiny light is made by a larval insect that uses it to attract prey.",
+    "On Pentecost Island in Vanuatu, men leap from tall wooden towers with vines tied to their ankles. This ritual is often described as the origin of bungee jumping.",
+    "The Sydney Opera House opened in 1973. Its sail-like roof is covered with more than a million glossy white and cream tiles.",
+    "The Great Ocean Road in Australia was built mostly by returned soldiers after the First World War. It stands as a memorial to those who died in the war.",
+    "Stone Town on Zanzibar was a hub of the Indian Ocean spice trade. Its narrow lanes and carved wooden doors show Swahili, Arab, Indian and European influences.",
+    "Mount Kilimanjaro in Tanzania is the highest free-standing mountain in the world. It rises on its own from the plains instead of being part of a range.",
+    "In the 1960s the temples of Abu Simbel in Egypt were cut into huge blocks and moved to higher ground. This saved them from the rising waters behind the Aswan High Dam.",
+    "Howard Carter found the tomb of Tutankhamun in the Valley of the Kings in 1922. Its treasures were still largely intact after more than 3,000 years.",
+    "The old medina of Fes in Morocco is one of the largest car-free urban areas in the world. Its maze of thousands of lanes is explored on foot or by donkey.",
+    "The Banaue Rice Terraces in the Philippines were carved into mountainsides by hand by the Ifugao people. Recent research suggests they are only a few centuries old, not the 2,000 years often claimed.",
+    "The Chocolate Hills on Bohol in the Philippines are over a thousand cone-shaped mounds of grass. They turn brown in the dry season, which gives them their name.",
+    "Pamukkale in Turkey is known for white terraces of travertine, formed by mineral-rich spring water. The name means cotton castle in Turkish.",
+    "Cologne Cathedral took more than 600 years to finish, from 1248 to 1880. When completed it was the tallest structure in the world, until the Washington Monument passed it in 1884.",
+    "Hallstatt in Austria sits beside a salt mine that has been worked for thousands of years. The wealth from salt shaped the village and the early Iron Age culture named after it.",
+    "The Okavango Delta in Botswana swells during the dry season. Summer rain in Angola's highlands takes about four months to travel south, and the arriving water draws wildlife from across the region.",
+    "Lake Retba in Senegal has pink water, caused by salt-loving algae. The lake is so salty that people can float in it, and salt is still harvested by hand.",
+    "Quebec City is the only city in North America north of Mexico that still has its old fortified walls. Its historic district is a World Heritage Site.",
+    "Yellowstone became the world's first national park in 1872. It is known for geysers and hot springs, including Old Faithful."
   ]},
   { id: "science", name: "Science", hue: 268, facts: [
     "Octopuses have three hearts. Two pump blood through the gills and one sends it to the rest of the body.",
@@ -511,7 +729,97 @@ const CATS = [
     "Sound travels about four times faster in water than in air.",
     "Water can boil and freeze at once. At the triple point, 0.01 degrees Celsius and very low pressure, ice, liquid and vapour exist together.",
     "Your body holds roughly 37 trillion cells, and your red blood cells are replaced about every four months.",
-    "Old window panes are thicker at the bottom because of how the glass was made, not because glass flows over centuries."
+    "Old window panes are thicker at the bottom because of how the glass was made, not because glass flows over centuries.",
+    "Honey almost never spoils. It is very low in water and slightly acidic, so bacteria struggle to grow in it, and sealed jars have stayed edible for a very long time.",
+    "A teaspoon of material from a neutron star would weigh billions of tonnes. Gravity squeezes the matter so tightly that atoms are crushed into a dense ball of neutrons.",
+    "Octopuses have three hearts. Two pump blood through the gills, while the third pumps it around the rest of the body, and that third heart pauses when the octopus swims.",
+    "Your stomach lining is replaced every few days. The acid inside would otherwise digest the stomach itself, so a layer of mucus and constantly renewed cells protects it.",
+    "Diamond and graphite are both pure carbon. The only difference is how the atoms are arranged, which is why one is the hardest natural material and the other is soft enough to write with.",
+    "The sky is blue because air scatters short blue wavelengths of sunlight much more than long red ones. At sunset the light travels farther, so the blues are scattered away and reds remain.",
+    "Lightning heats the air around it to about 30,000 degrees Celsius, several times hotter than the surface of the Sun. The air expands explosively, and that shockwave is what you hear as thunder.",
+    "Sound cannot travel through a vacuum. It needs a medium such as air, water or metal to carry the vibrations, which is why space is silent.",
+    "Under ideal dark conditions, people can respond to just a few photons of light. Rod cells in the retina are sensitive enough to respond to extremely faint light.",
+    "Rainbows are full circles. From the ground we usually see only an arc because the horizon cuts off the rest, but from an aeroplane or a mountain you can sometimes see the whole ring.",
+    "Water is unusual because its solid form is less dense than its liquid form. That is why ice floats, and it lets lakes freeze from the top down while life continues below.",
+    "Wood is mostly built from carbon taken from the air. A growing tree combines carbon dioxide with water, using sunlight, so most of its mass comes from the air rather than the soil.",
+    "The number pi never ends and never repeats a pattern. Its decimal digits go on forever, and mathematicians have proved that it cannot be written as a simple fraction.",
+    "Zero is the only number that cannot be used as a divisor. Dividing by zero has no sensible answer, because no number multiplied by zero gives back anything other than zero.",
+    "Each fold of paper doubles its thickness, so 42 folds would in theory reach the Moon. In 2002 a student managed 12 folds, using a very long sheet of thin paper.",
+    "A group of just 23 people has about a 50 percent chance that two of them share a birthday. The surprise comes from the large number of possible pairs, which is 253.",
+    "The Fibonacci sequence, where each number is the sum of the two before it, shows up in many plants. Sunflower seed spirals and pine cone scales often count out as neighbouring Fibonacci numbers.",
+    "Mathematicians have shown that any map can be coloured with just four colours so that no neighbouring regions share one. The proof, finished in 1976, was one of the first to rely on a computer.",
+    "Euclid proved more than two thousand years ago that there are infinitely many prime numbers. His short argument shows that any finite list of primes always leaves out at least one more.",
+    "Your bones are living tissue. They are constantly broken down and rebuilt, and the whole adult skeleton is replaced over roughly a decade.",
+    "A day on Venus is longer than its year. The planet spins so slowly that one rotation takes about 243 Earth days, while one orbit of the Sun takes about 225.",
+    "Your small intestine is lined with tiny fingers called villi, which greatly increase its surface area. This lets it absorb nutrients from food far more efficiently than a smooth tube could.",
+    "The cornea, the clear front of your eye, has no blood vessels. It gets oxygen directly from the air, which helps it stay transparent.",
+    "Your heart beats roughly 100,000 times a day and pumps thousands of litres of blood. Over a long life, that adds up to billions of beats.",
+    "The human brain uses about 20 percent of the body's energy at rest, even though it is only around two percent of body weight.",
+    "Fingerprints form before birth and stay the same for life, apart from size. Even identical twins have different fingerprints, because the pattern is shaped by small differences in the womb.",
+    "Humans glow faintly. The body gives off an extremely weak light, thousands of times dimmer than the eye can see, as a by-product of chemical reactions in cells.",
+    "Your sense of smell is closely tied to memory. Scents travel to brain areas that handle emotion and memory, which is why a familiar smell can bring back a moment from long ago.",
+    "Bamboo is a grass, and some species can grow almost a metre in a single day. That makes them among the fastest growing plants on Earth.",
+    "Bananas are very slightly radioactive. They contain potassium, a small fraction of which is the naturally occurring isotope potassium-40, but the dose is far too small to harm you.",
+    "Tardigrades, tiny animals less than a millimetre long, can survive being dried out for years. In this state they lose almost all their water and then revive when moisture returns.",
+    "Bees can recognise human faces in laboratory tests, and they communicate the direction of food with a waggle dance, using the angle of the dance relative to the Sun.",
+    "Sharks have been around longer than trees. The earliest shark-like fish appeared over 400 million years ago, while the first forests came a little later.",
+    "Mitochondria, the energy factories in your cells, have their own small set of DNA. They are thought to descend from free-living bacteria that were absorbed by early cells over a billion years ago.",
+    "Almost all the oxygen you breathe was made by living things. Plants, algae and cyanobacteria release it as they photosynthesise, and ocean life accounts for a large share.",
+    "Coral reefs cover less than one percent of the ocean floor, yet they are home to about a quarter of all known marine species.",
+    "Fireflies make light with almost no heat. A chemical reaction involving luciferin and an enzyme releases energy as light, so nearly all of it is visible glow.",
+    "Glass is made mainly from sand. When silica sand is heated to very high temperatures with other ingredients and cooled, it hardens into a clear, non-crystalline solid.",
+    "Mercury is the only metal that is liquid at normal room temperature. Its atoms hold their outer electrons so tightly that they bond weakly with each other.",
+    "Aluminium was once more valuable than gold. Before an efficient method for making it was developed in the 1880s, it was so hard to extract that it was treated as a precious metal.",
+    "Spider silk is stronger than steel by weight. A strand is also elastic, which lets a web absorb the impact of a flying insect without breaking.",
+    "Rubber bands and other stretchy materials are made of long chain molecules. When stretched, the chains straighten out, and when released they curl back into a tangled, more disordered shape.",
+    "Soap works because each molecule has a water-loving end and a grease-loving end. They surround oily dirt and lift it away so that water can rinse it off.",
+    "Salt dissolves in water because water molecules are slightly charged at each end. They pull the sodium and chloride ions apart and surround them, keeping them in solution.",
+    "Helium is the second most common element in the universe, yet it is rare on Earth. It is so light that it escapes from the atmosphere into space.",
+    "The periodic table was arranged by Dmitri Mendeleev in 1869, and he left gaps for elements not yet discovered. He predicted their properties, and later finds such as gallium matched his predictions closely.",
+    "Most of the elements in your body heavier than hydrogen, such as carbon, oxygen and iron, were forged inside stars or in stellar explosions. The hydrogen in you dates back to the Big Bang.",
+    "Rust is a slow chemical reaction. Iron combines with oxygen in the presence of water to form iron oxide, which is why metal left in damp air gradually turns reddish brown.",
+    "Dry ice is solid carbon dioxide, and it does not melt into a liquid at normal pressure. It turns straight from a solid into a gas, a change called sublimation.",
+    "Atoms are almost entirely empty space. The nucleus is tiny compared with the whole atom, so if an atom were a stadium, the nucleus would be about the size of a pea.",
+    "Light travels at about 300,000 kilometres per second in a vacuum, and nothing with mass can reach that speed. In glass or water, light slows down noticeably.",
+    "A prism splits white light into colours because each colour bends by a slightly different amount as it enters glass. Violet bends the most and red the least.",
+    "The colour of a rose looks red because its petals absorb most colours of light and reflect red. Colour is a property of the light a surface sends back to your eyes.",
+    "Your ears can detect sounds from about 20 hertz to 20,000 hertz in youth, and the upper limit usually drops gradually with age. Bats and dolphins hear far higher frequencies.",
+    "Echoes are sound waves bouncing back from a surface. You usually need a gap of about a tenth of a second between the sound and its return to hear it as a separate echo.",
+    "Noise-cancelling headphones work by listening to the sound around you and playing an opposite wave. When the two waves meet, the peaks and troughs cancel each other out.",
+    "The Doppler effect makes a passing siren sound higher as it approaches and lower as it leaves. The waves are squeezed together in front of the moving source and stretched out behind.",
+    "Gravity makes all objects fall at the same rate in a vacuum, regardless of their mass. On the Moon, astronaut David Scott showed this in 1971 by dropping a hammer and a feather together.",
+    "The Moon is moving away from Earth by about 3.8 centimetres each year. Measurements bounced off reflectors left by Apollo astronauts have tracked this slow drift.",
+    "On Earth, you weigh slightly less at the equator than at the poles. The planet's spin and bulge reduce the pull you feel, though the difference is only a fraction of a percent.",
+    "Earth is not a perfect sphere. Its spin makes it bulge slightly at the equator, so the distance through the equator is about 43 kilometres wider than from pole to pole.",
+    "A magnet cut in half becomes two smaller magnets, each with its own north and south pole. Nobody has ever found a single isolated magnetic pole in nature.",
+    "Static electricity makes your hair stand up because each strand picks up the same charge. Like charges repel, so the hairs push away from one another.",
+    "Metals feel colder than wood at the same temperature because they carry heat away from your hand faster. Your skin senses the rate of heat loss, not the temperature itself.",
+    "The Sun makes up about 99.8 percent of all the mass in our solar system. Everything else, including every planet, shares the remaining sliver.",
+    "Energy cannot be created or destroyed, only changed from one form to another. A falling ball turns stored height energy into motion, and then into a little heat and sound when it lands.",
+    "A year on Mercury lasts only 88 Earth days. It is the closest planet to the Sun and moves along its orbit faster than any other planet.",
+    "Saturn is less dense than water. If you could find a bathtub big enough, the planet would float, because it is mostly made of light hydrogen and helium.",
+    "Water in a bathtub drain does not reliably spin in different directions in different hemispheres. The shape of the tub and leftover motion matter far more than Earth's rotation at that scale.",
+    "Pressure cookers cook food faster because raising the pressure raises water's boiling point. Hotter water cooks food more quickly than water boiling at ordinary pressure.",
+    "At high altitude, water boils at a lower temperature because there is less air pressure pushing down on it. That is why cooking times on mountains are often longer.",
+    "A pendulum swings with nearly the same period whether the arc is large or small, as long as it stays small. Galileo is said to have noticed this while watching a swinging lamp.",
+    "Tears come in three types: basal tears that keep your eyes moist, reflex tears that wash out irritants, and emotional tears. Each type has a slightly different make-up.",
+    "Hiccups happen when the diaphragm contracts suddenly and the vocal cords snap shut. The sharp closing of the throat is what makes the characteristic sound.",
+    "Goosebumps are a leftover from our ancestors. Tiny muscles pull each hair upright, which fluffed up thick fur to trap warm air, though in humans it does little.",
+    "Your skin is the body's largest organ. In adults it covers about two square metres and sheds tens of thousands of tiny cells every minute.",
+    "Taste buds are replaced about every one to two weeks. You also have taste receptors beyond the tongue, though the tongue holds most of them.",
+    "Babies are born with more bones than adults, around 300. Many fuse together as they grow, leaving the typical adult skeleton with 206.",
+    "A computer bit is either zero or one, yet combinations of them can store anything from a song to a photo. Eight bits make a byte, enough to represent a single letter.",
+    "A snowflake has six sides because of the shape of water molecules as they freeze. They lock into a hexagonal pattern, and each flake grows its own branches in changing air conditions.",
+    "Soap bubbles show swirling colours because light reflects from both the inner and outer surfaces of the thin film. The two reflections interfere, strengthening some colours and cancelling others.",
+    "Plants look green because chlorophyll absorbs red and blue light most strongly and reflects green. That reflected green is the light that reaches your eyes.",
+    "A single teaspoon of healthy soil can hold billions of microorganisms. Most are bacteria, and together they recycle nutrients that plants rely on.",
+    "Mushrooms are more closely related to animals than to plants. Fungi and animals share a distant common ancestor, and fungi digest food outside their bodies rather than making it from sunlight.",
+    "Some metals remember their shape. Nitinol, an alloy of nickel and titanium, can be bent out of shape and then return to its original form when warmed.",
+    "Lightning rods protect buildings by giving electricity an easy path to the ground. Benjamin Franklin proposed the idea in the 1750s after studying electricity.",
+    "The speed of sound in air depends mainly on temperature. It is about 343 metres per second at 20 degrees Celsius, and slower when the air is colder.",
+    "Every second, tens of billions of solar neutrinos pass through your thumbnail. They are so weakly interacting that almost all of them travel straight through the whole Earth unnoticed.",
+    "Seen from above, a hurricane in the Northern Hemisphere spins counterclockwise, and in the Southern Hemisphere clockwise. Earth's rotation bends the moving air, an effect called the Coriolis force.",
+    "Humans and chimpanzees are close relatives, and their DNA matches at roughly 98 to 99 percent in the regions that line up. Differences in how genes are switched on and off matter a great deal."
   ]},
   { id: "history", name: "History", hue: 345, facts: [
     "Oxford University is older than the Aztec Empire. Teaching there existed by 1096, and the Aztec city of Tenochtitlan was founded in 1325.",
@@ -523,7 +831,97 @@ const CATS = [
     "The Rosetta Stone, carved in 196 BCE, carries one decree in three scripts. That let Jean-Francois Champollion decode hieroglyphs in the 1820s.",
     "The mathematician Brahmagupta set out rules for working with zero in 628 CE, in a book called the Brahmasphutasiddhanta.",
     "Johannes Gutenberg's movable-type press, built around 1450 in Mainz, made it practical to print books in large numbers.",
-    "The Iron Pillar of Delhi has stood for around 1,600 years with very little rust."
+    "The Iron Pillar of Delhi has stood for around 1,600 years with very little rust.",
+    "The Inca kept records with khipu, bundles of knotted cords in different colours and lengths. The knots stored numbers, and trained readers could interpret them by sight and touch.",
+    "Paper money first appeared in China. In the 11th century, merchants in Sichuan began using paper notes because carrying heavy iron coins was so awkward.",
+    "In 1324 Mansa Musa of Mali travelled to Mecca and gave away so much gold in Cairo that the value of gold there fell. Historians say the market took about twelve years to recover.",
+    "Timbuktu became a major centre of learning in the 15th and 16th centuries. Thousands of its old manuscripts are still kept in family libraries today.",
+    "Polynesian navigators crossed the Pacific without instruments, reading stars, ocean swells and birds. They settled islands from Hawaii to Rapa Nui to Aotearoa New Zealand.",
+    "Cuneiform began in Sumer around 3300 BCE as a way to keep accounts. The earliest clay tablets record grain, beer and livestock, not stories.",
+    "The dome of the Pantheon in Rome, finished around 126 CE, is still the largest unreinforced concrete dome in the world.",
+    "The workers who built the pyramids at Giza were paid labourers, not slaves. They lived in a nearby town and received rations of bread and beer.",
+    "Great Zimbabwe, built by the Shona between the 11th and 15th centuries, has huge stone walls laid without any mortar.",
+    "The Nabataeans carved Petra from rose-coloured rock and kept the desert city alive with channels and cisterns that stored scarce rainwater.",
+    "Angkor Wat in Cambodia was built in the early 12th century and is often called the largest religious monument in the world. A wide moat surrounds it.",
+    "Machu Picchu was built around 1450 as a royal estate for the Inca ruler Pachacuti. Its stones fit together so closely that no mortar was needed.",
+    "Traces of tea were found in the tomb of Emperor Jing of Han, who died in 141 BCE. Tea drinking in China is more than 2,000 years old.",
+    "The Diamond Sutra, printed in China in 868 CE, is the oldest printed book with a date. Its scroll is about five metres long.",
+    "Paper was being made in China by the 2nd century BCE. In 105 CE an official named Cai Lun presented an improved method to the Han court.",
+    "The Maya wrote numbers with dots and bars and used a shell-shaped symbol for zero. They worked out calendars of remarkable accuracy.",
+    "At Budj Bim in Victoria, Australia, the Gunditjmara people built stone channels and traps to farm eels. Parts of the system are at least 6,600 years old.",
+    "Julius Caesar introduced a 365 day calendar with a leap year in 45 BCE. It was based on the Egyptian solar year.",
+    "When Catholic Europe adopted the Gregorian calendar in 1582, ten days were skipped. In Spain, Portugal and Italy, 4 October was followed directly by 15 October.",
+    "The Persian Royal Road ran about 2,700 kilometres from Sardis to Susa. Relay stations along it let messages travel far faster than a single rider could.",
+    "The Inca road network stretched for tens of thousands of kilometres across the Andes. Runners called chasqui passed messages along it in relays.",
+    "The royal library at Nineveh held tens of thousands of clay tablets in the 7th century BCE. Among them was a copy of the Epic of Gilgamesh.",
+    "Hangul, the Korean alphabet, was created under King Sejong and announced in 1446. It was designed so that ordinary people could learn it quickly.",
+    "Sequoyah, who could not read English, invented the Cherokee syllabary around 1821. Within a few years, a large share of the Cherokee people could read and write.",
+    "Ibn Battuta set out from Morocco in 1325 and travelled for nearly thirty years. He covered more than 100,000 kilometres across Africa, Asia and Europe.",
+    "The word algebra comes from al-jabr, a term in a book by the scholar al-Khwarizmi around 820 CE. The word algorithm also comes from his name.",
+    "The University of al-Qarawiyyin in Fez was founded in 859 by Fatima al-Fihri. It is often described as one of the oldest continuously running universities.",
+    "Chinese thinkers noticed long ago that lodestone points north. The earliest clear record of sailors using a magnetic compass at sea is a Chinese text written between 1111 and 1117.",
+    "In 132 CE the Chinese scholar Zhang Heng built a bronze seismoscope. It used falling balls to show the direction of a distant earthquake.",
+    "The Terracotta Army near Xi'an has thousands of life-sized figures, and their faces show many different features. Farmers digging a well found it in 1974.",
+    "The Grand Canal of China is about 1,800 kilometres long, making it the longest artificial waterway in the world. It was joined into one route in the early 7th century.",
+    "Borobudur, a huge Buddhist temple in Java, was built in the 9th century. Volcanic ash and jungle hid it for centuries until it was cleared in 1814.",
+    "Nan Madol, on the Micronesian island of Pohnpei, is a city of stone built on coral islets. Its construction began around 1200 CE.",
+    "Monks Mound at Cahokia, near present-day St. Louis, was built between about 900 and 1200 CE. It is the largest prehistoric earthen structure in the Americas north of Mexico.",
+    "At Chaco Canyon in New Mexico, ancestral Puebloan people built great stone houses between about 850 and 1150 CE. Many are aligned with the sun and moon.",
+    "Around 500 CE, Teotihuacan in Mexico was home to well over 100,000 people. That made it one of the largest cities in the world at the time.",
+    "Aztec farmers built chinampas, small artificial islands of mud and plants in lakes. They gave several harvests a year and fed the city of Tenochtitlan.",
+    "The Maya drank cacao as a bitter, frothy drink. Later the Aztecs also used cacao beans as a kind of money.",
+    "Potatoes were first domesticated in the Andes of southern Peru and northwestern Bolivia, thousands of years ago. Farmers there still grow thousands of native varieties.",
+    "Queen Hatshepsut sent a trading fleet to the land of Punt around 1470 BCE. Painted scenes at Deir el-Bahari show it returning with incense trees and gold.",
+    "The Kingdom of Aksum in Ethiopia minted its own gold coins from about the 3rd century CE. They carried inscriptions in Greek.",
+    "Lalibela in Ethiopia has eleven churches carved downward into solid rock, traditionally linked to King Lalibela around 1200 CE. Four of them stand free from the surrounding rock as single blocks.",
+    "The Nok culture of Nigeria made fine terracotta sculptures between about 1000 BCE and 300 CE. They are among the oldest in sub-Saharan Africa.",
+    "The Ishango bone, found in Congo, is about 20,000 years old. It is carved with rows of notches, and scholars still debate whether they recorded counting or something else.",
+    "Sudan has more than 200 pyramids, more than Egypt. They were built by the rulers of the Kingdom of Kush, who were buried near Meroe.",
+    "The Lighthouse of Alexandria, built around 280 BCE, was one of the Seven Wonders of the ancient world. It guided ships into the harbour for centuries.",
+    "The Antikythera mechanism, recovered from a Greek shipwreck, is a geared device about 2,000 years old. It tracked the sun, moon and planets and predicted eclipses.",
+    "Around 240 BCE, Eratosthenes measured the size of the Earth by comparing shadows in two Egyptian cities. His result was surprisingly close to the modern figure.",
+    "Ancient Rome had eleven aqueducts that brought fresh water from springs and rivers. Most of the water moved by gravity alone, along gentle slopes.",
+    "The Rosetta Stone, carved in 196 BCE, repeats one decree in hieroglyphic, Demotic and Greek. Jean-Francois Champollion used it to decipher Egyptian hieroglyphs in 1822.",
+    "Eyeglasses appeared in northern Italy around 1286. Early ones were two magnifying lenses held up to the eyes and joined at the handles.",
+    "By 1094, Su Song had finished a water-driven astronomical clock tower in Kaifeng, China. It stood about twelve metres tall and used an early escapement.",
+    "The kingdom of Lydia, in western Anatolia, made some of the first coins around 600 BCE. They were small lumps of electrum, a natural mix of gold and silver.",
+    "Cowrie shells were used as money across parts of Africa, India and China for centuries. They were small, durable and hard to fake.",
+    "On the island of Yap, people used giant limestone discs called rai as money. Ownership was remembered by the community, even when one sank at sea.",
+    "In 1494 the Italian monk Luca Pacioli published a clear description of double-entry bookkeeping. Merchants in Venice had used the method for generations.",
+    "Sweden issued the first banknotes in Europe in 1661. They were printed because copper coins were so heavy that merchants struggled to carry them.",
+    "The oldest known Chinese writing is found on oracle bones from the Shang dynasty, around 1250 BCE. Questions were scratched onto turtle shells and animal bones.",
+    "Senet, a board game from ancient Egypt, was played about 5,000 years ago. Paintings show people playing it in tombs.",
+    "The Royal Game of Ur was played around 2600 BCE. Its rules were recovered from a clay tablet written in Babylon around 177 BCE.",
+    "Go has been played in China for more than 2,500 years. It is one of the oldest board games still played today.",
+    "The Tale of Genji was written in Japan around 1010 by Murasaki Shikibu, a court lady. It is often called the world's first novel.",
+    "Enheduanna, a priestess in Mesopotamia around 2300 BCE, is the first author known by name. She wrote hymns to the goddess Inanna.",
+    "In 1952 Michael Ventris showed that the Linear B tablets from Crete and Greece were written in early Greek. The script had been a puzzle for fifty years.",
+    "Around the year 1000, Norse explorers built a small settlement at L'Anse aux Meadows in Newfoundland. It is the earliest known European site in North America.",
+    "The Greek explorer Pytheas sailed from Massalia around 325 BCE to Britain and beyond. He described the midnight sun and tides in the north.",
+    "The Lapita people began spreading across the Pacific about 1600 BCE, reaching Fiji, Tonga and Samoa by around 900 BCE. They are known for pottery stamped with delicate patterns.",
+    "Aotearoa New Zealand was among the last large landmasses settled by people. Polynesian voyagers arrived by canoe around 1250 to 1300 CE.",
+    "In 1976 the canoe Hokule'a sailed from Hawaii to Tahiti using traditional navigation. The voyage helped revive Polynesian wayfinding across the Pacific.",
+    "The Hagia Sophia in Constantinople was completed in 537 CE, in under six years. Its huge dome seems to float on a ring of windows.",
+    "The Taj Mahal was built between about 1632 and 1653. Skilled workers from across Asia carved and inlaid its white marble.",
+    "Cologne Cathedral took 632 years to complete, from 1248 to 1880. Work paused for centuries, then resumed using the original medieval plans.",
+    "The pyramid at Chichen Itza, built by the Maya, casts a shadow like a snake slithering down its stairs. The effect is seen around the spring and autumn equinoxes.",
+    "The bluestones of Stonehenge came from the Preseli Hills in Wales, about 240 kilometres away. People moved them there more than 4,500 years ago.",
+    "Gobekli Tepe in Turkey has carved stone pillars that are more than 11,000 years old. They were raised before people farmed or built villages nearby.",
+    "Skara Brae, a village in Orkney from around 3100 BCE, still has stone beds, shelves and dressers. Sand covered it for thousands of years.",
+    "Horyu-ji, a temple near Nara in Japan, has wooden buildings from the early 7th century. They are among the oldest wooden structures in the world.",
+    "The Ise Grand Shrine in Japan is rebuilt every twenty years on a neighbouring site. This tradition has continued for well over a thousand years.",
+    "Ancient Persians built yakhchal, tall domed buildings that stored ice in the desert. Thick walls and underground chambers kept it frozen through summer.",
+    "Qanats are underground channels used in Persia for over 2,500 years. They carry water from hills to dry plains without pumps.",
+    "Rani ki Vav, an 11th century stepwell in Gujarat, is carved with hundreds of sculptures. Its steps lead down seven levels to the water.",
+    "The Kailasa temple at Ellora in India was carved from a single rock in the 8th century. Workers cut downward from the top.",
+    "Sigiriya in Sri Lanka is a 5th century royal complex on a tall rock. It has water gardens that still work during the rains.",
+    "The Penny Black, issued in Britain in 1840, was the first adhesive postage stamp. For the first time, the sender paid for postage rather than the receiver.",
+    "Before railways, each British town kept its own local time. Timetables pushed the country toward one standard time in the 1840s.",
+    "Louis Braille was only fifteen when he developed his system of raised dots in 1824. Blind readers still use it all over the world.",
+    "Carved stone figures called moai stand on Rapa Nui, and almost 900 have been recorded. Most were made in a single quarry at Rano Raraku.",
+    "The ancient city of Carthage had two artificial harbours. One was circular and held warships, and the other handled trade.",
+    "The Kofun, huge keyhole-shaped burial mounds in Japan, were built from the 3rd to 7th centuries. The largest, Daisen, is bigger than the Great Pyramid in area.",
+    "Mesoamerican ballgames were played with a rubber ball for more than 3,000 years. Ancient people in the region made rubber by mixing latex with morning glory juice."
   ]},
   { id: "nature", name: "Nature", hue: 128, facts: [
     "The tallest known living tree is a coast redwood named Hyperion, about 116 metres high.",
@@ -535,7 +933,97 @@ const CATS = [
     "The Sundarbans, shared by India and Bangladesh, is the largest mangrove forest on Earth and home to Bengal tigers that swim between islands.",
     "Tardigrades survived exposure to the vacuum of space in a 2007 experiment.",
     "Antarctica holds roughly 70 percent of the world's fresh water, locked up as ice.",
-    "A group of flamingos is called a flamboyance."
+    "A group of flamingos is called a flamboyance.",
+    "Octopuses have three hearts. Two pump blood through the gills, while the third sends it around the rest of the body.",
+    "Butterflies taste with their feet. Sensors on their legs help them recognise the right leaf on which to lay their eggs.",
+    "Giraffes have the same number of neck bones as humans, seven, but each bone is greatly stretched out.",
+    "A grove of quaking aspen can be a single organism. Its trunks are genetically identical and joined by one shared root system, as with Pando in Utah.",
+    "Male emperor penguins keep a single egg warm on their feet, under a fold of skin, for about two months through the Antarctic winter.",
+    "Arctic terns fly from the Arctic to the Antarctic and back each year, covering tens of thousands of kilometres and enjoying two summers.",
+    "Hummingbirds can hover in one place and even fly backwards, because their wings rotate in a figure-of-eight pattern.",
+    "Lightning heats the air around it to roughly five times the temperature of the Sun's surface. The sudden expansion of that air is what we hear as thunder.",
+    "Snowflakes have six sides because of the way water molecules lock together as they freeze into ice crystals.",
+    "A rainbow is really a full circle. We usually see only an arc because the ground gets in the way, but from an aircraft the whole ring can sometimes be seen.",
+    "Sloths have such a slow metabolism that they usually climb down from the trees only about once a week, to use the ground as a toilet.",
+    "Elephants can send low rumbles through the ground. Other elephants may sense these vibrations through their feet from far away.",
+    "Male humpback whales sing long, complex songs, and the songs slowly change over the years as groups of whales copy one another.",
+    "Blue whales are the largest animals known ever to have lived. Despite their size, they feed mainly on tiny shrimp-like animals called krill.",
+    "Many animals in the deep ocean make their own light, a trick called bioluminescence. It helps them find mates, lure food, or hide.",
+    "Coral reefs cover less than one percent of the ocean floor, yet they shelter roughly a quarter of all marine species.",
+    "Mushrooms are more closely related to animals than to plants. Fungi form their own separate kingdom of life.",
+    "Lichens are partnerships between a fungus and an alga or bacterium. Some grow so slowly on bare rock that they can live for centuries.",
+    "A Venus flytrap only snaps shut if its tiny trigger hairs are touched twice within about twenty seconds, which saves energy on false alarms.",
+    "Young sunflowers follow the Sun across the sky from east to west during the day, then swing back toward the east overnight.",
+    "African baobab trees store water in their thick trunks, and a large one can hold many thousands of litres to see it through the dry season.",
+    "Some bristlecone pines in California's White Mountains are more than 4,000 years old, among the oldest known individual living trees.",
+    "Giant sequoias are the largest trees by volume, yet their seeds are tiny, each about the size of a flake of rolled oats.",
+    "The Amazon River carries more water to the sea than any other river on Earth, thanks to rain falling over a huge tropical basin.",
+    "Until roughly 5,500 years ago, the Sahara was green grassland with lakes and wildlife, before shifting rains and a changing orbit turned it to desert.",
+    "Iceland sits on the Mid-Atlantic Ridge, where the North American and Eurasian plates drift apart by a couple of centimetres each year.",
+    "Mount Everest is still rising by a few millimetres a year, as the plates under India and Asia keep pressing together.",
+    "Lake Baikal in Siberia is the deepest lake on Earth, over 1,600 metres, and holds about a fifth of the world's unfrozen fresh water.",
+    "The northern and southern lights happen when charged particles from the Sun hit gases high in the atmosphere. Oxygen gives the common green glow.",
+    "Monarch butterflies that fly to the fir forests of Mexico each autumn are several generations removed from the ones that made the trip the year before.",
+    "Leafcutter ants do not eat the leaves they carry. They use them to grow a fungus in underground gardens, which the colony then eats.",
+    "Giant dragonfly-like insects with wingspans up to about 70 centimetres flew over 300 million years ago, long before the first dinosaurs appeared.",
+    "Fireflies make light with almost no heat. This cold light comes from a chemical reaction inside their bodies.",
+    "Periodical cicadas in North America spend 13 or 17 years underground, then emerge together in the millions over a few weeks.",
+    "An orb-weaving spider can make up to seven different kinds of silk, each from its own gland and each with its own job, from web frames to egg cases.",
+    "Owls cannot move their eyes in their sockets, so they turn their heads instead, up to about 270 degrees.",
+    "The wandering albatross has the widest wingspan of any living bird, over three metres, and can glide for hours with hardly a flap.",
+    "In 2022 a young bar-tailed godwit flew about 13,500 kilometres nonstop from Alaska to Tasmania in eleven days, one of the longest nonstop flights ever recorded for a bird.",
+    "Bats are the only mammals capable of true powered flight. Their wings are thin skin stretched over very long finger bones.",
+    "The platypus lays eggs, though it is a mammal, and it finds food underwater with its eyes closed by sensing tiny electric signals.",
+    "Axolotls, found naturally in lakes near Mexico City, can regrow lost limbs, and even parts of their heart and brain.",
+    "Among seahorses, it is the male that carries the eggs in a pouch on his body and then gives birth to the young.",
+    "Clownfish are all born male. In each group, the dominant one can change into a female when the breeding female is gone.",
+    "Jellyfish have drifted through the oceans for hundreds of millions of years, and they have no brain, heart, or bones.",
+    "Sea stars have no brain and no blood. They move water through their bodies to power the tiny tube feet under their arms.",
+    "Sharks have skeletons made of cartilage, the same flexible tissue that shapes your ears, and the group is older than trees.",
+    "The Great Barrier Reef off Australia stretches for more than 2,000 kilometres and is made of billions of tiny coral animals.",
+    "Giant kelp can grow up to half a metre in a single day, forming tall underwater forests along cool coasts.",
+    "Seagrasses are true flowering plants that live their entire lives underwater, and some even release pollen into the sea.",
+    "Mangrove trees stand in salty tidal water, and some send up pencil-like roots above the mud to breathe air.",
+    "The Bay of Fundy in Canada has some of the highest tides in the world, with the water rising and falling by more than 15 metres.",
+    "The Challenger Deep in the Pacific Ocean is nearly 11 kilometres deep, deeper than Mount Everest is tall.",
+    "Tiny drifting plants in the ocean, called phytoplankton, produce a large share of the oxygen in the air we breathe.",
+    "Raindrops are not shaped like tears. Small ones are round, and larger ones flatten on the bottom like a hamburger bun.",
+    "The fresh smell after rain on dry ground comes partly from geosmin, a compound made by soil bacteria and released when drops hit the earth.",
+    "Hailstones grow in layers as strong updrafts carry them up and down through a storm cloud, adding a new coat of ice each time.",
+    "The word monsoon comes from an Arabic word for season. Seasonal wind shifts bring heavy summer rains to South Asia.",
+    "Seasons come from the 23.5 degree tilt of Earth's axis, not from distance. Earth is actually closest to the Sun in early January.",
+    "North of the Arctic Circle, the Sun does not set for weeks around midsummer, giving days of continuous daylight.",
+    "The yellow and orange colours of autumn leaves are there all summer, hidden by green chlorophyll that breaks down as the days shorten.",
+    "Each ring in a tree trunk usually marks one year of growth, and wide rings often mean a year with plenty of water and sun.",
+    "Mosses have no true roots. They soak up water and nutrients directly through their tiny leaves.",
+    "Ferns reproduce with spores instead of seeds, and they were growing on Earth long before flowering plants appeared.",
+    "Orchid seeds are as fine as dust, and in the wild most need a partner fungus to feed them until they can sprout.",
+    "A coconut can drift on ocean currents for months and still sprout when it washes up on a distant beach.",
+    "A dandelion seed's fluffy parachute creates a small ring of swirling air above it, which helps it travel remarkably far on a light breeze.",
+    "Bees can see ultraviolet light, and many flowers have patterns visible only in ultraviolet that guide bees toward their nectar.",
+    "Rocks near the bottom of the Grand Canyon are close to two billion years old, while the canyon itself is far younger.",
+    "Measured from its base on the ocean floor, Hawaii's Mauna Kea is taller than Mount Everest.",
+    "Most natural diamonds formed about 150 kilometres or more below the surface and were carried up by rare, deep volcanic eruptions.",
+    "In petrified wood, minerals slowly replace the original wood cell by cell, turning a fallen tree into stone while keeping its grain.",
+    "Madagascar split from other landmasses long ago, and lemurs are native only there. Over time they evolved into more than a hundred species.",
+    "Giant tortoises in the Galapagos Islands can live for more than a century, moving slowly and munching cactus pads and grass.",
+    "A newborn kangaroo, called a joey, is about the size of a jellybean when born, and it crawls up into its mother's pouch on its own.",
+    "A camel's hump stores fat, not water. The fat is an energy reserve for long journeys across the desert.",
+    "Dolphins call each other with signature whistles, a bit like names, and they respond when they hear their own.",
+    "Beaver dams create ponds and wetlands that become homes for many other animals, including fish, frogs, ducks and dragonflies.",
+    "Some bamboo species grow nearly a metre in a single day, which makes them among the fastest growing plants on Earth. Bamboo is a type of grass.",
+    "Sociable weavers in the Kalahari build giant shared nests with many chambers, and these can house hundreds of birds and last for decades.",
+    "Most land plants have partner fungi living in their roots. The fungi gather water and minerals, and the plants pay them with sugars.",
+    "A handful of healthy soil can hold more microscopic organisms than there are people on Earth.",
+    "Peat bogs build up slowly, about a millimetre a year, and they lock away large amounts of carbon in layers of plant remains.",
+    "Angel Falls in Venezuela drops nearly a kilometre, making it the tallest uninterrupted waterfall in the world.",
+    "Mountains can create a rain shadow. Wet air rises and drops its rain on one side, leaving the far side dry and often desert-like.",
+    "Honeybees tell nestmates where to find flowers with a waggle dance, and the angle of the dance points the direction.",
+    "Sea turtles often return to the same region of coast where they hatched, to lay their own eggs decades later.",
+    "Salmon return from the sea to the stream where they were born, and their journey carries ocean nutrients deep into inland forests.",
+    "The lyrebird of Australia can copy the sounds of other birds, camera shutters, and even chainsaws with astonishing accuracy.",
+    "The capybara is the largest living rodent. It is a calm swimmer, and birds often perch on its back.",
+    "The okapi of the Congo rainforest looks part zebra, but it is the giraffe's closest living relative."
   ]},
   { id: "space", name: "Space", hue: 215, facts: [
     "A teaspoon of neutron star material would weigh roughly a billion tonnes on Earth.",
@@ -547,7 +1035,97 @@ const CATS = [
     "Saturn is less dense than water. In a bathtub big enough to hold it, it would float.",
     "The International Space Station circles Earth about every 90 minutes, so its crew sees around 16 sunrises a day.",
     "Voyager 1 launched in 1977, entered interstellar space in 2012 and remains the most distant human-made object.",
-    "The observable universe is about 93 billion light years across, even though it is only about 13.8 billion years old."
+    "The observable universe is about 93 billion light years across, even though it is only about 13.8 billion years old.",
+    "Sunlight takes about eight minutes and twenty seconds to reach Earth, so you always see the Sun as it was a little over eight minutes ago.",
+    "The Sun holds about 99.8 percent of all the mass in the solar system, which is why the planets, moons and comets all orbit around it.",
+    "A day on Venus is longer than its year. The planet turns once in about 243 Earth days, but circles the Sun in about 225.",
+    "Venus spins in the opposite direction to most planets, so if you could see the Sun from its surface, it would rise in the west.",
+    "Uranus is tipped on its side, with an axis tilted about 98 degrees, so it seems to roll around the Sun instead of spinning upright.",
+    "Neptune was found with mathematics before it was seen. In 1846 astronomers predicted its position from Uranus's odd motion, and observers found it almost exactly there.",
+    "Pluto has not yet completed a single orbit of the Sun since its discovery in 1930, because one full trip takes about 248 Earth years.",
+    "The Moon is drifting away from Earth by about 3.8 centimetres every year, roughly the speed at which your fingernails grow.",
+    "We see almost the same side of the Moon from Earth, because the Moon spins once in the same time it takes to orbit us once. A slight wobble reveals about 59 percent in all.",
+    "Total solar eclipses happen because the Sun is about 400 times wider than the Moon and also about 400 times farther away, so they look nearly the same size in our sky.",
+    "Light made in the Sun's core bounces around inside for tens of thousands of years or more before it reaches the surface, then crosses space to Earth in minutes.",
+    "A light year measures distance, not time. It is about 9.46 trillion kilometres, the distance light travels in one year.",
+    "The nearest star beyond the Sun, Proxima Centauri, is about 4.2 light years away. The light you would see from it left more than four years ago.",
+    "The Andromeda galaxy is about 2.5 million light years away, yet on a dark night you can spot it with your eyes alone as a faint, fuzzy smudge.",
+    "Our Sun takes roughly 230 million years to complete one orbit around the centre of the Milky Way, a galaxy of hundreds of billions of stars.",
+    "Stars twinkle because Earth's moving air bends their light on its way down to you. Seen from space, the same stars shine with a steady glow.",
+    "Planets usually shine more steadily than stars, because they look like tiny discs rather than single points, so air movements blur their light less.",
+    "A comet's tail always points away from the Sun, pushed by sunlight and the solar wind, even when the comet is heading outward.",
+    "Halley's Comet returns about every 76 years. It last passed closest to the Sun in February 1986 and is expected to be back in 2061.",
+    "The solid heart of a comet is often only a few kilometres wide, a loose mix of ice, dust and rock sometimes called a dirty snowball.",
+    "Most shooting stars are caused by grains of dust no bigger than sand, which glow briefly as they burn up about 100 kilometres above you.",
+    "Jupiter holds more than twice the mass of all the other planets in the solar system put together.",
+    "Jupiter has the shortest day of any planet. Despite being enormous, it spins once in only about ten hours.",
+    "Io, a moon of Jupiter, is covered in volcanoes. Jupiter's gravity squeezes and flexes it, and that heat powers constant eruptions.",
+    "Beneath the icy shell of Jupiter's moon Europa lies a deep salty ocean that may hold about twice as much water as all of Earth's oceans combined.",
+    "Ganymede, a moon of Jupiter, is the largest moon in the solar system. It is even wider than the planet Mercury.",
+    "Saturn's moon Titan has a thick atmosphere and lakes of liquid methane and ethane. In 2005 the Huygens probe landed on its surface.",
+    "Saturn's moon Enceladus shoots fountains of water ice from cracks near its south pole, and the Cassini spacecraft flew through them to sample the spray.",
+    "Saturn's rings stretch up to 282,000 kilometres from the planet, yet the main rings are typically only about 10 metres thick, and they are made mostly of water ice.",
+    "Sunsets on Mars look blue. Fine dust in the thin Martian air lets blue light pass through more easily than red, so a cool blue glow forms around the setting Sun.",
+    "Mars has two small moons, Phobos and Deimos, shaped like lumpy potatoes. Phobos is slowly drifting closer to the planet.",
+    "Valles Marineris on Mars is a canyon system about 4,000 kilometres long and up to around seven kilometres deep, far larger than the Grand Canyon.",
+    "Mars rover Opportunity was built to work for 90 days, but it kept exploring for nearly 15 years.",
+    "In April 2021, the small helicopter Ingenuity made the first powered flight on another planet, rising about three metres above Mars.",
+    "Mercury is the closest planet to the Sun, yet its permanently shadowed polar craters hold water ice, because sunlight never reaches the floors.",
+    "Venus is the hottest planet, with a surface around 465 degrees Celsius, because its thick carbon dioxide air traps heat in a runaway greenhouse effect.",
+    "Winds on Neptune can top 1,700 kilometres an hour, the fastest in the solar system, even though sunlight there is very faint.",
+    "When New Horizons flew past Pluto in 2015, it revealed a bright, heart-shaped plain of nitrogen ice, now named Tombaugh Regio.",
+    "The asteroid belt between Mars and Jupiter is mostly empty space. All its rocks together weigh less than our Moon.",
+    "Earth is not a perfect sphere. It bulges slightly at the equator, which is about 43 kilometres wider than the distance between the poles.",
+    "Earth travels around the Sun at about 30 kilometres every second, or roughly 107,000 kilometres an hour, and we feel none of it.",
+    "Earth is closest to the Sun in early January, in the middle of northern winter. Seasons come from Earth's 23.4 degree tilt, not from distance.",
+    "The Moon is slowing Earth's spin a little. About 70 million years ago, in the age of the dinosaurs, a day on Earth lasted only about 23.5 hours.",
+    "The Moon is darker than you might think. It reflects only about 12 percent of the sunlight that hits it, much like worn asphalt.",
+    "The far side of the Moon is not permanently dark. It gets just as much sunlight as the side we see, only at different times.",
+    "During a total lunar eclipse, the Moon glows coppery red. Earth's air bends sunrise and sunset light around the planet and onto the Moon.",
+    "Totality during a total solar eclipse can never last longer than about seven and a half minutes from any spot on Earth.",
+    "The Sun's visible surface is about 5,500 degrees Celsius, yet its thin outer atmosphere, the corona, is hotter than a million degrees.",
+    "Sunspots look dark only because they are cooler than the area around them, though they are still hotter than 3,000 degrees Celsius.",
+    "The Sun spins faster at its equator than at its poles. A turn takes about 25 days near the middle and about 35 days near the poles.",
+    "Every second, the Sun turns about 600 million tonnes of hydrogen into helium, and that nuclear fusion is what makes it shine.",
+    "Auroras glow when charged particles from the Sun hit gases high in Earth's air, guided toward the poles by our magnetic field.",
+    "Chinese astronomers recorded a bright new star in 1054, visible even in daylight for weeks. It was a supernova, and its remains are now the Crab Nebula.",
+    "Some neutron stars, called pulsars, spin hundreds of times a second and sweep beams of radio waves across space like a lighthouse.",
+    "In about five billion years the Sun will swell into a red giant, then shed its outer layers and shrink to a white dwarf, a glowing ember about the size of Earth.",
+    "Small red dwarf stars burn their fuel so slowly that they can shine for trillions of years, far longer than the universe has existed so far.",
+    "At the centre of the Milky Way sits a black hole, Sagittarius A*, with about four million times the mass of the Sun.",
+    "In 2019 the Event Horizon Telescope released the first image of a black hole's shadow, a glowing ring of gas around the galaxy M87's central giant.",
+    "The faint glow called the cosmic microwave background is the oldest light we can detect, released about 380,000 years after the Big Bang.",
+    "In the 1920s, Edwin Hubble showed that other galaxies lie far beyond the Milky Way, and that they are moving away from us as space expands.",
+    "Sirius, the brightest star in the night sky, is only about 8.6 light years away and shines about 25 times more brightly than the Sun.",
+    "Under a clear, dark sky, you can see roughly 2,000 stars at once with your eyes alone, even though thousands more lie beyond the horizon.",
+    "Sputnik 1, launched by the Soviet Union in 1957, was the first artificial satellite. It was about the size of a beach ball and beeped as it circled Earth.",
+    "In 1961 Yuri Gagarin became the first person in space, and his single orbit of Earth lasted about 108 minutes.",
+    "Valentina Tereshkova became the first woman in space in 1963, spending almost three days in orbit aboard Vostok 6.",
+    "After landing in 1969, Neil Armstrong and Buzz Aldrin spent about two and a half hours walking on the Moon, while Michael Collins orbited above.",
+    "Apollo astronauts brought back about 382 kilograms of Moon rock and soil, which scientists still study today.",
+    "In 1968 the Apollo 8 crew took the famous Earthrise photograph, showing our blue planet rising above the grey Moon's horizon.",
+    "In 1990 Voyager 1 turned its camera back and photographed Earth from about six billion kilometres away. We appear as a tiny pale speck, the Pale Blue Dot.",
+    "Each Voyager spacecraft carries a golden record holding greetings in 55 languages, music from many cultures, and sounds of Earth.",
+    "The Hubble Space Telescope pointed at one tiny, seemingly empty patch of sky for ten days in 1995 and revealed about 3,000 galaxies.",
+    "The James Webb Space Telescope has a sunshield as big as a tennis court, which keeps its mirrors colder than minus 200 degrees Celsius so it can see faint infrared light.",
+    "Hubble's mirror was slightly misshapen when it launched in 1990. In 1993 astronauts fitted it with corrective optics, like giving the telescope glasses.",
+    "In 1610 Galileo used a small telescope to spot four moons circling Jupiter, proof that not everything in the sky orbits Earth.",
+    "In 2014 the Rosetta mission's lander Philae touched down on Comet 67P, the first time a spacecraft landed on a comet.",
+    "Japan's IKAROS spacecraft showed in 2010 that sunlight alone can push a ship through space, using a thin sail about 14 metres across.",
+    "Astronauts get a little taller in space, by up to a few centimetres, because the spine stretches when gravity stops pressing it down.",
+    "In microgravity, tears do not fall. They gather into a floating ball of water that clings to the eye.",
+    "Space is silent. Sound needs air or another material to travel through, and there is almost nothing in the vacuum between the stars.",
+    "Mars looks red because its soil and dust contain a lot of iron oxide, the same compound we call rust.",
+    "The word galaxy comes from the Greek word for milk, because the Milky Way looks like a pale band spilled across the night sky.",
+    "Many bright stars carry Arabic names, such as Betelgeuse, Rigel and Altair, a legacy of astronomers who mapped the sky over a thousand years ago.",
+    "The stars of a constellation often have nothing to do with each other. They only line up from our view, and may lie at very different distances.",
+    "The Moon's gravity pulls on Earth's oceans, and that gentle tug is the main cause of the tides.",
+    "Almost every atom heavier than hydrogen and helium was made inside stars, so the oxygen you breathe and the calcium in your bones were forged in starlight.",
+    "Mercury is slowly shrinking. As its large iron core cools over time, the planet's surface wrinkles and cracks.",
+    "Flames behave oddly in orbit. Without gravity to lift hot gas upward, a candle burns as a small, quiet, blue sphere.",
+    "Ordinary matter, such as stars and planets, makes up only about 15 percent of the matter in the universe. The rest is dark matter, known only through its gravity.",
+    "The Moon has quakes. Seismometers left by Apollo astronauts recorded moonquakes that rumbled on for many minutes.",
+    "Earth's magnetic field acts like an invisible shield, steering most of the Sun's charged particles around the planet and helping to protect life on the surface."
   ]},
   { id: "tech", name: "Technology", hue: 48, facts: [
     "The first computer bug was a real moth, found in a Harvard Mark II relay in 1947 and taped into the logbook.",
@@ -559,7 +1137,97 @@ const CATS = [
     "The name Google is a play on googol, the number 1 followed by 100 zeros.",
     "The word robot comes from the Czech robota, meaning forced labour, and first appeared in Karel Capek's 1920 play R.U.R.",
     "India's first satellite, Aryabhata, was launched in 1975 and named after the 5th-century mathematician.",
-    "The QWERTY keyboard layout was designed by Christopher Latham Sholes in the 1870s for early typewriters."
+    "The QWERTY keyboard layout was designed by Christopher Latham Sholes in the 1870s for early typewriters.",
+    "The first computer mouse was carved from wood. Douglas Engelbart and Bill English built it in the 1960s, with two wheels underneath to track movement.",
+    "The word pixel is short for picture element, the smallest dot of a screen that a computer can control on its own.",
+    "A QR code carries extra error-correction data, so it can often still be scanned when part of it is dirty, scratched or torn.",
+    "The first product scanned with a barcode in a shop was a pack of chewing gum, in Ohio in 1974.",
+    "Phone touchscreens sense your finger because the body conducts a tiny electric charge. This is why ordinary gloves usually stop them working.",
+    "IBM's RAMAC disk drive of 1956 stored about 3.75 megabytes on 50 large platters and weighed about a ton, yet it was a breakthrough in storage.",
+    "Ada Lovelace published a set of instructions for Babbage's Analytical Engine in 1843, often described as the first computer program, for a machine never finished.",
+    "The Jacquard loom of 1804 used punched cards to weave patterns. The same idea of storing instructions on cards later fed into early computers.",
+    "The word computer first meant a person. Before machines, rooms of human computers worked through long calculations by hand.",
+    "The transistor was invented at Bell Labs in 1947. A modern processor now holds billions of these tiny switches on a chip the size of a fingernail.",
+    "Wi-Fi does not stand for anything. The name was chosen by a branding firm as a catchy word, and wireless fidelity was never its official meaning.",
+    "Bluetooth is named after Harald Bluetooth, a 10th-century Danish king who united tribes, because the technology was meant to unite different devices.",
+    "The first text message was sent in December 1992 and simply read Merry Christmas. It went from a computer to a mobile phone.",
+    "Text messages were limited to 160 characters after engineer Friedhelm Hillebrand tested typical sentences and messages in the 1980s and found that most fitted within that length.",
+    "Most data travelling between continents moves through cables laid on the sea floor, carrying pulses of light through strands of glass.",
+    "The first transatlantic telegraph cable of 1858 failed after a few weeks. A lasting cable followed in 1866 and joined Europe and North America.",
+    "In Morse code, E, the most common letter in English, is a single short dot. Common letters got the shortest signals to save time.",
+    "Phone screen glass is often strengthened by swapping small sodium ions at its surface for larger potassium ions, which squeeze the surface tight and resist cracks.",
+    "The microwave oven grew from radar research. In 1945 Raytheon engineer Percy Spencer filed a patent for cooking with microwaves, after finding that radar equipment could heat food.",
+    "Velcro was inspired by burrs stuck to the fur of Swiss engineer George de Mestral's dog after a walk in the 1940s.",
+    "Post-it notes came from an adhesive too weak to be useful. Spencer Silver made it at 3M in 1968, and a use for it was found years later.",
+    "Kevlar was invented by Stephanie Kwolek at DuPont in 1965. Pound for pound, it is much stronger than steel.",
+    "The dome of the Pantheon in Rome, built about 1,900 years ago, is made of unreinforced concrete. It is still the largest dome of its kind in the world.",
+    "The blue LED proved so hard to make that it took until the early 1990s. Its inventors shared a Nobel Prize in 2014.",
+    "Computer chips begin as ordinary sand. The silicon is purified until almost every atom is silicon, then sliced into thin discs called wafers.",
+    "The first webcam watched a coffee pot at Cambridge University in 1991, so researchers could check whether coffee was ready without walking down.",
+    "The first message on ARPANET, sent in 1969, was meant to be the word login. The system crashed after the first two letters, so LO arrived.",
+    "The internet and the web are different things. The internet is the global network of machines, and the web is the linked pages that run on it.",
+    "GPS satellites carry atomic clocks, and engineers must correct for the effects of relativity, or positions would drift by kilometres each day.",
+    "A GPS receiver works out where you are by timing signals from several satellites. At least four are needed to fix position, height and its own clock error.",
+    "Actress Hedy Lamarr and composer George Antheil patented a frequency-hopping signal system in 1942, an idea related to techniques used in modern wireless links.",
+    "A compact disc stores its music along a single spiral track of microscopic pits. Unwound, that track would stretch about five kilometres.",
+    "The save icon in many apps still shows a floppy disk, a storage device that many people using it today have never held.",
+    "The Centennial Light, a bulb in a fire station in Livermore, California, has glowed almost without a break since 1901.",
+    "In 1975 Steven Sasson built the first digital camera at Kodak. It recorded a black and white image in about 23 seconds onto a cassette tape.",
+    "Most camera sensors have cells that each see only red, green or blue. The camera then estimates the other two colours for every pixel.",
+    "The word bit is short for binary digit, and a byte is usually a group of eight bits, enough to hold a single letter.",
+    "The word software is credited in print, in its computing sense, to the statistician John Tukey in 1958, when programs were still a fairly new idea.",
+    "Linus Torvalds announced Linux in 1991 as a hobby project. Today versions of it run on phones, servers and many everyday devices.",
+    "The C programming language was created by Dennis Ritchie at Bell Labs in the early 1970s, and many later languages borrow its style.",
+    "In 1958 physicist William Higinbotham made a tennis game for an oscilloscope at Brookhaven laboratory, entertaining visitors years before home video games existed.",
+    "Some old programs stored years with just two digits to save scarce memory. That is why the year 2000 worried engineers around the world.",
+    "Many computers count time as seconds since 1 January 1970, a starting point chosen by early Unix developers and still used widely.",
+    "In ASCII, an early text code from the 1960s, every letter has a number. For example, the capital letter A is stored as 65.",
+    "Unicode gives a number to characters from about 175 writing systems, so one document can mix Tamil, Arabic, Hindi and English together.",
+    "Quartz watches use a crystal that vibrates 32,768 times each second. That number halves neatly fifteen times, giving one tick every second.",
+    "The Antikythera mechanism, over 2,000 years old, was a gear-driven device that could predict eclipses and track the movements of the Moon and Sun.",
+    "The Science Museum in London built the calculating section of Charles Babbage's Difference Engine No. 2 from his own plans in 1991. It worked as he designed it.",
+    "In 1936 Alan Turing described an imaginary machine that reads and writes symbols on a tape. It became a basic model of what computers can do.",
+    "Before pocket calculators in the 1970s, engineers used slide rules, which multiply numbers by adding lengths marked using logarithms.",
+    "Alexander Graham Bell's notebook records the first clear sentence over a telephone in 1876: Mr. Watson, come here, I want to see you.",
+    "Touch-tone phones send two tones at once for every key you press. The pair of pitches tells the exchange which digit you chose.",
+    "The scratchy sound of a dial-up modem was two machines agreeing on a speed and a method of talking before data could flow.",
+    "The first wireless TV remote, Zenith's Space Command of 1956, used ultrasonic sound. Tapped aluminium rods made the signal, and people could hear faint clicks.",
+    "Most remote controls send infrared light that your eyes cannot see. A phone camera can often show the flashing light when you press a button.",
+    "Alessandro Volta made the first battery in 1800 by stacking metal discs separated by cloth soaked in salty water.",
+    "Ethernet was sketched by Bob Metcalfe in 1973 at Xerox PARC, the same lab that built early computers with windows and a mouse.",
+    "The Xerox Alto of 1973 had a graphical screen with windows, icons and a mouse years before such features reached everyday homes.",
+    "Chester Carlson invented the dry photocopying process, xerography, in 1938. His first copy simply carried a date and place, 10-22-38 Astoria.",
+    "The Fresnel lens, made for lighthouses in the 1820s, uses concentric ridges instead of thick glass, so a large lens stays light and thin.",
+    "The cables of large suspension bridges are made from thousands of thin steel wires bundled together, which is stronger and more flexible than one thick bar.",
+    "Many tall buildings contain a tuned mass damper, a huge weight that swings against the sway of the building to keep people comfortable in wind.",
+    "Aerogel is a solid made of more than 90 percent air, and it is one of the lightest and best insulating materials known.",
+    "Teflon was discovered by accident in 1938 when Roy Plunkett found a gas cylinder that seemed empty but contained a slippery white solid.",
+    "Stainless steel contains at least about 10.5 percent chromium, which forms a thin invisible layer on the surface that protects the metal from rust.",
+    "Before a cheaper process was found in 1886, aluminium was so hard to extract that it was treated as a rare and precious metal.",
+    "Charles Goodyear found in 1839 that heating rubber with sulphur makes it tough and elastic instead of sticky. The process is called vulcanisation.",
+    "In an LCD screen, each pixel has liquid crystals that twist to let polarised light through, and so they act like tiny shutters.",
+    "E-ink screens use tiny capsules of black and white particles moved by electric charge. The image stays on screen without using any power.",
+    "Noise-cancelling headphones listen to outside sound with a tiny microphone, then play an opposite sound wave that cancels it out.",
+    "A thermostat can use a bimetallic strip, two metals bonded together that expand differently, so the strip bends as the temperature changes.",
+    "A refrigerator does not create cold. It moves heat from the inside of the cabinet to the outside, which is why the back feels warm.",
+    "In 1854 Elisha Otis showed his safety brake at a fair by having the lift rope cut while he stood on the platform. It did not fall.",
+    "The last digit of a barcode is often a check digit, calculated from the other digits, so a scanner can spot most misreadings.",
+    "Good websites do not store your password. They store a scrambled version called a hash, so that the original cannot simply be read back.",
+    "CAPTCHA stands for Completely Automated Public Turing test to tell Computers and Humans Apart, named after Alan Turing's early test of machine thinking.",
+    "The first emoji were drawn in 1999 by Shigetaka Kurita for a Japanese mobile service, 176 small symbols on a grid of 12 by 12 pixels.",
+    "The smiley made of punctuation was proposed by Scott Fahlman in 1982 on a university message board, to mark jokes.",
+    "The Enigma machine scrambled letters with rotating wheels, but a letter was never encrypted as itself, a flaw that helped codebreakers.",
+    "Colossus, first used at Bletchley Park in 1944, relied on well over a thousand vacuum tubes to help break the German Lorenz teleprinter cipher.",
+    "In 1976 Whitfield Diffie and Martin Hellman published the idea of public-key cryptography, which lets strangers share secrets safely over open networks.",
+    "In 1965 Gordon Moore noticed that the number of components on a chip kept doubling regularly, an observation later known as Moore's law.",
+    "Tim Berners-Lee wrote the first proposal for the World Wide Web at CERN in March 1989. The first web server and browser were running there by the end of 1990.",
+    "The word modem is short for modulator demodulator, since it turns digital data into sound or signals and back again.",
+    "The fax machine was patented in 1843 by Alexander Bain, decades before the telephone had been invented.",
+    "The first practical silicon solar cell was made at Bell Labs in 1954, converting sunlight into enough electric power to run small devices.",
+    "The word laser began as an acronym for light amplification by stimulated emission of radiation.",
+    "The word radar began as an acronym for radio detection and ranging, and it works by listening for echoes of radio waves.",
+    "The vacuum flask was invented by James Dewar in 1892. Its double wall with a vacuum between stops heat moving easily in or out.",
+    "Gideon Sundback's design of 1913 turned the clumsy early fastener into the modern zip, with interlocking teeth that close smoothly."
   ]}
 ];
 
@@ -648,30 +1316,137 @@ function renderFeel() {
 }
 applyFeel(); renderFeel();
 
-/* ---------- Little friends: tap one and it moves ---------- */
-const PET_ACTS = { owl: ["turn", "hop"], panda: ["walk", "turn"], frog: ["hop", "walk"], cat: ["walk", "turn"] };
-function petFrames(kind) {
-  const T = (x, y, r, sx, sy) => "translate(" + x + "px," + y + "px) rotate(" + r + "deg) scale(" + sx + "," + (sy === undefined ? 1 : sy) + ")";
-  if (kind === "walk") {
-    const xs = [0, -8, -16, -24, -32, -32, -24, -16, -8, 0, 0], ys = [0, -3, 0, -3, 0, 0, -3, 0, -3, 0, 0], rs = [0, -4, 3, -4, 3, 0, 3, -4, 3, 0, 0], ss = [1, 1, 1, 1, 1, -1, -1, -1, -1, -1, 1];
-    return { f: xs.map((x, i) => ({ transform: T(x, ys[i], rs[i], ss[i]) })), d: 2800 };
-  }
-  if (kind === "turn") {
-    return { f: [T(0, 0, 0, 1), T(0, -7, 0, 0.05), T(0, -9, 0, -1), T(0, -7, 0, -0.05), T(0, 0, 0, 1)].map(t => ({ transform: t })), d: 1200 };
-  }
-  return { f: [T(0, 0, 0, 1, 1), T(0, -13, 0, 0.96, 1.06), T(0, 0, 0, 1.04, 0.92), T(0, -7, 0, 1, 1.02), T(0, 0, 0, 1.02, 0.96), T(0, 0, 0, 1, 1)].map(t => ({ transform: t })), d: 1000 };
+/* ---------- Little friends: jointed, 3D-ish moves when tapped ---------- */
+const PET_ACTS = { owl: ["fly", "tilt", "hop"], panda: ["walk", "wave", "flip"], frog: ["hop", "croak", "flip"], cat: ["walk", "lick", "flip"] };
+const pP = (r, sx, sy, x, y) => "translate(" + (x || 0) + "px," + (y || 0) + "px) rotate(" + (r || 0) + "deg) scale(" + (sx === undefined ? 1 : sx) + "," + (sy === undefined ? 1 : sy) + ")";
+const pT = (x, y, rx, ry, rz, sx, sy) => "perspective(170px) translate(" + (x || 0) + "px," + (y || 0) + "px) rotateX(" + (rx || 0) + "deg) rotateY(" + (ry || 0) + "deg) rotate(" + (rz || 0) + "deg) scale(" + (sx === undefined ? 1 : sx) + "," + (sy === undefined ? 1 : sy) + ")";
+function pSeq(a, b, n, fn) { const o = []; for (let i = 0; i <= n; i++) o.push([a + (b - a) * i / n, fn(i)]); return o; }
+function pK(list) {
+  return list.map(k => { const f = { offset: k[0], transform: k[1], easing: k[2] || "ease-in-out" }; if (k[3] !== undefined) f.opacity = k[3]; return f; });
 }
-document.querySelectorAll(".owl, .panda, .frog, .cat").forEach(el => {
+function pWalk(wide) {
+  const step = 6, out = [], legs = { L: [], R: [] }, arms = { L: [], R: [] };
+  const a = [[.07, .48, -1, -28], [.60, .93, 1, 28]];
+  a.forEach(([s, e, dir, yaw]) => {
+    pSeq(s, e, step, i => pT((dir < 0 ? -6 * i : -36 + 6 * i), i % 2 ? -2.2 : 0, 0, yaw, 0)).forEach(k => out.push(k));
+    pSeq(s, e, step, i => pP((i % 2 ? 1 : -1) * 20)).forEach(k => legs.L.push(k));
+    pSeq(s, e, step, i => pP((i % 2 ? -1 : 1) * 20)).forEach(k => legs.R.push(k));
+    pSeq(s, e, step, i => pP((i % 2 ? 1 : -1) * 13)).forEach(k => arms.R.push(k));
+    pSeq(s, e, step, i => pP((i % 2 ? -1 : 1) * 13)).forEach(k => arms.L.push(k));
+  });
+  out.splice(7, 0, [.54, pT(-36, 0, 0, 0, 0)]);
+  out.push([.98, pT(0, 0, 0, 0, 0)]);
+  return { svg: out, legL: legs.L, legR: legs.R, armL: arms.L, armR: arms.R };
+}
+function pFlipFrames(deep) {
+  return [[0, pT()], [.14, pT(0, 1, 0, 0, 0, 1.05, .9)], [.3, pT(0, -8, 0, 0, -100, .92, .92)], [.5, pT(0, -12, 0, 0, -200, .88, .88)], [.7, pT(0, -8, 0, 0, -300, .92, .92)], [.84, pT(0, 0, 0, 0, -360, 1.05, .92)], [1, pT(0, 0, 0, 0, -360)]];
+}
+const PET_PLANS = {
+  owl: {
+    fly() {
+      const fl = (sign) => { const f = [[0, pP()], [.08, pP(sign * 75, 1.5, 1.3)]]; pSeq(.14, .86, 9, i => i % 2 ? pP(sign * 30, 1.5, 1.1) : pP(sign * 115, 1.7, 1.4)).forEach(k => f.push(k)); f.push([.93, pP(sign * 70, 1.3, 1.2)], [1, pP()]); return f; };
+      return { dur: 3400, plan: [
+        ["svg", [[0, pT()], [.10, pT(0, 2, 0, 0, 0, 1.03, .93)], [.20, pT(-6, -7, 0, 0, -6, .96, 1.06)], [.42, pT(-50, -9, 0, -14, -9)], [.60, pT(-96, -6, 0, -24, -4)], [.76, pT(-52, -5, 0, 14, 6)], [.90, pT(-8, -1, 0, 0, 0)], [.95, pT(0, 2, 0, 0, 0, 1.03, .93)], [1, pT()]]],
+        [".wingL", fl(1)], [".wingR", fl(-1)],
+        [".legL", [[0, pP()], [.18, pP(0, 1, .2)], [.86, pP(0, 1, .2)], [.96, pP()]]], [".legR", [[0, pP()], [.18, pP(0, 1, .2)], [.86, pP(0, 1, .2)], [.96, pP()]]],
+        [".shadow", [[0, pP(), "ease", .25], [.12, pP(0, .6, .6), "ease", .05], [.85, pP(0, .6, .6), "ease", .05], [.97, pP(), "ease", .25]]]
+      ] };
+    },
+    tilt() {
+      return { dur: 2600, plan: [
+        [".head", [[0, pP()], [.18, pP(-15, 1, 1, -1, .5)], [.5, pP(-15, 1, 1, -1, .5)], [.7, pP(13, 1, 1, 1, .5)], [.88, pP(13, 1, 1, 1, .5)], [1, pP()]]],
+        [".lid", [[.42, pP(0, 1, 0)], [.5, pP(0, 1, 1)], [.58, pP(0, 1, 0)], [.80, pP(0, 1, 0)], [.85, pP(0, 1, 1)], [.9, pP(0, 1, 0)]]],
+        [".body", [[0, pP()], [.3, pP(-1.5)], [.7, pP(1.5)], [1, pP()]]]
+      ] };
+    },
+    hop() {
+      const w = s => [[.16, pP()], [.3, pP(s * 35, 1.3, 1.1)], [.5, pP(s * 25, 1.2, 1.05)], [.64, pP()]];
+      return { dur: 1100, plan: [
+        ["svg", [[0, pT()], [.16, pT(0, 1, 0, 0, 0, 1.05, .9)], [.4, pT(0, -9, 0, 0, -3, .94, 1.08)], [.62, pT(0, 0, 0, 0, 0, 1.05, .92)], [.78, pT(0, -4, 0, 0, 0, .98, 1.03)], [.9, pT(0, 0, 0, 0, 0, 1.02, .97)], [1, pT()]]],
+        [".wingL", w(1)], [".wingR", w(-1)]
+      ] };
+    }
+  },
+  panda: {
+    walk() {
+      const w = pWalk();
+      return { dur: 4200, plan: [["svg", w.svg], [".legL", w.legL], [".legR", w.legR], [".armL", w.armL], [".armR", w.armR],
+        [".tail", pSeq(.07, .93, 10, i => pP((i % 2 ? 1 : -1) * 9))], [".head", pSeq(.07, .48, 6, i => pP(0, 1, 1, 0, i % 2 ? -.6 : 0)).concat(pSeq(.60, .93, 6, i => pP(0, 1, 1, 0, i % 2 ? -.6 : 0)))]] };
+    },
+    wave() {
+      const arm = [[.1, pP()], [.2, pP(-150)]].concat(pSeq(.24, .76, 6, i => pP(-150 + (i % 2 ? 16 : -16)))).concat([[.9, pP()]]);
+      return { dur: 2800, plan: [
+        [".armR", arm],
+        [".head", [[.1, pP()], [.2, pP(5)], [.8, pP(5)], [.92, pP()]]],
+        [".tail", pSeq(.1, .9, 6, i => pP((i % 2 ? 1 : -1) * 10))]
+      ] };
+    },
+    flip() { return { dur: 1500, origin: "50% 60%", plan: [["svg", pFlipFrames()], [".armL", [[.2, pP()], [.5, pP(25)], [.8, pP()]]], [".armR", [[.2, pP()], [.5, pP(-25)], [.8, pP()]]],
+      [".shadow", [[0, pP(), "ease", .22], [.2, pP(0, .6, .6), "ease", .06], [.8, pP(0, .6, .6), "ease", .06], [.95, pP(), "ease", .22]]]] }; }
+  },
+  frog: {
+    hop() {
+      const lg = s => [[.1, pP(0, .9, .85)], [.26, pP(s * -25, 1.5, 1)], [.4, pP(0, .9, .85)], [.54, pP(0, .9, .85)], [.7, pP(s * -25, 1.5, 1)], [.84, pP(0, .9, .85)], [.95, pP()]];
+      return { dur: 2200, plan: [
+        ["svg", [[0, pT()], [.10, pT(0, 1, 0, 0, 0, 1.07, .86)], [.26, pT(-12, -11, 0, 0, -8, .93, 1.14)], [.40, pT(-24, 0, 0, 0, 0, 1.06, .9)], [.46, pT(-24, 0, 0, 0, 0, 1, 1)], [.54, pT(-24, 1, 0, 0, 0, 1.07, .86)], [.70, pT(-12, -11, 0, 0, 8, .93, 1.14)], [.84, pT(0, 0, 0, 0, 0, 1.06, .9)], [1, pT()]]],
+        [".legL", lg(1)], [".legR", lg(-1)],
+        [".lid", [[.44, pP(0, 1, 0)], [.5, pP(0, 1, 1)], [.56, pP(0, 1, 0)]]]
+      ] };
+    },
+    croak() {
+      const puff = [[.1, pP()]]; [.2, .4, .6].forEach(t => { puff.push([t, pP(0, 1.22, 1.28)], [t + .1, pP()]); });
+      return { dur: 2400, plan: [
+        [".belly", puff],
+        [".head", [[.1, pP()], [.2, pP(0, 1, 1, 0, -.8)], [.7, pP(0, 1, 1, 0, -.8)], [.8, pP()]]],
+        [".body", [[.1, pP()], [.2, pP(0, 1, 1.04)], [.7, pP(0, 1, 1.04)], [.8, pP()]]],
+        [".lid", [[.82, pP(0, 1, 0)], [.88, pP(0, 1, 1)], [.94, pP(0, 1, 0)]]]
+      ] };
+    },
+    flip() { return { dur: 1500, origin: "50% 60%", plan: [["svg", pFlipFrames()], [".legL", [[.14, pP(0, .9, .85)], [.35, pP(-30, 1.5, 1)], [.7, pP(-30, 1.5, 1)], [.86, pP(0, .9, .85)], [.96, pP()]]], [".legR", [[.14, pP(0, .9, .85)], [.35, pP(30, 1.5, 1)], [.7, pP(30, 1.5, 1)], [.86, pP(0, .9, .85)], [.96, pP()]]],
+      [".shadow", [[0, pP(), "ease", .2], [.2, pP(0, .6, .6), "ease", .06], [.8, pP(0, .6, .6), "ease", .06], [.95, pP(), "ease", .2]]]] }; }
+  },
+  cat: {
+    walk() {
+      const w = pWalk();
+      return { dur: 4200, plan: [["svg", w.svg], [".armL", w.armL], [".armR", w.armR],
+        [".tail", [[.05, pP()], [.1, pP(-16)]].concat(pSeq(.14, .9, 8, i => pP(-16 + (i % 2 ? 7 : -7)))).concat([[.97, pP()]])],
+        [".head", pSeq(.07, .48, 6, i => pP(0, 1, 1, 0, i % 2 ? -.6 : 0)).concat(pSeq(.60, .93, 6, i => pP(0, 1, 1, 0, i % 2 ? -.6 : 0)))]] };
+    },
+    lick() {
+      const arm = [[.12, pP()], [.26, pP(152, 1, .72)]].concat(pSeq(.30, .78, 6, i => pP(i % 2 ? 144 : 160, 1, .72))).concat([[.9, pP()]]);
+      return { dur: 3600, plan: [
+        [".armR", arm],
+        [".head", [[.15, pP()], [.26, pP(7, 1, 1, 0, .8)], [.8, pP(7, 1, 1, 0, .8)], [.94, pP()]]],
+        [".lid", [[.22, pP(0, 1, 0), "linear"], [.3, pP(0, 1, 1), "linear"], [.8, pP(0, 1, 1), "linear"], [.88, pP(0, 1, 0), "linear"]]],
+        [".tail", pSeq(.1, .9, 6, i => pP((i % 2 ? 1 : -1) * 12))]
+      ] };
+    },
+    flip() { return { dur: 1500, origin: "50% 60%", plan: [["svg", pFlipFrames()], [".armL", [[.2, pP()], [.5, pP(20)], [.8, pP()]]], [".armR", [[.2, pP()], [.5, pP(-20)], [.8, pP()]]],
+      [".tail", [[.2, pP()], [.5, pP(25)], [.85, pP(-10)], [1, pP()]]],
+      [".shadow", [[0, pP(), "ease", .3], [.2, pP(0, .6, .6), "ease", .08], [.8, pP(0, .6, .6), "ease", .08], [.95, pP(), "ease", .3]]]] }; }
+  }
+};
+function petPlay(el, spec) {
+  const anims = [];
+  spec.plan.forEach(([sel, frames]) => {
+    const targets = sel === "svg" ? [el] : Array.from(el.querySelectorAll(sel));
+    targets.forEach(t => { try { anims.push(t.animate(pK(frames), { duration: spec.dur })); } catch (e) { /* skip a part that cannot animate */ } });
+  });
+  return Promise.all(anims.map(a => a.finished.catch(() => {})));
+}
+document.querySelectorAll(".pet").forEach(el => {
   const kind = Object.keys(PET_ACTS).find(k => el.classList.contains(k));
   let last = "";
   el.addEventListener("click", e => {
     e.stopPropagation();
-    if (el.getAnimations().length || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    if (el._busy || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     const opts = PET_ACTS[kind].filter(a => a !== last);
     const act = opts[Math.floor(Math.random() * opts.length)];
     last = act;
-    const a = petFrames(act);
-    el.animate(a.f, { duration: a.d, easing: "ease-in-out" });
+    const spec = PET_PLANS[kind][act]();
+    el._busy = true;
+    if (spec.origin) el.style.transformOrigin = spec.origin;
+    petPlay(el, spec).then(() => { el._busy = false; el.style.transformOrigin = ""; });
   });
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("#feel").open = false; });
@@ -1044,7 +1819,7 @@ newProblem(true);
 
 /* ---------- Quiet puzzles ---------- */
 const WS_N = 8;
-const WS_WORDS = ["BREATHE", "QUIET", "MORNING", "SLOW", "TEA", "LIGHT", "CALM", "STILL", "DRIFT", "MOSS", "RAIN", "LEAF", "SOFT", "WARM", "DAWN", "PEACE", "BREEZE", "RIVER", "STONE", "HUSH", "WAVE", "GENTLE", "REST", "BLOOM", "TIDE", "MIST"];
+const WS_WORDS = ["BREATHE", "QUIET", "MORNING", "SLOW", "TEA", "LIGHT", "CALM", "STILL", "DRIFT", "MOSS", "RAIN", "LEAF", "SOFT", "WARM", "DAWN", "PEACE", "BREEZE", "RIVER", "STONE", "HUSH", "WAVE", "GENTLE", "REST", "BLOOM", "TIDE", "MIST", "LEMON", "PEACH", "MAPLE", "CEDAR", "BIRCH", "CLOVER", "DAISY", "TULIP", "POPPY", "VIOLET", "LILAC", "FERN", "PINE", "OAK", "ACORN", "HONEY", "BREAD", "SOUP", "GINGER", "MINT", "BASIL", "SAGE", "COCOA", "KETTLE", "PILLOW", "QUILT", "BOOKS", "PAPER", "PENCIL", "RIBBON", "ANCHOR", "ISLAND", "CORAL", "OTTER", "HERON", "SWAN", "ROBIN", "FINCH", "RABBIT", "KITTEN", "VALLEY", "CANYON", "BRIDGE", "SUNSET", "COMET", "ORBIT", "AUTUMN", "WINTER", "SPRING", "SUMMER", "FROST", "SCARF", "HEARTH", "PORCH", "MUSIC", "PIANO", "MELODY", "CANVAS", "CLAY", "GARDEN", "CANDLE", "LANTERN", "FOREST", "MEADOW", "BLANKET"];
 const WS_HUES = [28, 175, 268, 345, 128, 215];
 const PZ_KINDS = { sd: "Number grid", ws: "Word search", np: "Number path", lo: "Lights out", pt: "Pattern tiles", jg: "Jigsaw", un: "Unscramble", md: "Mandala", cd: "Connect the dots" };
 const PZ_LEAD = {
@@ -1412,6 +2187,95 @@ const JG_SCENES = [
       '<rect y="196" width="400" height="104" fill="#6fb372"/><rect y="236" width="400" height="64" fill="#5aa15f"/>' + fl +
       '<g transform="translate(300 120)"><ellipse cx="-9" cy="0" rx="10" ry="14" fill="#f6a04d" transform="rotate(-20 -9 0)"/><ellipse cx="9" cy="0" rx="10" ry="14" fill="#f6a04d" transform="rotate(20 9 0)"/><rect x="-1.5" y="-10" width="3" height="20" rx="1.5" fill="#5b3a2a"/></g>' +
       '<g transform="translate(130 100) scale(.7)"><ellipse cx="-9" cy="0" rx="10" ry="14" fill="#8fb7f0" transform="rotate(-20 -9 0)"/><ellipse cx="9" cy="0" rx="10" ry="14" fill="#8fb7f0" transform="rotate(20 9 0)"/><rect x="-1.5" y="-10" width="3" height="20" rx="1.5" fill="#5b3a2a"/></g>';
+  } },
+  { name: "Desert at dusk", svg: () => {
+    let st = "";
+    for (let i = 0; i < 18; i++) st += '<circle cx="' + ((i * 83 + 17) % 380 + 10) + '" cy="' + ((i * 41 + 9) % 90 + 8) + '" r="' + (i % 3 ? 1.1 : 1.8) + '" fill="#fff3d6" opacity="' + (0.5 + (i % 4) * 0.1) + '"/>';
+    return '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2b6b"/><stop offset=".5" stop-color="#d9746b"/><stop offset="1" stop-color="#ffcf8a"/></linearGradient></defs>' +
+      '<rect width="400" height="300" fill="url(#a)"/>' + st + '<circle cx="230" cy="178" r="52" fill="#ffe3a0"/>' +
+      '<path d="M0 190 Q90 160 180 192 T400 180 L400 300 L0 300 Z" fill="#d98a5b"/>' +
+      '<path d="M0 236 Q120 190 250 232 T400 224 L400 300 L0 300 Z" fill="#b8664a"/>' +
+      '<path d="M0 274 Q140 240 280 272 T400 262 L400 300 L0 300 Z" fill="#8f4a3b"/>' +
+      '<g fill="#3d2b3f"><rect x="82" y="168" width="12" height="70" rx="6"/><rect x="62" y="186" width="9" height="26" rx="4.5"/><rect x="62" y="205" width="28" height="8" rx="4"/><rect x="105" y="176" width="9" height="30" rx="4.5"/><rect x="94" y="198" width="20" height="8" rx="4"/></g>' +
+      '<g fill="#3d2b3f"><rect x="318" y="200" width="9" height="48" rx="4.5"/><rect x="304" y="214" width="7" height="18" rx="3.5"/><rect x="304" y="228" width="20" height="6" rx="3"/></g>' +
+      '<path d="M250 130 q8-9 16 0 q8-9 16 0" stroke="#3d2b3f" stroke-width="2.5" fill="none"/>';
+  } },
+  { name: "Snowy pines", svg: () => {
+    let sn = "", pines = "";
+    for (let i = 0; i < 40; i++) sn += '<circle cx="' + ((i * 71 + 13) % 396 + 2) + '" cy="' + ((i * 37 + 5) % 290 + 4) + '" r="' + (i % 3 ? 1.6 : 2.6) + '" fill="#fff" opacity=".85"/>';
+    const px = [[40, 230, 1], [118, 244, .8], [300, 236, 1.1], [362, 248, .8], [224, 252, .7]];
+    px.forEach(p => {
+      const x = p[0], y = p[1], s = p[2];
+      pines += '<rect x="' + (x - 4 * s) + '" y="' + (y - 6 * s) + '" width="' + (8 * s) + '" height="' + (18 * s) + '" fill="#6a4a38"/>';
+      for (let k = 0; k < 3; k++) {
+        const w = (34 - k * 7) * s, top = y - (70 - k * 4) * s + k * 26 * s;
+        pines += '<polygon points="' + x + ',' + top + ' ' + (x + w) + ',' + (top + 46 * s) + ' ' + (x - w) + ',' + (top + 46 * s) + '" fill="#2f6b57"/>' +
+          '<polygon points="' + x + ',' + top + ' ' + (x + w * .55) + ',' + (top + 25 * s) + ' ' + (x - w * .55) + ',' + (top + 25 * s) + '" fill="#f4f8ff"/>';
+      }
+    });
+    return '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9db9de"/><stop offset="1" stop-color="#f1f6ff"/></linearGradient></defs>' +
+      '<rect width="400" height="300" fill="url(#a)"/><circle cx="320" cy="58" r="24" fill="#fffbe8"/>' +
+      '<path d="M0 170 L70 110 L130 160 L200 96 L280 168 L340 130 L400 170 L400 220 L0 220 Z" fill="#c4d4ec"/>' +
+      '<path d="M200 96 L176 124 L190 120 L202 130 L214 118 L226 124 Z" fill="#fff"/>' +
+      '<path d="M0 214 Q120 190 240 214 T400 206 L400 300 L0 300 Z" fill="#eef3fb"/><path d="M0 256 Q140 232 280 256 T400 248 L400 300 L0 300 Z" fill="#dde7f5"/>' + pines +
+      '<g transform="translate(160 214)"><rect width="64" height="40" fill="#a86a44"/><polygon points="-8,0 32,-30 72,0" fill="#f6fbff"/><rect x="24" y="14" width="16" height="26" fill="#5f3d2b"/><rect x="6" y="10" width="14" height="14" fill="#ffd36b"/><rect x="46" y="10" width="12" height="14" fill="#ffd36b"/><rect x="46" y="-26" width="10" height="16" fill="#8a5a3e"/></g>' + sn;
+  } },
+  { name: "Balloons over the valley", svg: () => {
+    const bl = (x, y, s, c1, c2) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cx="0" cy="0" rx="26" ry="32" fill="' + c1 + '"/><path d="M-9 -30 Q-26 0 -8 30 L8 30 Q26 0 9 -30 Z" fill="' + c2 + '"/><path d="M-14 30 L-8 52 M14 30 L8 52" stroke="#5b4a3a" stroke-width="1.5"/><rect x="-9" y="52" width="18" height="12" rx="2" fill="#8c5a38"/></g>';
+    return '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ec0ee"/><stop offset="1" stop-color="#fbe7c8"/></linearGradient></defs>' +
+      '<rect width="400" height="300" fill="url(#a)"/><circle cx="60" cy="52" r="24" fill="#fff3b8"/>' +
+      '<ellipse cx="290" cy="70" rx="44" ry="13" fill="#fff"/><ellipse cx="320" cy="62" rx="26" ry="11" fill="#fff"/><ellipse cx="130" cy="150" rx="40" ry="11" fill="#fff" opacity=".9"/>' +
+      '<path d="M0 196 Q70 150 150 186 T300 176 T400 190 L400 300 L0 300 Z" fill="#9ccf8f"/>' +
+      '<path d="M0 232 Q100 200 200 230 T400 222 L400 300 L0 300 Z" fill="#78b974"/>' +
+      '<path d="M160 300 Q190 262 170 236 Q150 214 196 200" stroke="#7ec0ee" stroke-width="14" fill="none" stroke-linecap="round"/>' +
+      '<path d="M0 270 Q120 246 240 268 T400 262 L400 300 L0 300 Z" fill="#5aa15f"/>' +
+      bl(120, 90, 1, "#e9806a", "#fff1d6") + bl(250, 130, .7, "#6aa0e0", "#fff1d6") + bl(335, 80, .55, "#f2cc5a", "#fff1d6") +
+      '<circle cx="40" cy="236" r="16" fill="#4d9a58"/><circle cx="360" cy="244" r="20" fill="#4d9a58"/><rect x="357" y="250" width="6" height="14" fill="#6a4a38"/><rect x="37" y="242" width="6" height="14" fill="#6a4a38"/>';
+  } },
+  { name: "Palm beach", svg: () => {
+    let fr = "";
+    const fa = [-150, -115, -80, -35, 5, 40];
+    fa.forEach(a => { fr += '<ellipse cx="0" cy="-34" rx="9" ry="46" fill="#3f9a5c" transform="rotate(' + (a + 90) + ')"/>'; });
+    let wv = "";
+    for (let i = 0; i < 6; i++) wv += '<path d="M' + (20 + i * 62) + ' ' + (196 + (i % 2) * 10) + ' q12-8 24 0 q12-8 24 0" stroke="#e8fbff" stroke-width="2.4" fill="none" opacity=".8"/>';
+    return '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f0"/><stop offset="1" stop-color="#f1fbff"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb5b0"/><stop offset="1" stop-color="#7fd9cf"/></linearGradient></defs>' +
+      '<rect width="400" height="300" fill="url(#a)"/><circle cx="320" cy="64" r="30" fill="#fff0a8"/><ellipse cx="110" cy="60" rx="40" ry="12" fill="#fff"/><ellipse cx="140" cy="52" rx="24" ry="10" fill="#fff"/>' +
+      '<rect y="150" width="400" height="90" fill="url(#b)"/>' + wv +
+      '<polygon points="250,150 250,108 276,150" fill="#fffaf0"/><polygon points="246,150 246,118 228,150" fill="#f4ddb8"/><path d="M222 150 L284 150 L276 158 L230 158 Z" fill="#8c4e34"/>' +
+      '<path d="M0 240 Q120 214 240 238 T400 230 L400 300 L0 300 Z" fill="#f3dfae"/><path d="M0 270 Q140 252 280 270 T400 266 L400 300 L0 300 Z" fill="#e8cd94"/>' +
+      '<path d="M96 262 Q86 190 124 128" stroke="#7a5238" stroke-width="12" fill="none" stroke-linecap="round"/>' +
+      '<g transform="translate(124 126)">' + fr + '<circle cx="-4" cy="6" r="6" fill="#7a5238"/><circle cx="6" cy="8" r="6" fill="#7a5238"/></g>' +
+      '<ellipse cx="300" cy="266" rx="9" ry="6" fill="#f6a3b8"/><ellipse cx="340" cy="274" rx="8" ry="5" fill="#fff"/><path d="M180 276 l8-8 l8 8 z" fill="#ffd36b"/>';
+  } },
+  { name: "Autumn path", svg: () => {
+    let lv = "", trees = "";
+    const cols = ["#d9573d", "#f2a03d", "#e9c14a", "#b8452f", "#f08a4a"];
+    const tx = [[40, 1.1], [120, .8], [290, .9], [360, 1.15], [208, .55]];
+    tx.forEach((t, i) => {
+      const x = t[0], s = t[1], y = 200;
+      trees += '<rect x="' + (x - 5 * s) + '" y="' + (y - 20 * s) + '" width="' + (10 * s) + '" height="' + (70 * s) + '" fill="#6a4a38"/>' +
+        '<circle cx="' + x + '" cy="' + (y - 40 * s) + '" r="' + (34 * s) + '" fill="' + cols[i % 5] + '"/><circle cx="' + (x - 24 * s) + '" cy="' + (y - 18 * s) + '" r="' + (22 * s) + '" fill="' + cols[(i + 2) % 5] + '"/><circle cx="' + (x + 24 * s) + '" cy="' + (y - 18 * s) + '" r="' + (22 * s) + '" fill="' + cols[(i + 3) % 5] + '"/>';
+    });
+    for (let i = 0; i < 26; i++) lv += '<ellipse cx="' + ((i * 61 + 19) % 380 + 8) + '" cy="' + (236 + (i * 29) % 58) + '" rx="6" ry="3.4" fill="' + cols[i % 5] + '" transform="rotate(' + (i * 37 % 120 - 60) + ' ' + ((i * 61 + 19) % 380 + 8) + ' ' + (236 + (i * 29) % 58) + ')"/>';
+    return '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c9a0"/><stop offset="1" stop-color="#fff1d8"/></linearGradient></defs>' +
+      '<rect width="400" height="300" fill="url(#a)"/><circle cx="210" cy="104" r="34" fill="#ffe9b0" opacity=".9"/>' +
+      '<path d="M0 190 Q100 160 200 186 T400 178 L400 300 L0 300 Z" fill="#b99a5b"/>' + trees +
+      '<path d="M0 270 Q150 236 232 204 Q250 196 260 204 Q290 240 400 262 L400 300 L0 300 Z" fill="#e3c48a"/>' + lv;
+  } },
+  { name: "Rice terraces at dawn", svg: () => {
+    let tr = "";
+    const gs = ["#8fc86a", "#74b85f", "#5fa955", "#4f9a4e", "#3f8a47"], ws = ["#f7c9a8", "#f1b896", "#e8a888", "#dd9a7c", "#d08c72"];
+    for (let i = 0; i < 5; i++) {
+      const y = 150 + i * 28;
+      tr += '<path d="M0 ' + (y + 10) + ' Q100 ' + (y - 14) + ' 200 ' + (y + 6) + ' T400 ' + (y - 2) + ' L400 300 L0 300 Z" fill="' + gs[i] + '"/>' +
+        '<path d="M20 ' + (y + 16) + ' Q110 ' + (y - 2) + ' 200 ' + (y + 14) + ' T380 ' + (y + 8) + '" stroke="' + ws[i] + '" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>';
+    }
+    return '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa6d8"/><stop offset=".6" stop-color="#f6b8a0"/><stop offset="1" stop-color="#ffe2b0"/></linearGradient></defs>' +
+      '<rect width="400" height="300" fill="url(#a)"/><circle cx="110" cy="132" r="40" fill="#fff0b8"/>' +
+      '<path d="M0 150 L80 96 L150 140 L240 70 L330 138 L400 100 L400 170 L0 170 Z" fill="#8f9fc8" opacity=".85"/>' +
+      '<path d="M0 156 L90 120 L170 150 L260 108 L400 152 L400 180 L0 180 Z" fill="#6f87b0"/>' + tr +
+      '<g transform="translate(290 212)"><rect width="34" height="20" fill="#b07a4e"/><polygon points="-6,0 17,-16 40,0" fill="#6a4a38"/><rect x="13" y="8" width="9" height="12" fill="#ffd36b"/></g>' +
+      '<path d="M200 90 q7-8 14 0 q7-8 14 0" stroke="#4b5563" stroke-width="2.2" fill="none"/>';
   } }
 ];
 const jgUrls = {};
@@ -1488,7 +2352,7 @@ function jgPeek() {
 }
 
 /* Unscramble */
-const UN_WORDS = ["GARDEN", "RIVER", "MEADOW", "BREEZE", "SUNRISE", "LANTERN", "BLOSSOM", "PEBBLE", "WILLOW", "HARBOUR", "FOREST", "CANDLE", "MORNING", "SILENCE", "ORCHARD", "TEAPOT", "BLANKET", "FEATHER", "COTTAGE", "LAKESIDE", "SUNSHINE", "MOUNTAIN", "WHISPER", "CLOUDS", "MEADOWS", "PLANET", "VELVET", "COZY", "WINDOW", "LAVENDER"];
+const UN_WORDS = ["GARDEN", "RIVER", "MEADOW", "BREEZE", "SUNRISE", "LANTERN", "BLOSSOM", "PEBBLE", "WILLOW", "HARBOUR", "FOREST", "CANDLE", "MORNING", "SILENCE", "ORCHARD", "TEAPOT", "BLANKET", "FEATHER", "COTTAGE", "LAKESIDE", "SUNSHINE", "MOUNTAIN", "WHISPER", "CLOUDS", "MEADOWS", "PLANET", "VELVET", "COZY", "WINDOW", "LAVENDER", "LEMON", "PEACH", "BERRY", "MAPLE", "CEDAR", "BIRCH", "ASPEN", "CLOVER", "DAISY", "TULIP", "ORCHID", "JASMINE", "POPPY", "IRIS", "VIOLET", "ROSE", "LILAC", "FERN", "MOSS", "PINE", "OAK", "ACORN", "BARLEY", "WHEAT", "HONEY", "BUTTER", "BREAD", "SOUP", "CINNAMON", "GINGER", "MINT", "BASIL", "SAGE", "THYME", "COCOA", "TEACUP", "KETTLE", "PILLOW", "QUILT", "SLIPPER", "LIBRARY", "BOOKS", "PAPER", "PENCIL", "INKWELL", "RIBBON", "BUTTON", "THREAD", "NEEDLE", "CRADLE", "ANCHOR", "SAILOR", "COMPASS", "ISLAND", "LAGOON", "SHELLS", "CORAL", "DOLPHIN", "TURTLE", "OTTER", "HERON", "SWAN", "ROBIN", "FINCH", "SPARROW", "SWALLOW", "RABBIT", "BADGER", "SQUIRREL", "KITTEN", "PUPPY", "HILLSIDE", "VALLEY", "CANYON", "GLACIER", "PRAIRIE", "BRIDGE", "SUNSET", "TWILIGHT", "MOONBEAM", "COMET", "GALAXY", "ORBIT", "AUTUMN", "WINTER", "SPRING", "SUMMER", "SNOWFALL", "FROST", "THUNDER", "RAINBOW", "DEWDROP", "PUDDLE", "UMBRELLA", "SCARF", "MITTEN", "HEARTH", "CHIMNEY", "PORCH", "VERANDA", "BALCONY", "GARDENER", "MUSIC", "PIANO", "VIOLIN", "MELODY", "LULLABY", "RHYTHM", "CHORUS", "PAINTING", "CANVAS", "PALETTE", "SKETCH", "CLAY", "POTTERY", "WEAVING"];
 function unScramble(w) {
   let t = w.split(""), k = 0;
   do { t = pzShuf(w.split("")); k++; } while (t.join("") === w && k < 50);
@@ -1887,6 +2751,7 @@ $("#mdSvg").addEventListener("click", e => {
 function cdStar() { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 19 : 44; p.push([50 + r * Math.cos(a), 54 + r * Math.sin(a)]); } return p; }
 function cdHeart() { const p = []; for (let i = 0; i < 14; i++) { const t = i / 14 * Math.PI * 2, x = 16 * Math.pow(Math.sin(t), 3), y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); p.push([50 + 2.7 * x, 44 - 2.7 * y]); } return p; }
 function cdSun() { const p = []; for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + i * Math.PI / 8, r = i % 2 ? 24 : 42; p.push([50 + r * Math.cos(a), 50 + r * Math.sin(a)]); } return p; }
+function cdDaisy() { const p = []; for (let i = 0; i < 20; i++) { const t = -Math.PI / 2 + i * Math.PI / 10, r = 32 + 12 * Math.cos(5 * (t + Math.PI / 2)); p.push([50 + r * Math.cos(t), 52 + r * Math.sin(t)]); } return p; }
 const CD_SHAPES = [
   { name: "A bright star", fill: "#e9b949", pts: cdStar },
   { name: "A warm heart", fill: "#e07a5f", pts: cdHeart },
@@ -1895,7 +2760,29 @@ const CD_SHAPES = [
   { name: "A little house", fill: "#3d85c6", pts: () => [[20,52],[50,22],[80,52],[70,52],[70,82],[56,82],[56,64],[44,64],[44,82],[30,82],[30,52]] },
   { name: "A sailboat", fill: "#81b29a", pts: () => [[50,10],[78,60],[54,60],[54,68],[88,68],[74,88],[26,88],[12,68],[46,68],[46,60],[22,60]] },
   { name: "A quiet fish", fill: "#6fb7b7", pts: () => [[12,50],[26,36],[44,28],[62,32],[76,44],[92,32],[88,50],[92,68],[76,56],[62,68],[44,72],[26,64]] },
-  { name: "A green leaf", fill: "#81b29a", pts: () => [[50,92],[46,76],[32,66],[24,50],[28,30],[40,16],[50,8],[60,16],[72,30],[76,50],[68,66],[54,76]] }
+  { name: "A green leaf", fill: "#81b29a", pts: () => [[50,92],[46,76],[32,66],[24,50],[28,30],[40,16],[50,8],[60,16],[72,30],[76,50],[68,66],[54,76]] },
+  { name: "A tall tree", fill: "#6aa86f", pts: () => [[50,8],[64,16],[78,26],[74,36],[84,46],[76,58],[58,60],[56,74],[62,90],[38,90],[44,74],[42,60],[24,58],[16,46],[26,36],[22,26],[36,16]] },
+  { name: "An umbrella", fill: "#e07a5f", pts: () => [[50,10],[72,18],[88,34],[94,52],[80,46],[66,52],[54,46],[54,80],[52,90],[42,92],[36,84],[46,80],[46,46],[34,52],[20,46],[6,52],[12,34],[28,18]] },
+  { name: "A butterfly", fill: "#b79cf0", pts: () => [[50,30],[62,14],[80,10],[92,22],[88,40],[72,50],[86,64],[80,82],[64,86],[54,70],[50,62],[46,70],[36,86],[20,82],[14,64],[28,50],[12,40],[8,22],[20,10],[38,14]] },
+  { name: "A teacup", fill: "#6fb7b7", pts: () => [[12,30],[78,30],[78,38],[92,38],[96,50],[90,62],[76,64],[72,74],[60,84],[30,84],[18,74],[14,56]] },
+  { name: "Quiet mountains", fill: "#8aa4c8", pts: () => [[6,84],[28,44],[38,58],[56,20],[78,58],[84,48],[96,84],[50,84]] },
+  { name: "A daisy", fill: "#f2cc8f", pts: cdDaisy },
+  { name: "A kite", fill: "#e9b949", pts: () => [[50,8],[64,24],[78,40],[64,58],[50,76],[36,58],[22,40],[36,24]] },
+  { name: "A paper lantern", fill: "#e07a5f", pts: () => [[40,8],[60,8],[62,18],[78,30],[84,50],[78,70],[62,82],[60,92],[40,92],[38,82],[22,70],[16,50],[22,30],[38,18]] },
+  { name: "A little bird", fill: "#6fb7b7", pts: () => [[8,44],[20,36],[28,26],[40,24],[48,34],[62,42],[78,46],[94,40],[88,56],[96,70],[76,66],[62,76],[46,80],[32,72],[26,58],[18,50]] },
+  { name: "A sleepy cat", fill: "#a98bd6", pts: () => [[18,18],[36,34],[64,34],[82,18],[88,50],[80,72],[62,86],[38,86],[20,72],[12,50]] },
+  { name: "A mushroom", fill: "#e07a5f", pts: () => [[50,10],[72,16],[88,34],[90,50],[70,52],[62,52],[62,78],[66,88],[34,88],[38,78],[38,52],[30,52],[10,50],[12,34],[28,16]] },
+  { name: "A ripe apple", fill: "#d9573d", pts: () => [[50,26],[60,16],[68,10],[72,24],[84,30],[92,46],[88,66],[76,84],[62,90],[50,86],[38,90],[24,84],[12,66],[8,46],[16,30],[30,24]] },
+  { name: "A cactus", fill: "#81b29a", pts: () => [[42,92],[42,62],[28,62],[22,56],[22,36],[30,36],[30,50],[42,50],[42,18],[46,8],[56,8],[60,18],[60,40],[70,40],[70,28],[78,28],[78,48],[70,56],[60,56],[60,92]] },
+  { name: "A gentle whale", fill: "#3d85c6", pts: () => [[8,40],[20,32],[44,28],[66,34],[78,46],[84,32],[96,22],[94,44],[88,58],[72,66],[50,72],[30,68],[14,58]] },
+  { name: "A crown", fill: "#e9b949", pts: () => [[10,72],[6,28],[28,48],[50,16],[72,48],[94,28],[90,72],[50,76]] },
+  { name: "A small bell", fill: "#f2cc8f", pts: () => [[50,8],[58,12],[60,22],[68,34],[74,52],[80,66],[94,80],[60,86],[56,94],[44,94],[40,86],[6,80],[20,66],[26,52],[32,34],[40,22],[42,12]] },
+  { name: "A hot air balloon", fill: "#e07a5f", pts: () => [[50,8],[68,14],[80,30],[82,48],[72,64],[58,72],[62,80],[62,92],[38,92],[38,80],[42,72],[28,64],[18,48],[20,30],[32,14]] },
+  { name: "An old key", fill: "#c9a227", pts: () => [[50,8],[62,13],[67,24],[62,35],[56,42],[56,66],[66,66],[66,74],[56,74],[56,82],[66,82],[66,90],[44,90],[44,42],[38,35],[33,24],[38,13]] },
+  { name: "A quiet candle", fill: "#f2cc8f", pts: () => [[44,40],[40,28],[50,8],[60,28],[56,40],[66,40],[66,92],[34,92],[34,40]] },
+  { name: "A little rocket", fill: "#81b29a", pts: () => [[50,6],[62,22],[66,44],[66,66],[78,80],[78,92],[62,84],[56,92],[44,92],[38,84],[22,92],[22,80],[34,66],[34,44],[38,22]] },
+  { name: "A camping tent", fill: "#3d85c6", pts: () => [[50,12],[64,36],[78,60],[92,86],[70,86],[58,86],[50,68],[42,86],[30,86],[8,86],[22,60],[36,36]] },
+  { name: "A snowy pine", fill: "#4f9d5a", pts: () => [[50,6],[66,30],[56,30],[74,52],[62,52],[84,74],[56,74],[56,92],[44,92],[44,74],[16,74],[38,52],[26,52],[44,30],[34,30]] }
 ];
 let cdHint = null;
 function cdGenerate(prev) {
