@@ -50,14 +50,57 @@
     color-scheme: dark;
   }
 
+  /* Feels: a gentler set of colours, chosen from the Feel menu. Auto follows the phone. */
+  :root[data-feel="paper"] {
+    --bg: #F3EDE0; --surface: #FAF6EC; --fg: #2E2A25; --muted: #655D52; --line: #E0D7C5;
+    --accent: #94472D; --accent-fg: #FFF8EE; --accent-soft: #EEDCC8; --cat-l: 36%;
+    --ok: #2F6B45; --warn: #8A4510; --warn-soft: #F2DFC9; --pz-l: 84%; --pz-s: 36%;
+    color-scheme: light;
+  }
+  :root[data-feel="mist"] {
+    --bg: #E9F0EC; --surface: #F6FAF8; --fg: #1D2A26; --muted: #516560; --line: #D0DDD7;
+    --accent: #2D6A5C; --accent-fg: #F5FBF8; --accent-soft: #D6EAE2; --cat-l: 34%;
+    --ok: #1F6B40; --warn: #8F4812; --warn-soft: #F1E2D2; --pz-l: 84%; --pz-s: 42%;
+    color-scheme: light;
+  }
+  :root[data-feel="dusk"] {
+    --bg: #211C18; --surface: #2B2622; --fg: #E8DFD2; --muted: #B0A393; --line: #3B342E;
+    --accent: #E2AB7C; --accent-fg: #231A12; --accent-soft: #46372B; --cat-l: 62%;
+    --ok: #8FD3A4; --warn: #F0B58A; --warn-soft: #3F2E22; --pz-l: 28%; --pz-s: 26%;
+    color-scheme: dark;
+  }
+  :root[data-feel="night"] {
+    --bg: #0E141B; --surface: #16202B; --fg: #E8EEF4; --muted: #9AA9B8; --line: #26323F;
+    --accent: #7FA2FF; --accent-fg: #0B1220; --accent-soft: #1B2A4A; --cat-l: 68%;
+    --ok: #5FD08F; --warn: #FFB07A; --warn-soft: #3B2A1E; --pz-l: 28%; --pz-s: 38%;
+    color-scheme: dark;
+  }
+  :root[data-size="l"] { font-size: 112.5%; }
+  :root[data-size="xl"] { font-size: 125%; }
+  :root[data-size="l"] .tab { font-size: 0.84rem; padding-inline: 4px; }
+  :root[data-size="xl"] .tab { font-size: 0.74rem; padding-inline: 3px; }
+  header { position: relative; flex-wrap: nowrap; align-items: flex-start; }
+  header > div:first-child { flex: 1 1 0; min-width: 0; }
+  .feel { align-self: flex-start; }
+  .feel summary { list-style: none; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 7px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 500; }
+  .feel summary::-webkit-details-marker { display: none; }
+  .feel[open] summary { color: var(--fg); border-color: var(--accent); }
+  .feel summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .feel-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 5; width: min(300px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+  .feel-label { margin: 0; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .feel-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .feel-opt { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 7px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 500; }
+  .feel-opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .feel-sw { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.5); flex: none; }
+
   * { box-sizing: border-box; }
   html, body { background: var(--bg); }
   body {
     margin: 0;
     color: var(--fg);
     font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 1rem;
+    line-height: 1.6;
     padding-block: 24px 40px;
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
@@ -219,6 +262,15 @@
       <h1>Viram</h1>
       <p class="tagline">A calm start to your morning. Learn one thing, then get on with your day.</p>
     </div>
+    <details class="feel" id="feel">
+      <summary>Feel</summary>
+      <div class="feel-panel">
+        <p class="feel-label" id="feelLbl">Colours</p>
+        <div class="feel-opts" id="feelOpts" role="group" aria-labelledby="feelLbl"></div>
+        <p class="feel-label" id="sizeLbl">Text size</p>
+        <div class="feel-opts" id="sizeOpts" role="group" aria-labelledby="sizeLbl"></div>
+      </div>
+    </details>
   </header>
 
   <div class="tabs" role="tablist" aria-label="Views">
@@ -464,6 +516,51 @@ function persist() {
 }
 
 const $ = s => document.querySelector(s);
+
+/* ---------- Feel: colours and text size ---------- */
+const FEELS = [
+  { id: "auto", name: "Auto", sw: "linear-gradient(135deg,#F2F5F8 50%,#16202B 50%)" },
+  { id: "paper", name: "Paper", sw: "#F3EDE0" },
+  { id: "mist", name: "Mist", sw: "#E9F0EC" },
+  { id: "dusk", name: "Dusk", sw: "#211C18" },
+  { id: "night", name: "Night", sw: "#0E141B" }
+];
+const SIZES = [{ id: "m", name: "Normal" }, { id: "l", name: "Larger" }, { id: "xl", name: "Largest" }];
+let feelPref = { feel: "auto", size: "m" };
+try {
+  const f = JSON.parse(localStorage.getItem("viram:feel") || "null");
+  if (f && FEELS.some(x => x.id === f.feel)) feelPref.feel = f.feel;
+  if (f && SIZES.some(x => x.id === f.size)) feelPref.size = f.size;
+} catch (e) { /* storage unavailable: defaults are fine */ }
+function applyFeel() {
+  const r = document.documentElement;
+  if (feelPref.feel === "auto") r.removeAttribute("data-feel"); else r.setAttribute("data-feel", feelPref.feel);
+  if (feelPref.size === "m") r.removeAttribute("data-size"); else r.setAttribute("data-size", feelPref.size);
+  try { localStorage.setItem("viram:feel", JSON.stringify(feelPref)); } catch (e) { /* ignore */ }
+}
+function renderFeel() {
+  const fo = $("#feelOpts"), so = $("#sizeOpts");
+  fo.innerHTML = ""; so.innerHTML = "";
+  FEELS.forEach(f => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "feel-opt";
+    b.setAttribute("aria-pressed", String(feelPref.feel === f.id));
+    const sw = document.createElement("span"); sw.className = "feel-sw"; sw.style.background = f.sw;
+    b.appendChild(sw); b.appendChild(document.createTextNode(f.name));
+    b.addEventListener("click", () => { feelPref.feel = f.id; applyFeel(); renderFeel(); });
+    fo.appendChild(b);
+  });
+  SIZES.forEach(z => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "feel-opt"; b.textContent = z.name;
+    b.setAttribute("aria-pressed", String(feelPref.size === z.id));
+    b.addEventListener("click", () => { feelPref.size = z.id; applyFeel(); renderFeel(); });
+    so.appendChild(b);
+  });
+}
+applyFeel(); renderFeel();
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#feel").open = false; });
+document.addEventListener("click", e => { const d = $("#feel"); if (d.open && !e.composedPath().includes(d)) d.open = false; });
 const catColor = id => (id === "any" ? 220 : CAT[id].hue);
 
 function pool() { return state.cat === "any" ? ALL : ALL.filter(f => f.cat === state.cat); }
