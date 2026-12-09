@@ -82,6 +82,26 @@
   header { position: relative; flex-wrap: nowrap; align-items: flex-start; }
   header > div:first-child { flex: 1 1 0; min-width: 0; }
   .feel { align-self: flex-start; }
+  .owl, .panda, .frog, .cat { display: none; position: absolute; right: 10px; top: -13px; width: 46px; height: 50px; pointer-events: auto; cursor: pointer; transform-origin: 50% 92%; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .panda { filter: drop-shadow(0 1px 3px rgba(120, 60, 30, 0.25)); }
+  .cat { filter: drop-shadow(0 0 7px rgba(190, 200, 255, 0.55)); }
+  .cat-halo { animation: owlglow 6s ease-in-out infinite; }
+  .frog { filter: drop-shadow(0 1px 3px rgba(40, 110, 70, 0.28)); }
+  .owl { filter: drop-shadow(0 0 7px rgba(255, 221, 130, 0.55)); }
+  .owl-halo { animation: owlglow 6s ease-in-out infinite; }
+  @keyframes owlglow { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .owl-halo, .cat-halo { animation: none; } }
+  :root[data-feel="night"] .owl { display: block; }
+  :root[data-feel="night"] .feel, :root[data-feel="paper"] .feel, :root[data-feel="mist"] .feel, :root[data-feel="dusk"] .feel { margin-top: 30px; }
+  :root[data-feel="dusk"] .cat { display: block; }
+  :root[data-feel="paper"] .panda { display: block; }
+  :root[data-feel="mist"] .frog { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-feel]):not([data-theme="light"]) .owl { display: block; }
+    :root:not([data-feel]):not([data-theme="light"]) .feel { margin-top: 30px; }
+  }
+  :root[data-theme="dark"]:not([data-feel]) .owl { display: block; }
+  :root[data-theme="dark"]:not([data-feel]) .feel { margin-top: 30px; }
   .feel summary { list-style: none; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 7px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 500; }
   .feel summary::-webkit-details-marker { display: none; }
   .feel[open] summary { color: var(--fg); border-color: var(--accent); }
@@ -262,6 +282,74 @@
       <h1>Viram</h1>
       <p class="tagline">A calm start to your morning. Learn one thing, then get on with your day.</p>
     </div>
+    <svg class="owl" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
+      <defs><radialGradient id="owlGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE9A0" stop-opacity=".55"/><stop offset=".6" stop-color="#FFE08A" stop-opacity=".18"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient></defs>
+      <circle class="owl-halo" cx="24" cy="28" r="24" fill="url(#owlGlow)"/>
+      <path d="M13 14 L15 6 L21 11 Z M35 14 L33 6 L27 11 Z" fill="#F4F1E8"/>
+      <ellipse cx="24" cy="33" rx="11.5" ry="13" fill="#F6F3EA"/>
+      <circle cx="24" cy="21" r="11" fill="#F6F3EA"/>
+      <path d="M15 33 q3 9 9 9 q6 0 9 -9" fill="none" stroke="#DCD6C4" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M17 29 q2 3 4 0 M27 29 q2 3 4 0 M22 35 q2 3 4 0" fill="none" stroke="#DCD6C4" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="19.2" cy="21" r="4.3" fill="#FFE9A0"/><circle cx="28.8" cy="21" r="4.3" fill="#FFE9A0"/>
+      <circle cx="19.6" cy="21.2" r="1.9" fill="#2A2418"/><circle cx="28.4" cy="21.2" r="1.9" fill="#2A2418"/>
+      <circle cx="20.2" cy="20.4" r=".6" fill="#fff"/><circle cx="29" cy="20.4" r=".6" fill="#fff"/>
+      <path d="M22.4 24.6 L24 27.6 L25.6 24.6 Z" fill="#E9A84C"/>
+      <path d="M20 45.5 h-1.5 M20 45.5 v-2.6 M22 45.5 v-2.6 M26 45.5 v-2.6 M28 45.5 v-2.6 M28 45.5 h1.5" stroke="#E9A84C" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <svg class="panda" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
+      <path d="M33 43 Q47 41 45 29 Q43 22 38 26 Q40 33 32 37 Z" fill="#C65A2C"/>
+      <path d="M40.2 37 q3.2 -1 4.2 -3.6 M41.6 31 q2.6 0 3.6 1.8" fill="none" stroke="#7F3418" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="22" cy="35" rx="11" ry="11" fill="#C65A2C"/>
+      <ellipse cx="22" cy="38.5" rx="7" ry="6.5" fill="#4A2C22"/>
+      <ellipse cx="16.5" cy="44.5" rx="3.4" ry="2.4" fill="#33201A"/><ellipse cx="27.5" cy="44.5" rx="3.4" ry="2.4" fill="#33201A"/>
+      <circle cx="12.5" cy="12.5" r="4.4" fill="#C65A2C"/><circle cx="31.5" cy="12.5" r="4.4" fill="#C65A2C"/>
+      <circle cx="12.7" cy="12.9" r="2.3" fill="#F3E6D5"/><circle cx="31.3" cy="12.9" r="2.3" fill="#F3E6D5"/>
+      <ellipse cx="22" cy="20" rx="11.5" ry="9.5" fill="#C65A2C"/>
+      <ellipse cx="15.8" cy="23" rx="5.2" ry="4" fill="#F7EDE0"/><ellipse cx="28.2" cy="23" rx="5.2" ry="4" fill="#F7EDE0"/>
+      <ellipse cx="22" cy="24.2" rx="4" ry="3" fill="#F7EDE0"/>
+      <ellipse cx="17.6" cy="14.8" rx="2.2" ry="1.2" fill="#F7EDE0"/><ellipse cx="26.4" cy="14.8" rx="2.2" ry="1.2" fill="#F7EDE0"/>
+      <path d="M17.4 19.6 q-1.2 2.6 0 5 M26.6 19.6 q1.2 2.6 0 5" fill="none" stroke="#7F3418" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="17.8" cy="18.6" r="1.6" fill="#2A1A14"/><circle cx="26.2" cy="18.6" r="1.6" fill="#2A1A14"/>
+      <circle cx="18.3" cy="18" r=".5" fill="#fff"/><circle cx="26.7" cy="18" r=".5" fill="#fff"/>
+      <ellipse cx="22" cy="22.4" rx="2" ry="1.4" fill="#2A1A14"/>
+      <path d="M22 23.6 v1.4 M19.8 25.4 q2.2 1.5 4.4 0" fill="none" stroke="#2A1A14" stroke-width=".9" stroke-linecap="round"/>
+    </svg>
+    <svg class="frog" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
+      <ellipse cx="11" cy="42" rx="6" ry="3.4" fill="#6AAE76" stroke="#3F8F57" stroke-width=".9"/><ellipse cx="37" cy="42" rx="6" ry="3.4" fill="#6AAE76" stroke="#3F8F57" stroke-width=".9"/>
+      <ellipse cx="24" cy="36" rx="12.5" ry="9.5" fill="#86C38A"/>
+      <path d="M11.8 34 Q24 21 36.2 34 Q24 29.5 11.8 34 Z" fill="#3F8F57"/>
+      <ellipse cx="24" cy="39.5" rx="7.6" ry="5.6" fill="#DDF1D0"/>
+      <ellipse cx="24" cy="27" rx="11.2" ry="7.6" fill="#7DBB83"/>
+      <path d="M13 25.6 Q24 14.5 35 25.6 Q24 21 13 25.6 Z" fill="#3F8F57"/>
+      <circle cx="17" cy="32.5" r="1.1" fill="#2F7A48" opacity=".75"/><circle cx="22" cy="30.6" r="1" fill="#2F7A48" opacity=".75"/><circle cx="27.5" cy="31" r="1.1" fill="#2F7A48" opacity=".75"/><circle cx="32" cy="33" r="1" fill="#2F7A48" opacity=".75"/>
+      <circle cx="16.4" cy="19.6" r="4.8" fill="#7DBB83" stroke="#3F8F57" stroke-width="1"/><circle cx="31.6" cy="19.6" r="4.8" fill="#7DBB83" stroke="#3F8F57" stroke-width="1"/>
+      <circle cx="16.4" cy="19.8" r="3.1" fill="#F2D98B"/><circle cx="31.6" cy="19.8" r="3.1" fill="#F2D98B"/>
+      <ellipse cx="16.4" cy="19.9" rx="2.3" ry="1.1" fill="#1F3B2A"/><ellipse cx="31.6" cy="19.9" rx="2.3" ry="1.1" fill="#1F3B2A"/>
+      <circle cx="15.5" cy="18.7" r=".6" fill="#fff"/><circle cx="30.7" cy="18.7" r=".6" fill="#fff"/>
+      <path d="M17 29.6 Q24 33.2 31 29.6" fill="none" stroke="#2E6B45" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="22.2" cy="26" r=".55" fill="#2E6B45"/><circle cx="25.8" cy="26" r=".55" fill="#2E6B45"/>
+      <ellipse cx="18" cy="45.6" rx="3.8" ry="1.7" fill="#A8D8A0" stroke="#3F8F57" stroke-width=".8"/><ellipse cx="30" cy="45.6" rx="3.8" ry="1.7" fill="#A8D8A0" stroke="#3F8F57" stroke-width=".8"/>
+    </svg>
+    <svg class="cat" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
+      <defs><radialGradient id="catGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#CFD6FF" stop-opacity=".5"/><stop offset=".6" stop-color="#CFD6FF" stop-opacity=".16"/><stop offset="1" stop-color="#CFD6FF" stop-opacity="0"/></radialGradient></defs>
+      <circle class="cat-halo" cx="24" cy="29" r="25" fill="url(#catGlow)"/>
+      <path d="M31 46 Q45 47 44 35.4 Q43.6 30.4 40 31.4" fill="none" stroke="#8E9AD6" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M31 46 Q45 47 44 35.4 Q43.6 30.4 40 31.4" fill="none" stroke="#2B3350" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="23.5" cy="37" rx="8.6" ry="10.2" fill="#2B3350" stroke="#8E9AD6" stroke-width="1"/>
+      <ellipse cx="23.5" cy="40" rx="4" ry="6" fill="#3C4672"/>
+      <ellipse cx="20" cy="45.6" rx="2.9" ry="1.8" fill="#3C4672" stroke="#8E9AD6" stroke-width=".8"/><ellipse cx="27" cy="45.6" rx="2.9" ry="1.8" fill="#3C4672" stroke="#8E9AD6" stroke-width=".8"/>
+      <path d="M14.4 18.5 L15 7.6 L22 13.4 Z M32.6 18.5 L32 7.6 L25 13.4 Z" fill="#2B3350" stroke="#8E9AD6" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M16.3 15.6 L16.6 10.8 L20 13.4 Z M30.7 15.6 L30.4 10.8 L27 13.4 Z" fill="#D69AB0" opacity=".8"/>
+      <ellipse cx="23.5" cy="22" rx="10" ry="8.8" fill="#2B3350" stroke="#8E9AD6" stroke-width="1"/>
+      <circle cx="19.3" cy="22" r="5.6" fill="#FFE9A8" opacity=".18"/><circle cx="27.7" cy="22" r="5.6" fill="#FFE9A8" opacity=".18"/>
+      <circle cx="19.3" cy="22" r="3.4" fill="#FFE9A8"/><circle cx="27.7" cy="22" r="3.4" fill="#FFE9A8"/>
+      <ellipse cx="19.3" cy="22.2" rx="1.5" ry="2.5" fill="#1A1F36"/><ellipse cx="27.7" cy="22.2" rx="1.5" ry="2.5" fill="#1A1F36"/>
+      <circle cx="18.5" cy="20.9" r=".85" fill="#fff"/><circle cx="26.9" cy="20.9" r=".85" fill="#fff"/><circle cx="20.3" cy="23.4" r=".4" fill="#fff"/><circle cx="28.7" cy="23.4" r=".4" fill="#fff"/>
+      <ellipse cx="15.4" cy="26.4" rx="1.8" ry="1" fill="#F2A6BC" opacity=".55"/><ellipse cx="31.6" cy="26.4" rx="1.8" ry="1" fill="#F2A6BC" opacity=".55"/>
+      <path d="M22.7 25.8 h1.6 l-.8 1.1 Z" fill="#F2A6BC"/>
+      <path d="M23.5 26.9 q-1.2 1.3 -2.3 .5 M23.5 26.9 q1.2 1.3 2.3 .5" fill="none" stroke="#AEB8E6" stroke-width=".7" stroke-linecap="round"/>
+      <path d="M13.8 25.8 l-5 -.8 M13.8 27.2 l-5 1.2 M33.2 25.8 l5 -.8 M33.2 27.2 l5 1.2" stroke="#AEB8E6" stroke-width=".5" stroke-linecap="round"/>
+    </svg>
     <details class="feel" id="feel">
       <summary>Feel</summary>
       <div class="feel-panel">
@@ -559,6 +647,33 @@ function renderFeel() {
   });
 }
 applyFeel(); renderFeel();
+
+/* ---------- Little friends: tap one and it moves ---------- */
+const PET_ACTS = { owl: ["turn", "hop"], panda: ["walk", "turn"], frog: ["hop", "walk"], cat: ["walk", "turn"] };
+function petFrames(kind) {
+  const T = (x, y, r, sx, sy) => "translate(" + x + "px," + y + "px) rotate(" + r + "deg) scale(" + sx + "," + (sy === undefined ? 1 : sy) + ")";
+  if (kind === "walk") {
+    const xs = [0, -8, -16, -24, -32, -32, -24, -16, -8, 0, 0], ys = [0, -3, 0, -3, 0, 0, -3, 0, -3, 0, 0], rs = [0, -4, 3, -4, 3, 0, 3, -4, 3, 0, 0], ss = [1, 1, 1, 1, 1, -1, -1, -1, -1, -1, 1];
+    return { f: xs.map((x, i) => ({ transform: T(x, ys[i], rs[i], ss[i]) })), d: 2800 };
+  }
+  if (kind === "turn") {
+    return { f: [T(0, 0, 0, 1), T(0, -7, 0, 0.05), T(0, -9, 0, -1), T(0, -7, 0, -0.05), T(0, 0, 0, 1)].map(t => ({ transform: t })), d: 1200 };
+  }
+  return { f: [T(0, 0, 0, 1, 1), T(0, -13, 0, 0.96, 1.06), T(0, 0, 0, 1.04, 0.92), T(0, -7, 0, 1, 1.02), T(0, 0, 0, 1.02, 0.96), T(0, 0, 0, 1, 1)].map(t => ({ transform: t })), d: 1000 };
+}
+document.querySelectorAll(".owl, .panda, .frog, .cat").forEach(el => {
+  const kind = Object.keys(PET_ACTS).find(k => el.classList.contains(k));
+  let last = "";
+  el.addEventListener("click", e => {
+    e.stopPropagation();
+    if (el.getAnimations().length || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    const opts = PET_ACTS[kind].filter(a => a !== last);
+    const act = opts[Math.floor(Math.random() * opts.length)];
+    last = act;
+    const a = petFrames(act);
+    el.animate(a.f, { duration: a.d, easing: "ease-in-out" });
+  });
+});
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("#feel").open = false; });
 document.addEventListener("click", e => { const d = $("#feel"); if (d.open && !e.composedPath().includes(d)) d.open = false; });
 const catColor = id => (id === "any" ? 220 : CAT[id].hue);
