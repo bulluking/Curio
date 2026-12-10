@@ -138,7 +138,8 @@
   button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
   header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  h1 { font-family: var(--font-display); font-size: 2rem; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
+  h1 { font-family: var(--font-display); font-size: 2rem; letter-spacing: -0.02em; margin: 0; line-height: 1.1; display: flex; align-items: center; gap: 10px; }
+  .logo { flex: none; width: 36px; height: 36px; display: block; }
   .tagline { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
 
   .tabs { display: flex; align-self: stretch; max-width: 100%; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
@@ -287,7 +288,7 @@
 <div class="app">
   <header>
     <div>
-      <h1>Viram</h1>
+      <h1><svg class="logo" id="logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"></svg>Viram</h1>
       <p class="tagline">A calm start to your morning. Learn one thing, then get on with your day.</p>
     </div>
     <svg class="owl pet" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
@@ -1390,11 +1391,65 @@ try {
   if (f && FEELS.some(x => x.id === f.feel)) feelPref.feel = f.feel;
   if (f && SIZES.some(x => x.id === f.size)) feelPref.size = f.size;
 } catch (e) { /* storage unavailable: defaults are fine */ }
+/* ---------- Logo: an arched window that changes with the feel ---------- */
+const LOGO_PAL = {
+  paper: { bg: "#F6EFE3", bg2: "#EFE2CC", sky: "#D9C3A0", sun: "#E58F5A", ink: "#5B4A3A", moon: false },
+  mist:  { bg: "#E9F2EC", bg2: "#CFE3D8", sky: "#A9CDB7", sun: "#E3A95F", ink: "#3D5A4C", moon: false },
+  dusk:  { bg: "#2B2540", bg2: "#443A66", sky: "#5A4D86", sun: "#F0B27A", ink: "#D3C8EE", moon: false },
+  night: { bg: "#1B2240", bg2: "#2A3560", sky: "#3B4778", sun: "#F2CF7A", ink: "#B9C3E6", moon: false }
+};
+function logoKey() {
+  if (feelPref.feel !== "auto") return feelPref.feel;
+  let dark = false;
+  try { dark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) { /* light */ }
+  return dark ? "night" : "paper";
+}
+function logoInner(k, round) {
+  const p = LOGO_PAL[k], arch = "M150 410 V240 A106 106 0 0 1 362 240 V410 Z";
+  const sky = p.moon
+    ? '<circle cx="276" cy="236" r="46" fill="' + p.sun + '"/><circle cx="300" cy="222" r="40" fill="' + p.sky + '"/>' +
+      '<g fill="' + p.ink + '"><circle cx="200" cy="200" r="5"/><circle cx="232" cy="164" r="4"/><circle cx="324" cy="170" r="5"/><circle cx="196" cy="262" r="4"/></g>' +
+      '<path d="M150 360 Q210 320 270 352 T362 340 V410 H150 Z" fill="' + p.ink + '" opacity=".5"/>'
+    : '<circle cx="256" cy="330" r="70" fill="' + p.sun + '"/><path d="M150 360 Q210 320 270 352 T362 340 V410 H150 Z" fill="' + p.ink + '" opacity=".55"/>';
+  return '<defs><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p.bg + '"/><stop offset="1" stop-color="' + p.bg2 + '"/></linearGradient>' +
+    '<clipPath id="lgW"><path d="' + arch + '"/></clipPath></defs>' +
+    '<rect width="512" height="512" rx="' + (round ? 112 : 0) + '" fill="url(#lgG)"/>' +
+    '<path d="' + arch + '" fill="' + p.sky + '"/><g clip-path="url(#lgW)">' + sky + '</g>' +
+    '<path d="' + arch + '" fill="none" stroke="' + p.ink + '" stroke-width="22" stroke-linejoin="round"/>' +
+    '<line x1="256" y1="134" x2="256" y2="410" stroke="' + p.ink + '" stroke-width="12"/>';
+}
+function setIconLink(rel, href) {
+  let l = document.querySelector('link[rel="' + rel + '"]');
+  if (!l) { l = document.createElement("link"); l.rel = rel; document.head.appendChild(l); }
+  l.href = href;
+}
+function renderLogo() {
+  const k = logoKey();
+  $("#logo").innerHTML = logoInner(k, true);
+  /* The home-screen icon is read when the app is added, so keep the page's icon in step with the feel. */
+  try {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">' + logoInner(k, false) + "</svg>";
+    const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    setIconLink("icon", url);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const cv = document.createElement("canvas"); cv.width = 180; cv.height = 180;
+        cv.getContext("2d").drawImage(img, 0, 0, 180, 180);
+        const png = cv.toDataURL("image/png");
+        setIconLink("apple-touch-icon", png);
+      } catch (e) { /* keep the default icon */ }
+    };
+    img.src = url;
+  } catch (e) { /* icons are a nicety */ }
+}
+try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (feelPref.feel === "auto") renderLogo(); }); } catch (e) { /* older browsers */ }
 function applyFeel() {
   const r = document.documentElement;
   if (feelPref.feel === "auto") r.removeAttribute("data-feel"); else r.setAttribute("data-feel", feelPref.feel);
   if (feelPref.size === "m") r.removeAttribute("data-size"); else r.setAttribute("data-size", feelPref.size);
   try { localStorage.setItem("viram:feel", JSON.stringify(feelPref)); } catch (e) { /* ignore */ }
+  renderLogo();
 }
 function renderFeel() {
   const fo = $("#feelOpts"), so = $("#sizeOpts");
