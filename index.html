@@ -285,6 +285,25 @@
   .wlist { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
   .wlist li { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; }
   .wlist li.done { color: var(--muted); text-decoration: line-through; background: hsl(var(--h, 220) var(--pz-s) var(--pz-l)); border-color: transparent; }
+
+  /* scenes, dishes, moods */
+  .tabs { scrollbar-width: none; } .tabs::-webkit-scrollbar { display: none; }
+  #scCanvas { display: block; width: min(100%, 460px); aspect-ratio: 4 / 5; margin: 0 auto; border-radius: 22px; background: #202830; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14); }
+  .sc-ctl { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+  .ds-body { display: flex; flex-direction: column; gap: 6px; }
+  .ds-body.fade { animation: fadein 0.35s ease; }
+  .dart { display: block; width: min(100%, 230px); margin: 0 auto 4px; }
+  .dl { margin: 10px 0 0; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .dtxt { margin: 0; font-size: 1.02rem; line-height: 1.6; max-width: 62ch; text-wrap: pretty; }
+  @media (prefers-reduced-motion: reduce) { .ds-body.fade { animation: none; } }
+  .pet.sleeping .lid { transform: scaleY(1); }
+  .pet.sleeping { animation: petbreathe 5s ease-in-out infinite; }
+  @keyframes petbreathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.014, 1.03); } }
+  .zz { position: absolute; right: 62px; top: -2px; font-size: 0.8rem; font-weight: 600; color: var(--muted); pointer-events: none; }
+  .zz i { font-style: normal; display: inline-block; margin-left: 2px; font-size: 0.66rem; animation: zfloat 3.4s ease-in-out infinite; }
+  .zz b { display: inline-block; animation: zfloat 3.4s ease-in-out infinite 0.6s; }
+  @keyframes zfloat { 0%, 100% { transform: translateY(2px); opacity: 0.35; } 50% { transform: translateY(-4px); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .pet.sleeping, .zz i, .zz b { animation: none; } }
 </style>
 
 </head>
@@ -393,6 +412,7 @@
         <path d="M13.8 25.8 l-5 -.8 M13.8 27.2 l-5 1.2 M33.2 25.8 l5 -.8 M33.2 27.2 l5 1.2" stroke="#AEB8E6" stroke-width=".5" stroke-linecap="round"/>
       </g>
     </svg>
+    <span class="zz" id="zz" aria-hidden="true" hidden><b>z</b><i>z</i></span>
     <details class="feel" id="feel">
       <summary>Feel</summary>
       <div class="feel-panel">
@@ -408,6 +428,8 @@
     <button class="tab" role="tab" id="tab-discover" aria-selected="true" aria-controls="discover">Discover</button>
     <button class="tab" role="tab" id="tab-mind" aria-selected="false" aria-controls="mind">Angles</button>
     <button class="tab" role="tab" id="tab-puzzles" aria-selected="false" aria-controls="puzzles">Puzzles</button>
+    <button class="tab" role="tab" id="tab-scenes" aria-selected="false" aria-controls="scenes">Scenes</button>
+    <button class="tab" role="tab" id="tab-dishes" aria-selected="false" aria-controls="dishes">Dishes</button>
     <button class="tab" role="tab" id="tab-saved" aria-selected="false" aria-controls="saved">Saved<span id="savedCount" hidden></span></button>
   </div>
 
@@ -509,6 +531,39 @@
       </div>
     </article>
     <p class="note">No clock, no score. Come back whenever you like. Your place is kept on this phone.</p>
+  </section>
+
+  <section id="scenes" role="tabpanel" aria-labelledby="tab-scenes" hidden style="display:flex;flex-direction:column;gap:16px">
+    <div class="cats" id="scList" role="group" aria-label="Choose a scene"></div>
+    <canvas id="scCanvas" width="400" height="500" role="img" aria-label="A calm scene"></canvas>
+    <div class="sc-ctl">
+      <div class="cats" id="scLight" role="group" aria-label="Light"></div>
+      <button class="chip" id="scSound" type="button" aria-pressed="false">Sound off</button>
+    </div>
+    <p class="note" id="scNote" aria-live="polite"></p>
+  </section>
+
+  <section id="dishes" role="tabpanel" aria-labelledby="tab-dishes" hidden style="display:flex;flex-direction:column;gap:20px">
+    <div class="cats" id="dsRegions" role="group" aria-label="Choose a region"></div>
+    <article class="card">
+      <div class="ds-body" id="dsBody">
+        <div id="dsArt"></div>
+        <div class="meta"><span id="dsMeta"></span></div>
+        <h2 class="wk-head" id="dsName"></h2>
+        <p class="dl">What it looks like</p><p class="dtxt" id="dsLook"></p>
+        <p class="dl">When it is made</p><p class="dtxt" id="dsWhen"></p>
+        <p class="dl">Why it matters</p><p class="dtxt" id="dsWhy"></p>
+        <p class="dl">How it comes together</p><p class="dtxt" id="dsHow"></p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="dsNext" type="button">Next dish</button>
+        <button class="btn" id="dsSave" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+          <span id="dsSaveLabel">Save</span>
+        </button>
+      </div>
+    </article>
+    <p class="note">Food told through the festivals and families behind it. The last part is a short outline, not a full recipe.</p>
   </section>
 
   <section id="saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
@@ -1713,10 +1768,11 @@ function renderAll(animate) {
 }
 
 function showTab(name) {
-  ["discover", "mind", "puzzles", "saved"].forEach(n => {
+  ["discover", "mind", "puzzles", "scenes", "dishes", "saved"].forEach(n => {
     $("#" + n).hidden = n !== name;
     $("#tab-" + n).setAttribute("aria-selected", String(n === name));
   });
+  if (typeof onTab === "function") onTab(name);
 }
 
 $("#tab-discover").addEventListener("click", () => showTab("discover"));
@@ -3093,6 +3149,717 @@ document.addEventListener("keydown", e => {
   persist();
   sdBuild(); wsBuild(); pzShow();
 })();
+
+/* ---------- Dishes: food with a story ---------- */
+const DISHES = [{"n":"Toshikoshi soba","w":"Japan","r":"Asia","look":"A bowl of thin brown buckwheat noodles in a clear, savoury broth, often with spring onion and a piece of tempura.","when":"On the last night of the year, close to midnight.","why":"The long noodles stand for a long life. Soba is also easy to bite through, so eating it is meant to cut away the troubles of the old year.","how":"Buckwheat noodles are boiled briefly and rinsed, then served in a hot broth of kelp, dried bonito, soy sauce and mirin.","s":"bowl","v":"plain","p":["#B98A52","#EFE3C4","#5C9B4A"]},{"n":"Osechi ryori","w":"Japan","r":"Asia","look":"Lacquered boxes stacked in tiers, filled with small bright foods: sweet black beans, rolled omelette, pink and white fish cakes, golden chestnut paste and simmered vegetables.","when":"The first three days of the New Year.","why":"Every food carries a wish. Black beans are for health, herring roe for many children, and shrimp, with their bent backs, for a long life. It is made ahead so that the cooks can rest during the holiday.","how":"Dishes are cooked with extra sugar, soy sauce or vinegar so that they keep well, then packed neatly into tiered boxes called jubako.","s":"plate","v":"plain","p":["#D9534F","#F2C94C","#2F3A3A"]},{"n":"Pongal","w":"Tamil Nadu, India","r":"Asia","look":"A soft, creamy mound of rice and moong dal, or a sweet version with jaggery, cashews, raisins and ghee, served on a banana leaf.","when":"During Thai Pongal, the harvest festival in mid January.","why":"The rice is cooked in a new clay pot in the open air, and everyone cheers when it boils over, a sign of plenty. The first portion is offered to the sun in thanks for the harvest.","how":"Rice and milk are simmered in the pot until the milk foams over. Then jaggery, ghee, cardamom and nuts are stirred in.","s":"bowl","v":"plain","p":["#F3E3A3","#E9B44C","#8B5A2B"]},{"n":"Puran poli","w":"Maharashtra, India","r":"Asia","look":"A round, golden flatbread, soft and a little thick, stuffed with a sweet lentil filling and shiny with ghee.","when":"At festivals such as Holi and Gudi Padwa, the Marathi New Year.","why":"A sweet made of chana dal and jaggery marks a happy, auspicious day. It is often offered to the gods first and then shared with family and neighbours.","how":"Chana dal is boiled with jaggery and mashed into a smooth paste. The paste is wrapped in soft wheat dough, rolled thin and cooked on a griddle with ghee.","s":"round","v":"plain","p":["#E6B25D","#B8793A","#F7E2A8"]},{"n":"Modak","w":"Maharashtra, India","r":"Asia","look":"A small white dumpling shaped like a pointed teardrop with pleated edges, soft and sweet inside.","when":"During Ganesh Chaturthi, the festival of Lord Ganesha, in late summer.","why":"Modak is said to be the favourite sweet of Lord Ganesha, so it is the main offering to him, often 21 at a time. Making and sharing them is part of the joy of the festival.","how":"Rice flour dough is shaped into little cups and filled with coconut cooked with jaggery and cardamom. The tops are pinched closed and the modaks are steamed. In some places they are fried instead.","s":"drops","v":"plain","p":["#F7F1E3","#E3D3AE","#B07A3A"]},{"n":"Onam sadya","w":"Kerala, India","r":"Asia","look":"A banana leaf covered in a colourful row of small portions: rice, sambar, avial, thoran, pickles, banana chips and a sweet payasam.","when":"On Thiruvonam, the main day of the Onam festival in late summer.","why":"The feast welcomes the legendary King Mahabali, who is believed to visit his people every year. Families sit on the floor and eat together, and a feast can include more than twenty dishes.","how":"Each dish is cooked separately, mostly vegetarian and often with coconut. Everything is served in a set order on the leaf, and the sweet payasam comes at the end.","s":"leafplate","v":"plain","p":["#F4E7B6","#D9534F","#E8B83A"]},{"n":"Sheer khurma","w":"South Asia","r":"Asia","look":"A warm, creamy milk pudding with fine toasted vermicelli, dates, nuts and a hint of saffron.","when":"On the morning of Eid al Fitr, the festival that ends Ramadan.","why":"After a month of fasting, something sweet is a gentle way to begin the celebration. Dates matter because many people break their fast with them. Guests who visit on Eid are offered a bowl.","how":"Vermicelli is fried in ghee, then simmered in milk with dates and sugar. It is finished with cardamom, nuts and sometimes saffron.","s":"bowl","v":"plain","p":["#F2E2C0","#D9A441","#8B5A2B"]},{"n":"Sel roti","w":"Nepal","r":"Asia","look":"A golden, ring shaped bread with a crisp edge and a soft, slightly chewy inside, like a thin doughnut.","when":"During the big festivals Dashain and Tihar in autumn, and at weddings.","why":"It is made at home for festivals and shared with relatives and neighbours who visit. Making it takes patience, so its smell in a house is a sign that a celebration is near.","how":"A batter of ground rice, sugar, ghee and spices is poured in a circle into hot oil and fried until golden, with the ring turned once.","s":"ring","v":"plain","p":["#E3A857","#C27A2E","#FFF4D6"]},{"n":"Jiaozi","w":"China","r":"Asia","look":"Plump, half moon dumplings with pleated edges, pale and soft, served on a plate with a dark dipping sauce.","when":"On Lunar New Year, especially on the eve, mostly in northern China.","why":"Their shape resembles old gold and silver ingots, so eating them is a wish for wealth. Families make them together, and the folding is as much a part of the evening as the eating. Sometimes a coin is hidden in one for luck.","how":"A thin round of dough is filled with minced pork or vegetables, folded and pleated shut, then boiled, steamed or pan fried.","s":"crescent","v":"plain","p":["#F6EEDC","#D9C7A0","#5A2E22"]},{"n":"Mooncake","w":"China","r":"Asia","look":"A palm sized round pastry with a golden brown crust pressed with a pattern. Cut open, it shows a dense sweet filling and sometimes a golden egg yolk like a little moon.","when":"At the Mid Autumn Festival, when the moon is at its fullest, usually in September.","why":"The round shape stands for the full moon and for a family coming together. People give boxes of mooncakes to relatives and friends, and eat them while looking at the moon.","how":"A thin, tender dough is wrapped around a sweet paste of lotus seed or red bean, pressed into a carved wooden mould and baked.","s":"round","v":"plain","p":["#C98B3E","#8F5A22","#F3D27A"]},{"n":"Tangyuan","w":"China and Taiwan","r":"Asia","look":"Smooth balls of sticky rice dough, white or coloured, floating in a warm sweet soup, often with a black sesame filling.","when":"At the Lantern Festival, the last day of the Lunar New Year celebrations, and on the winter solstice.","why":"The name sounds like the word for reunion, and the round shape stands for a complete, harmonious family. Eating a bowl together is a wish for togetherness.","how":"Glutinous rice flour is kneaded with water, wrapped around a sweet filling, rolled into balls and boiled until they float.","s":"bowl","v":"balls","p":["#F2D9A6","#FBF7EC","#5B3A29"]},{"n":"Tteokguk","w":"Korea","r":"Asia","look":"A clear, light broth with thin oval slices of white rice cake, topped with egg strips, seaweed and sometimes beef.","when":"On Seollal, the Korean New Year.","why":"The white colour stands for a fresh, clean start, and the coin shaped slices for wealth. There is a saying that you do not become a year older until you have eaten your tteokguk.","how":"A broth is simmered from beef or anchovies, sliced rice cakes are added and cooked until soft, and it is finished with egg and seaweed.","s":"bowl","v":"slices","p":["#EFE6D2","#FBF7EC","#3C6E3C"]},{"n":"Miyeokguk","w":"Korea","r":"Asia","look":"A dark green, silky soup of seaweed in a clear broth, plain and comforting.","when":"On birthdays, and for new mothers in the weeks after a baby is born.","why":"Seaweed is rich in nutrients, so mothers have long eaten it to recover after giving birth. Eating it on a birthday is a way to remember and thank your mother for the day you were born.","how":"Dried seaweed is soaked, then sauteed with sesame oil and garlic and simmered with beef or clams. It is seasoned with soy sauce.","s":"bowl","v":"plain","p":["#27442F","#3C6B45","#E8E0C8"]},{"n":"Banh chung","w":"Vietnam","r":"Asia","look":"A square green parcel tied with string, which opens to a soft block of sticky rice, mung beans and pork wrapped in leaves.","when":"At Tet, the Vietnamese New Year.","why":"Its square shape stands for the earth, while a round cake called banh giay stands for the sky. A legend says that a prince named Lang Lieu offered these cakes to his father the king and won the throne. Families often take turns watching the pot through the night.","how":"Sticky rice, mung beans and pork belly are wrapped tightly in leaves and boiled for many hours, often ten or more.","s":"leaf","v":"plain","p":["#6FA05A","#3C6B2E","#D6C98A"]},{"n":"Tumpeng","w":"Indonesia","r":"Asia","look":"A tall cone of yellow rice on a round tray, surrounded by small portions of chicken, egg, vegetables and sambal.","when":"At celebrations such as birthdays, the opening of a new home, or a thanksgiving meal called a slametan.","why":"The cone resembles a mountain, which is sacred in Javanese tradition, and it expresses gratitude. Traditionally the person being honoured cuts the top and gives it to someone they respect, then everyone shares.","how":"Rice is cooked with coconut milk and turmeric, pressed into a cone with a mould, and surrounded by side dishes.","s":"plate","v":"plain","p":["#F0C23E","#C0392B","#5B8F3A"]},{"n":"Pancit","w":"Philippines","r":"Asia","look":"A heap of stir fried noodles with strips of chicken, vegetables and a squeeze of calamansi.","when":"At birthdays, and often at other celebrations.","why":"Long noodles stand for a long life, so a birthday table is rarely without them. The dish came with Chinese traders and is now made in many regional versions.","how":"Noodles are tossed in a wok with garlic, onions, vegetables and meat, flavoured with soy sauce and finished with citrus.","s":"plate","v":"plain","p":["#E4B567","#B9763A","#6AA84F"]},{"n":"Kiribath","w":"Sri Lanka","r":"Asia","look":"Creamy white rice cooked in coconut milk, cut into soft diamond shaped pieces and served with a spicy sambol or sweet treats.","when":"On the Sinhala and Tamil New Year in April, on the first day of a month, and on birthdays and other new beginnings.","why":"Milk rice is seen as a symbol of prosperity and good fortune, so it is the first food made when something new begins. Families eat it together at an auspicious time.","how":"Rice is cooked in water until very soft, then coconut milk is stirred in until thick. It is pressed flat and cut into diamonds.","s":"plate","v":"plain","p":["#FBF8F0","#D9534F","#E8C46B"]},{"n":"Panta ilish","w":"Bangladesh","r":"Asia","look":"A bowl of cool, water soaked rice with crisp fried hilsa fish, green chilli, onion and a few shallots.","when":"On Pohela Boishakh, the Bengali New Year, in mid April.","why":"People wear red and white and eat this simple meal together to start the year. Hilsa is the national fish of Bangladesh, and the dish is a link to village traditions.","how":"Cooked rice is soaked in water overnight and served cold. The hilsa is fried and eaten with chillies, onion and mustard oil.","s":"bowl","v":"plain","p":["#F5F2EA","#D8A24A","#4F8A3B"]},{"n":"Sabzi polo ba mahi","w":"Iran","r":"Middle East and Africa","look":"Fluffy rice flecked bright green with herbs, served with golden fried white fish and a wedge of lemon.","when":"On the eve of Nowruz, the Persian New Year, at the spring equinox.","why":"Green herbs stand for new growth and spring, and fish for life. It is eaten at a home that has set the haft sin table, which holds seven items whose names start with the letter s.","how":"Rice is steamed with chopped parsley, dill, coriander and chives, leaving a crisp golden layer at the bottom called tahdig. The fish is dusted with flour and fried.","s":"plate","v":"plain","p":["#9CC46A","#E2B24C","#F7F2E0"]},{"n":"Ashure","w":"Turkey","r":"Middle East and Africa","look":"A thick, pudding like mixture of grains, beans and dried fruit, topped with pomegranate seeds, walnuts and a little rose water.","when":"On the tenth day of Muharram, known as Ashura.","why":"A story says that when the ark of Noah landed, the family cooked all that was left of their food together in one pot. So it is made in large amounts and shared with neighbours and friends.","how":"Wheat, chickpeas, white beans and dried apricots, figs and raisins are simmered slowly with sugar until thick, then cooled and decorated.","s":"bowl","v":"plain","p":["#C8996A","#8B5A3C","#C0392B"]},{"n":"Mansaf","w":"Jordan","r":"Middle East and Africa","look":"A large platter of flat bread topped with rice and tender lamb, covered in a creamy white sauce and scattered with toasted nuts.","when":"At weddings, holidays and whenever guests are welcomed.","why":"It is regarded as the national dish of Jordan and a sign of generosity. The host serves the best meat to the guest, and everyone eats from the shared platter. The sauce is made from jameed, dried fermented yoghurt.","how":"Lamb is cooked slowly in a sauce made from rehydrated jameed, then served over rice and bread with fried almonds and pine nuts.","s":"plate","v":"plain","p":["#F6F0E0","#A9743F","#D9A441"]},{"n":"Challah","w":"Jewish tradition","r":"Middle East and Africa","look":"A shiny, golden braided loaf, sometimes round and sprinkled with sesame or poppy seeds.","when":"Every Friday evening for the Sabbath, and on holidays such as Rosh Hashanah.","why":"Two loaves are placed on the table to remember the double portion of manna in the Bible. Round loaves at the New Year stand for the cycle of the year, and are often eaten with honey for a sweet year.","how":"An enriched dough with eggs is braided, brushed with egg and baked until glossy. Some bakers set aside a small piece of dough, as a reminder of an old offering.","s":"loaf","v":"plain","p":["#D9962E","#A9651B","#F7E2A8"]},{"n":"Injera with wat","w":"Ethiopia","r":"Middle East and Africa","look":"A large, spongy, slightly sour flatbread covered in small mounds of stews, lentils and greens in red, yellow and green.","when":"At everyday meals, on holidays and when friends gather.","why":"Everyone eats from one shared plate, tearing off pieces of injera by hand. Feeding someone a bite, called gursha, is a sign of love and respect.","how":"Injera is made from a fermented batter of teff flour poured on a large round griddle. Wat is a slow cooked stew spiced with berbere.","s":"injera","v":"plain","p":["#D9C7A2","#B5382E","#E2B33C"]},{"n":"Couscous","w":"Morocco and North Africa","r":"Middle East and Africa","look":"A big dish of fluffy, pale grains mounded under tender meat and a colourful crown of carrots, courgettes and chickpeas.","when":"On Fridays after midday prayer, and at holidays and family gatherings.","why":"Friday couscous is a weekly family tradition, shared from one large dish and often offered to neighbours and guests. Couscous has been recognised by UNESCO as the shared heritage of several North African countries.","how":"Semolina grains are steamed above a pot of simmering stew, raked with the fingers and moistened with butter or oil so that they stay light.","s":"plate","v":"plain","p":["#EBD9A8","#E08A3C","#6AA84F"]},{"n":"Jollof rice","w":"West Africa","r":"Middle East and Africa","look":"Bright orange red rice with a smoky flavour, served at big gatherings beside chicken and fried plantain.","when":"At weddings, birthdays, naming ceremonies and parties.","why":"It is the dish no West African party is complete without. Nigerians and Ghanaians playfully argue about whose version is best. Party jollof is often cooked in huge pots over a fire, which gives it a smoky taste.","how":"Rice is cooked in a base of tomato, pepper, onion and spices until every grain is coloured and the bottom of the pot is lightly toasted.","s":"plate","v":"plain","p":["#D9532B","#F2C94C","#4F8A3B"]},{"n":"Panettone","w":"Italy","r":"Europe","look":"A tall, domed cake with a golden top, soft and airy inside and dotted with raisins and candied orange.","when":"At Christmas time, from December to the New Year.","why":"It began in Milan and is now given as a gift and shared at the table. One legend credits a baker named Toni, whose bread, pan de Toni, gave the cake its name. The dough takes days to rise, which is part of why it feels special.","how":"A natural starter is fed several times, and the rich, buttery dough rises slowly. It is baked in a tall paper mould and hung upside down to cool.","s":"round","v":"dots","p":["#E5B964","#B9782E","#7A3E22"]},{"n":"Paella","w":"Valencia, Spain","r":"Europe","look":"A wide, shallow pan of golden saffron rice with a crisp bottom, with chicken, rabbit and green beans, or with seafood.","when":"On Sundays as a family lunch, and at fiestas.","why":"It began in the fields around Valencia as a workers meal cooked over a wood fire. The cook is respected, and people often eat straight from the pan with a spoon.","how":"Meat is browned in the pan, then rice, saffron and stock are added. It simmers without stirring until a crust called socarrat forms.","s":"pan","v":"plain","p":["#E7B83C","#C0392B","#2F7D4A"]},{"n":"Roscon de Reyes","w":"Spain","r":"Europe","look":"A big ring of sweet bread decorated with candied fruit like jewels on a crown, often filled with cream.","when":"On 5 and 6 January, the day of the Three Kings.","why":"In Spain children receive gifts on Three Kings Day, and this cake celebrates it. A tiny figure and a dry bean are hidden inside. Whoever finds the figure is king or queen for the day, and whoever finds the bean pays for the cake.","how":"A yeasty dough scented with orange blossom water and citrus zest is shaped into a ring, topped with candied fruit and sugar, and baked.","s":"ring","v":"fruit","p":["#E4B25E","#D9534F","#6AA84F"]},{"n":"Bacalhau da consoada","w":"Portugal","r":"Europe","look":"Pale flakes of salted cod served with boiled potatoes, cabbage and eggs, glossy with olive oil.","when":"On Christmas Eve, at the family dinner called the consoada.","why":"Many Catholic families did not eat meat on Christmas Eve, so cod became the tradition. The family gathers late, and in some homes extra places are set for relatives who have died.","how":"Salted cod is soaked for a day or two, with the water changed, then boiled gently and served with vegetables and olive oil with garlic.","s":"plate","v":"plain","p":["#F3EEE2","#E9C46A","#6AA84F"]},{"n":"Buche de Noel","w":"France","r":"Europe","look":"A rolled sponge cake covered in chocolate cream marked like tree bark, decorated with meringue mushrooms and powdered sugar.","when":"At Christmas Eve or Christmas Day dinner.","why":"It recalls the old custom of burning a large yule log in the hearth for warmth and luck at midwinter. The cake takes the log place at the table now that fewer homes have a hearth.","how":"A thin sponge is baked, spread with cream and rolled up. It is covered with chocolate buttercream and scored with a fork to look like bark.","s":"loaf","v":"log","p":["#5A3A2A","#3A241A","#F4F1EA"]},{"n":"Stollen","w":"Germany","r":"Europe","look":"A dense loaf dusted thickly with sugar, full of dried fruit, almonds and spice.","when":"During Advent and at Christmas.","why":"Its shape is said to recall the baby Jesus wrapped in cloth. The city of Dresden holds a stollen festival every December and bakes a giant loaf to share. It is made weeks ahead because it improves with age.","how":"A yeast dough rich in butter, with rum soaked fruit and marzipan, is baked, brushed with melted butter and rolled in sugar, then stored to mature.","s":"loaf","v":"sugar","p":["#E8D7B0","#C9A874","#FFFFFF"]},{"n":"Christmas pudding","w":"United Kingdom","r":"Europe","look":"A dark, round steamed pudding topped with holly, doused in brandy and set alight so that blue flames dance over it.","when":"At the end of Christmas dinner on 25 December.","why":"Families stir the mix on Stir Up Sunday, the last Sunday before Advent, and each person makes a wish while stirring. A coin is traditionally hidden inside for good luck.","how":"Dried fruit, suet, breadcrumbs, spices and spirits are mixed and packed into a basin. It is steamed for many hours, kept for weeks, then steamed again on the day.","s":"pudding","v":"plain","p":["#3B2A22","#6B4A35","#F4F1EA"]},{"n":"Haggis","w":"Scotland","r":"Europe","look":"A round, savoury pudding, served in slices on a plate with mashed turnip, called neeps, and mashed potato, called tatties.","when":"On Burns Night, 25 January, the birthday of the poet Robert Burns.","why":"At a Burns supper the haggis is piped in and a poem, Address to a Haggis, is recited before it is cut open. The evening is a shared celebration of Scottish culture.","how":"Minced sheep offal, oatmeal, onion, suet and spices are packed into a casing and simmered for about three hours.","s":"plate","v":"plain","p":["#8A6A4A","#E8C46B","#F3EDE0"]},{"n":"Colcannon","w":"Ireland","r":"Europe","look":"A creamy pile of mashed potato mixed with green cabbage or kale, with a golden pool of melted butter in the middle.","when":"At Halloween, which began as the Celtic festival of Samhain.","why":"A ring, a coin and other small tokens were hidden in the dish, and each one told a little of your future, such as marriage or wealth. It is a comfort food, shared when the harvest was in.","how":"Potatoes are boiled and mashed with milk and butter, and cooked cabbage and spring onion are folded in.","s":"mash","v":"plain","p":["#F2EBD0","#4F8A3B","#F2C94C"]},{"n":"Lussekatter","w":"Sweden","r":"Europe","look":"Golden yellow buns shaped like an S, with a raisin curled into each end.","when":"On 13 December, Saint Lucia Day.","why":"Saint Lucia Day is a festival of light in the darkest time of the year. Children dress in white, wear crowns of candles and carry the buns to their family. The saffron gives a golden colour, like a little bit of light.","how":"A soft dough flavoured and coloured with saffron is rolled into a rope, twisted into an S, dotted with raisins and baked.","s":"sbuns","v":"plain","p":["#E9B93C","#C98B2A","#5A2E22"]},{"n":"Barszcz with uszka","w":"Poland","r":"Europe","look":"A clear, ruby red beetroot soup with tiny folded mushroom dumplings floating in it.","when":"On Christmas Eve, at the Wigilia supper.","why":"The meal begins when the first star appears. It has twelve meatless dishes, and an extra place is left at the table for an unexpected guest. Family members first share a thin wafer and exchange good wishes.","how":"Beetroot is simmered with vegetables and left to infuse with a little vinegar or sour juice, then strained clear. It is served with small dumplings filled with dried mushrooms.","s":"bowl","v":"balls","p":["#9E1B32","#E9D9B8","#F3EDE0"]},{"n":"Blini","w":"Russia","r":"Europe","look":"Stacks of thin, golden, lacy pancakes, served with butter, sour cream and jam or caviar.","when":"During Maslenitsa, the week before Lent in late winter.","why":"Round and golden, they stand for the sun, and eating them welcomes the coming spring. The festival ends with the burning of a straw figure that represents winter.","how":"A thin batter of flour, milk and eggs, often with yeast, is poured into a hot pan and cooked quickly on both sides.","s":"stack","v":"plain","p":["#E7B64F","#B8861F","#B0203A"]},{"n":"Vasilopita","w":"Greece","r":"Europe","look":"A round golden cake dusted with sugar, with the new year written on top in almonds or icing.","when":"On New Year Day, 1 January.","why":"A coin is baked inside, and the person who finds it is said to have good luck for the year. A slice is cut for each family member, and also for Saint Basil and for the home. The cake remembers Saint Basil, known for his generosity.","how":"A sweet, lightly spiced cake or bread is baked with a coin inside, then cut at midnight or at the New Year meal.","s":"round","v":"dots","p":["#E9C779","#C79338","#FFFFFF"]},{"n":"Pan de muerto","w":"Mexico","r":"Americas and Pacific","look":"A round, soft bread with crossed strips of dough on top that look like bones, dusted with sugar and scented with orange.","when":"Around 1 and 2 November, the Day of the Dead.","why":"Families make altars called ofrendas with photos, flowers, candles and food to welcome the souls of loved ones for a visit. The bread is placed on the altar, and the dough bones remember those who have died. It is a loving, joyful remembrance rather than a sad one.","how":"A rich, sweet dough flavoured with orange zest and anise is shaped into a round loaf with bone shaped strips, baked and brushed with butter and sugar.","s":"round","v":"bones","p":["#E4B57A","#F4EBD5","#FFFFFF"]},{"n":"Tamales","w":"Mexico and Latin America","r":"Americas and Pacific","look":"Soft corn parcels wrapped in corn husks, which open to steaming masa filled with salsa, meat or cheese.","when":"At Christmas, on Candlemas on 2 February, and at birthdays.","why":"Tamales have been made in the Americas for thousands of years. Making them is a group effort called a tamalada, where each person has a job and the family shares the results.","how":"Masa is whipped with fat and stock and spread on a soaked husk. Filling is spooned in, the husk is folded, and the tamales are steamed upright for about an hour.","s":"leaf","v":"husk","p":["#EAD9A0","#C9B070","#8A6A3A"]},{"n":"Hoppin John","w":"Southern United States","r":"Americas and Pacific","look":"Black eyed peas and rice cooked with smoky pork, served with greens and cornbread.","when":"On New Year Day.","why":"The peas look like coins and the collard greens like folded paper money, so the meal is a wish for money and luck in the year ahead. The dish has roots in West African food traditions carried to the American South.","how":"Dried peas are simmered with onion and a smoked ham hock until soft, then served over rice.","s":"bowl","v":"peas","p":["#E8D9B5","#3C2A22","#4F8A3B"]},{"n":"Ceviche","w":"Peru","r":"Americas and Pacific","look":"Pieces of glossy white fish in a milky citrus broth, with red onion, chilli, sweet potato and large kernel corn.","when":"At lunchtime near the sea, and on the national Day of Ceviche in June.","why":"It is a symbol of Peruvian identity and has been declared part of the national heritage. It is a daytime dish, eaten fresh at midday. The leftover marinade, called leche de tigre, is sipped by itself.","how":"Very fresh raw fish is mixed with lime juice, salt, chilli and onion and served within minutes, as soon as the outside turns opaque.","s":"bowl","v":"cubes","p":["#E8EEE0","#FFFFFF","#C0392B"]},{"n":"Feijoada","w":"Brazil","r":"Americas and Pacific","look":"A rich, dark pot of black beans with smoked meats, served with rice, sliced orange, greens and toasted cassava flour.","when":"On Saturdays or Sundays, at long family lunches.","why":"It is often called the national dish of Brazil and is a meal for sharing with friends and family. Its beginnings are debated, but it blends Portuguese, African and local ingredients.","how":"Black beans are cooked slowly for hours with salted and smoked pork and sausage, then served with sides that balance the richness.","s":"bowl","v":"plain","p":["#2B2220","#7A4A32","#E8A33D"]},{"n":"Hangi","w":"Aotearoa New Zealand, Maori","r":"Americas and Pacific","look":"Tender meat and vegetables such as kumara and pumpkin, with a smoky, earthy taste, lifted steaming out of the ground.","when":"At family gatherings, weddings and community events.","why":"It is a Maori way of feeding many people at once. Everyone helps dig the pit and prepare the food, and the meal brings the community together.","how":"Stones are heated in a fire in a pit, and baskets of food are lowered on top. They are covered with wet cloth and soil and left to cook for about three hours.","s":"plate","v":"plain","p":["#8B5E3C","#E39A3B","#6AA84F"]},{"n":"Kalua pig","w":"Hawaii","r":"Americas and Pacific","look":"Shredded, juicy, smoky pork, served at a luau with poi, lomi salmon and sweet potato.","when":"At a luau, a Hawaiian feast for big moments such as weddings and the first birthday of a child.","why":"The word kalua means cooking in an underground oven called an imu. A luau honours something special, and the whole community helps to prepare it.","how":"A whole pig is salted, wrapped in leaves and buried over hot stones in the imu for many hours, then shredded.","s":"plate","v":"plain","p":["#9B5E3C","#6C8F3A","#F3E1B7"]}];
+const DISH_REGIONS = ["any", "Asia", "Europe", "Middle East and Africa", "Americas and Pacific"];
+const dSt = { reg: "any", cur: -1, seen: [] };
+try { const o = JSON.parse(localStorage.getItem("viram:dish") || "null"); if (o && DISH_REGIONS.includes(o.reg)) { dSt.reg = o.reg; if (Number.isInteger(o.cur) && DISHES[o.cur]) dSt.cur = o.cur; if (Array.isArray(o.seen)) dSt.seen = o.seen.filter(i => DISHES[i]); } } catch (e) { /* fine */ }
+function dPersist() { try { localStorage.setItem("viram:dish", JSON.stringify(dSt)); } catch (e) { /* fine */ } }
+function dishArt(d, idx) {
+  const R = (function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })(idx * 97 + 13);
+  const [c0, c1, c2] = d.p, v = d.v;
+  const E = (cx, cy, rx, ry, f, extra) => '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + f + '" ' + (extra || "") + '/>';
+  const inEll = (cx, cy, rx, ry) => { const a = R() * 6.283, r = Math.sqrt(R()); return [cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r]; };
+  const dots = (cx, cy, rx, ry, n, col, rmin, rmax) => { let o = ""; for (let i = 0; i < n; i++) { const p = inEll(cx, cy, rx, ry); o += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (rmin + R() * (rmax - rmin)).toFixed(1) + '" fill="' + col + '"/>'; } return o; };
+  const soft = "stroke=\"rgba(0,0,0,.14)\" stroke-width=\".8\"";
+  let g = E(60, 72, 46, 7, "rgba(0,0,0,.12)");
+  switch (d.s) {
+    case "bowl": {
+      g += E(60, 44, 44, 28, "#F3EBDD", soft) + E(60, 42, 37, 22, c0);
+      if (v === "balls") { [[46, 40], [62, 36], [76, 43], [56, 50], [70, 52]].forEach(q => { g += E(q[0], q[1], 7.5, 6.5, c1, soft); }); g += dots(60, 44, 24, 12, 7, c2, .8, 1.3); }
+      else if (v === "slices") { for (let i = 0; i < 12; i++) { const p = inEll(60, 42, 28, 15); g += E(p[0].toFixed(1), p[1].toFixed(1), 5.2, 2.6, c1, 'transform="rotate(' + (R() * 180 | 0) + ' ' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')"'); } g += dots(60, 42, 26, 13, 8, c2, .9, 1.5); }
+      else if (v === "cubes") { for (let i = 0; i < 9; i++) { const p = inEll(60, 42, 27, 14); g += '<rect x="' + (p[0] - 3.5).toFixed(1) + '" y="' + (p[1] - 3).toFixed(1) + '" width="7" height="6" rx="1.5" fill="' + c1 + '"/>'; } g += dots(60, 42, 28, 14, 8, c2, 1, 1.8); g += E(86, 44, 4, 3, "#E9A23B") + E(36, 46, 4, 3, "#E9A23B"); }
+      else if (v === "peas") { g += dots(60, 42, 30, 16, 40, c1, 1.3, 2); g += dots(60, 42, 28, 14, 10, c2, 1.5, 2.6); }
+      else { for (let i = 0; i < 5; i++) { const p = inEll(60, 42, 26, 12); g += '<path d="M' + (p[0] - 9).toFixed(1) + ' ' + p[1].toFixed(1) + ' q9 -5 18 0" fill="none" stroke="' + c1 + '" stroke-width="2.2" stroke-linecap="round"/>'; } g += dots(60, 42, 28, 14, 10, c2, 1, 1.8); }
+      break; }
+    case "plate":
+      g += E(60, 46, 48, 30, "#F6F1E7", soft) + E(60, 46, 40, 24, "none", 'stroke="rgba(0,0,0,.08)"');
+      g += E(50, 46, 25, 14, c0) + E(82, 50, 12, 8, c1) + E(70, 36, 9, 5, c2 === "#F7F2E0" || c2 === "#F3EDE0" || c2 === "#F3E1B7" ? c1 : c2, 'opacity=".9"');
+      g += dots(50, 44, 22, 10, 12, c1, .8, 1.5) + dots(82, 50, 9, 5, 6, c2, .8, 1.4);
+      break;
+    case "crescent": {
+      g += E(60, 46, 48, 30, "#F6F1E7", soft);
+      [[34, 42], [56, 36], [78, 42], [44, 56], [68, 56], [90, 54]].forEach((q, i) => { g += '<g transform="translate(' + q[0] + ' ' + q[1] + ') rotate(' + (i * 17 - 30) + ')"><path d="M-10 0 Q0 -13 10 0 Q0 5 -10 0 Z" fill="' + c0 + '" stroke="' + c1 + '" stroke-width="1"/><path d="M-6 -1 l1 -3 M-2 -2 l1 -3 M2 -2 l1 -3 M6 -1 l1 -3" stroke="' + c1 + '" stroke-width=".8"/></g>'; });
+      g += E(26, 60, 7, 4, c2);
+      break; }
+    case "round": {
+      g += E(60, 46, 40, 30, c0) + E(60, 46, 40, 30, "none", 'stroke="' + c1 + '" stroke-width="3"') + E(60, 46, 29, 21, "none", 'stroke="' + c1 + '" stroke-width=".8" opacity=".7"');
+      if (v === "bones") { g += '<path d="M60 22 V70 M36 46 H84 M43 29 L77 63 M77 29 L43 63" stroke="' + c1 + '" stroke-width="4.5" stroke-linecap="round"/>' + E(60, 46, 5, 4, c1) + dots(60, 46, 30, 22, 10, c2, .9, 1.5); }
+      else if (v === "dots") { g += dots(60, 46, 34, 24, 26, c1, 1.1, 2.1) + dots(60, 46, 30, 20, 8, c2, .8, 1.4); }
+      else { for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g += '<path d="M' + (60 + Math.cos(a) * 8).toFixed(1) + ' ' + (46 + Math.sin(a) * 6).toFixed(1) + ' L' + (60 + Math.cos(a) * 27).toFixed(1) + ' ' + (46 + Math.sin(a) * 19).toFixed(1) + '" stroke="' + c1 + '" stroke-width="1" opacity=".8"/>'; } g += E(60, 46, 6, 4.5, c2); }
+      break; }
+    case "loaf":
+      if (v === "log") { g += '<rect x="12" y="32" width="96" height="34" rx="17" fill="' + c0 + '"/>' + E(24, 49, 10, 14, c1) + '<path d="M24 41 q6 4 0 8 q-6 4 0 8" fill="none" stroke="' + c2 + '" stroke-width="1.2"/>'; for (let i = 0; i < 6; i++) g += '<path d="M' + (42 + i * 11) + ' 36 q4 12 0 26" fill="none" stroke="' + c1 + '" stroke-width="1.6" stroke-linecap="round"/>'; g += dots(70, 46, 34, 10, 20, c2, .8, 1.5); }
+      else if (v === "sugar") { g += '<rect x="14" y="30" width="92" height="36" rx="18" fill="' + c0 + '"/><path d="M26 48 H94" stroke="' + c1 + '" stroke-width="2.5" stroke-linecap="round"/>' + dots(60, 46, 42, 14, 70, c2, .8, 1.6); }
+      else { g += '<rect x="14" y="30" width="92" height="36" rx="18" fill="' + c0 + '"/>'; for (let i = 0; i < 5; i++) g += '<path d="M' + (28 + i * 15) + ' 34 q10 14 -2 28" fill="none" stroke="' + c1 + '" stroke-width="2.6" stroke-linecap="round"/>'; g += dots(60, 44, 40, 10, 16, c2, .8, 1.4) + E(56, 38, 30, 4, "rgba(255,255,255,.22)"); }
+      break;
+    case "ring":
+      g += E(60, 46, 42, 29, c0) + E(60, 48, 16, 9, "none", 'style="fill:var(--surface)" stroke="' + c1 + '" stroke-width="1"');
+      if (v === "fruit") { const cols = [c1, c2, "#E8B83A"]; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g += '<ellipse cx="' + (60 + Math.cos(a) * 31).toFixed(1) + '" cy="' + (46 + Math.sin(a) * 20).toFixed(1) + '" rx="3.4" ry="2.6" fill="' + cols[i % 3] + '"/>'; } }
+      else { g += dots(60, 46, 34, 22, 22, c1, .8, 1.6) + dots(60, 46, 34, 22, 10, c2, .8, 1.4); }
+      break;
+    case "leaf":
+      g += '<g transform="rotate(-5 60 46)">' + E(60, 46, 52, 30, "#6FA45E", soft) + '<path d="M10 46 H110" stroke="#4E7F42" stroke-width="1.2"/>';
+      if (v === "husk") { g += '<rect x="24" y="30" width="72" height="32" rx="14" fill="' + c0 + '" stroke="' + c1 + '" stroke-width="1.2"/><path d="M30 38 H90 M30 46 H90 M30 54 H90" stroke="' + c1 + '" stroke-width=".9" opacity=".8"/><path d="M60 30 V62" stroke="' + c2 + '" stroke-width="2.2"/>'; }
+      else { g += '<rect x="30" y="30" width="60" height="32" rx="6" fill="' + c0 + '" stroke="' + c1 + '" stroke-width="1.2"/><path d="M50 30 V62 M70 30 V62 M30 46 H90" stroke="' + c2 + '" stroke-width="1.6"/>'; }
+      g += "</g>"; break;
+    case "leafplate": {
+      g += E(60, 46, 52, 31, "#6FA45E", soft) + '<path d="M10 46 H110" stroke="#4E7F42" stroke-width=".8" opacity=".6"/>' + E(62, 47, 40, 22, "#F7F1D6");
+      const cols = [c1, c2, "#4F8A3B", "#D98F3C", "#F2EBD0", "#8B5A2B", "#B5382E"];
+      for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; g += E((62 + Math.cos(a) * 24).toFixed(1), (47 + Math.sin(a) * 12).toFixed(1), 6.5, 4.2, cols[i % cols.length]); }
+      g += E(62, 47, 10, 6, "#FFFDF0", soft); break; }
+    case "drops":
+      g += E(60, 46, 48, 30, "#F6F1E7", soft);
+      [[40, 50], [64, 40], [82, 54]].forEach((q, i) => { g += '<g transform="translate(' + q[0] + ' ' + q[1] + ') rotate(' + (i * 14 - 14) + ')"><path d="M0 -20 Q15 2 0 12 Q-15 2 0 -20 Z" fill="' + c0 + '" stroke="' + c1 + '" stroke-width="1.1"/><path d="M-8 -3 Q0 4 8 -3 M-5 -9 Q0 -4 5 -9" fill="none" stroke="' + c1 + '" stroke-width=".9"/><circle cx="0" cy="-20" r="1.6" fill="' + c2 + '"/></g>'; });
+      break;
+    case "injera":
+      g += E(60, 46, 50, 32, c0, soft) + E(60, 46, 50, 32, "none", 'stroke="rgba(120,90,50,.25)" stroke-dasharray="1 3"') + dots(60, 46, 46, 28, 40, "rgba(120,90,50,.22)", .8, 1.4);
+      [[44, 40, c1], [66, 36, c2], [80, 48, "#4F8A3B"], [60, 54, "#8B5A2B"], [40, 54, c2]].forEach(q => { g += E(q[0], q[1], 10, 6.5, q[2]) + E(q[0] - 2, q[1] - 2, 5, 2.5, "rgba(255,255,255,.22)"); });
+      break;
+    case "pan":
+      g += '<rect x="2" y="42" width="22" height="5" rx="2.5" fill="#2E2E2E"/><rect x="96" y="42" width="22" height="5" rx="2.5" fill="#2E2E2E"/>' + E(60, 46, 46, 30, "#3D3D3D") + E(60, 45, 41, 26, c0);
+      for (let i = 0; i < 9; i++) { const p = inEll(60, 45, 33, 17); g += '<rect x="' + p[0].toFixed(1) + '" y="' + p[1].toFixed(1) + '" width="9" height="3.2" rx="1.6" fill="' + c1 + '" transform="rotate(' + (R() * 180 | 0) + ' ' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')"/>'; }
+      g += dots(60, 45, 34, 18, 18, c2, 1.2, 2) + E(40, 40, 5, 3, "#E9A9A0") + E(80, 52, 5, 3, "#E9A9A0");
+      break;
+    case "pudding":
+      g += E(60, 50, 38, 26, c0) + '<path d="M24 46 Q30 24 60 22 Q90 24 96 46 Q88 38 80 46 Q74 36 66 46 Q58 34 50 46 Q42 36 34 46 Q28 40 24 46 Z" fill="' + c2 + '"/>' + E(46, 36, 8, 3, "rgba(255,255,255,.2)");
+      g += '<path d="M60 24 q-9 -10 -16 -4 q8 8 16 4 Z M60 24 q9 -10 16 -4 q-8 8 -16 4 Z" fill="#3F8F57"/><circle cx="60" cy="25" r="2.6" fill="#C0392B"/><circle cx="56" cy="27" r="2.2" fill="#C0392B"/><circle cx="64" cy="27" r="2.2" fill="#C0392B"/>';
+      break;
+    case "mash":
+      g += E(60, 46, 48, 30, "#F6F1E7", soft) + E(60, 46, 34, 20, c0) + dots(60, 46, 30, 16, 20, c1, 1, 2) + E(60, 46, 9, 5, c2) + E(58, 45, 4, 2, "rgba(255,255,255,.5)");
+      break;
+    case "sbuns":
+      g += E(60, 46, 50, 30, "#F6F1E7", soft);
+      [[34, 48], [60, 40], [86, 50]].forEach((q, i) => { g += '<g transform="translate(' + q[0] + ' ' + q[1] + ') rotate(' + (i * 20 - 20) + ')"><path d="M-14 6 C-14 -9 0 -9 0 0 C0 9 14 9 14 -6" fill="none" stroke="' + c1 + '" stroke-width="9" stroke-linecap="round"/><path d="M-14 6 C-14 -9 0 -9 0 0 C0 9 14 9 14 -6" fill="none" stroke="' + c0 + '" stroke-width="6.5" stroke-linecap="round"/><circle cx="-12" cy="-4" r="1.7" fill="' + c2 + '"/><circle cx="12" cy="-1" r="1.7" fill="' + c2 + '"/></g>'; });
+      break;
+    case "stack":
+      g += E(60, 60, 42, 14, "#F6F1E7", soft) + E(60, 54, 38, 12, c1) + E(60, 50, 38, 12, c0) + E(60, 44, 36, 11, c1) + E(60, 40, 36, 11, c0) + E(60, 34, 34, 10, c1) + E(60, 30, 34, 10, c0) + E(60, 30, 7, 4, c2) + E(76, 33, 5, 3, "#FFFDF0");
+      break;
+  }
+  return '<svg class="dart" viewBox="0 0 120 84" aria-hidden="true" focusable="false">' + g + "</svg>";
+}
+function dishPool() { const out = []; DISHES.forEach((d, i) => { if (dSt.reg === "any" || d.r === dSt.reg) out.push(i); }); return out; }
+function dishNext() {
+  const p = dishPool();
+  let fresh = p.filter(i => !dSt.seen.includes(i) && i !== dSt.cur);
+  if (!fresh.length) { dSt.seen = dSt.seen.filter(i => !p.includes(i)); fresh = p.filter(i => i !== dSt.cur); if (!fresh.length) fresh = p; }
+  dSt.cur = fresh[Math.floor(Math.random() * fresh.length)];
+  dSt.seen.push(dSt.cur);
+  dPersist(); renderDish(true);
+}
+function renderDishChips() {
+  const box = $("#dsRegions"); box.innerHTML = "";
+  DISH_REGIONS.forEach(r => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = r === "any" ? "Anywhere" : r;
+    b.setAttribute("aria-pressed", String(dSt.reg === r));
+    b.addEventListener("click", () => { if (dSt.reg === r) return; dSt.reg = r; renderDishChips(); dishNext(); });
+    box.appendChild(b);
+  });
+}
+function renderDish(animate) {
+  if (!DISHES[dSt.cur] || (dSt.reg !== "any" && DISHES[dSt.cur].r !== dSt.reg)) { dishNext(); return; }
+  const d = DISHES[dSt.cur], id = "dish:" + dSt.cur;
+  $("#dsArt").innerHTML = dishArt(d, dSt.cur);
+  $("#dsName").textContent = d.n;
+  $("#dsMeta").textContent = d.w;
+  $("#dsLook").textContent = d.look; $("#dsWhen").textContent = d.when; $("#dsWhy").textContent = d.why; $("#dsHow").textContent = d.how;
+  const body = $("#dsBody");
+  if (animate) { body.classList.remove("fade"); void body.offsetWidth; body.classList.add("fade"); }
+  const sv = state.saved.includes(id);
+  $("#dsSave").setAttribute("aria-pressed", String(sv));
+  $("#dsSaveLabel").textContent = sv ? "Saved" : "Save";
+}
+$("#dsNext").addEventListener("click", dishNext);
+$("#dsSave").addEventListener("click", () => {
+  const d = DISHES[dSt.cur]; if (!d) return;
+  const id = "dish:" + dSt.cur;
+  if (state.saved.includes(id)) { state.saved = state.saved.filter(x => x !== id); state.notes = state.notes.filter(n => n.id !== id); }
+  else { state.notes.push({ id: id, field: d.w, heading: d.n, text: d.why }); state.saved.push(id); }
+  persist(); renderSaved(); renderDish(false);
+});
+renderDishChips();
+
+/* ---------- Scenes: calm views to rest your eyes on ---------- */
+const SCW = 400, SCH = 500;
+const LIGHTS = {
+  morning: { name: "Morning", top: [156, 196, 226], bot: [250, 238, 214], tint: [255, 246, 228], tA: 0.05, dark: 0, sun: [255, 240, 184] },
+  dusk: { name: "Dusk", top: [76, 82, 146], bot: [246, 164, 124], tint: [96, 64, 112], tA: 0.30, dark: 0.55, sun: [255, 172, 98] },
+  night: { name: "Night", top: [9, 14, 34], bot: [40, 52, 98], tint: [12, 20, 48], tA: 0.68, dark: 1, sun: [226, 232, 255] }
+};
+let L = LIGHTS.morning;
+const _rgbC = {};
+const rgbOf = h => _rgbC[h] || (_rgbC[h] = [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
+const mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgbaS = (c, a) => "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + (a === undefined ? 1 : a) + ")";
+const tn = (h, a) => rgbaS(mixc(rgbOf(h), L.tint, L.tA), a);
+const tnc = (c, a) => rgbaS(mixc(c, L.tint, L.tA), a);
+function mkRng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const gust = t => { const g = Math.sin(t * 0.31) * 0.6 + Math.sin(t * 0.113 + 1.3) * 0.6 - 0.1; return clamp01(g) ; };
+function skyFill(c, grey, greenish) {
+  const g = c.createLinearGradient(0, 0, 0, SCH * 0.75);
+  let tp = L.top, bt = L.bot;
+  if (grey) { const gm = mixc([150, 158, 168], [18, 22, 34], L.dark * 0.85); tp = mixc(tp, gm, grey); bt = mixc(bt, gm, grey * 0.85); }
+  if (greenish) { const gm = mixc([170, 200, 150], [16, 30, 30], L.dark * 0.85); tp = mixc(tp, gm, greenish); bt = mixc(bt, gm, greenish); }
+  g.addColorStop(0, rgbaS(tp)); g.addColorStop(1, rgbaS(bt));
+  c.fillStyle = g; c.fillRect(0, 0, SCW, SCH);
+}
+const STARS = (function () { const r = mkRng(91), a = []; for (let i = 0; i < 70; i++) a.push([r() * SCW, r() * SCH * 0.5, 0.4 + r() * 1.1, r() * 6.28]); return a; })();
+function starsDraw(c, t) {
+  if (L.dark < 0.5) return;
+  const k = (L.dark - 0.4) / 0.6;
+  STARS.forEach(s => { const tw = 0.55 + 0.45 * Math.sin(t * 1.1 + s[3]); c.fillStyle = "rgba(255,255,255," + (k * tw * 0.8).toFixed(3) + ")"; c.beginPath(); c.arc(s[0], s[1], s[2], 0, 6.283); c.fill(); });
+}
+function orb(c, x, y, r) {
+  const col = L.sun;
+  const g = c.createRadialGradient(x, y, r * 0.4, x, y, r * 5);
+  g.addColorStop(0, rgbaS(col, L.dark > 0.7 ? 0.28 : 0.5)); g.addColorStop(1, rgbaS(col, 0));
+  c.fillStyle = g; c.fillRect(x - r * 5, y - r * 5, r * 10, r * 10);
+  c.fillStyle = rgbaS(col, 1); c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
+  if (L.dark > 0.9) { c.fillStyle = "rgba(160,170,210,.35)"; [[-.3, -.2, .22], [.25, .15, .16], [-.1, .38, .12]].forEach(q => { c.beginPath(); c.arc(x + q[0] * r, y + q[1] * r, q[2] * r, 0, 6.283); c.fill(); }); }
+}
+function cloud(c, x, y, s, a) {
+  c.fillStyle = tnc([255, 255, 255], a);
+  [[0, 0, 30, 12], [-22, 4, 20, 9], [22, 5, 22, 9], [6, -8, 18, 10]].forEach(q => { c.beginPath(); c.ellipse(x + q[0] * s, y + q[1] * s, q[2] * s, q[3] * s, 0, 0, 6.283); c.fill(); });
+}
+function ridge(c, base, amp, f1, f2, ph, fill, t, drift) {
+  c.beginPath(); c.moveTo(0, SCH);
+  for (let x = 0; x <= SCW + 4; x += 4) c.lineTo(x, base + Math.sin(x * f1 + ph) * amp + Math.sin(x * f2 + ph * 2.3) * amp * 0.5);
+  c.lineTo(SCW, SCH); c.closePath(); c.fillStyle = fill; c.fill();
+}
+function glow(c, x, y, r, col, a) {
+  const g = c.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, rgbaS(col, a)); g.addColorStop(1, rgbaS(col, 0));
+  c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+}
+function rrect(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+}
+function fireflies(c, t, arr) {
+  if (L.dark < 0.45) return;
+  const k = (L.dark - 0.3) / 0.7;
+  arr.forEach(f => {
+    const x = f.x + Math.sin(t * f.s + f.p) * f.r, y = f.y + Math.cos(t * f.s * 0.8 + f.p * 2) * f.r * 0.6;
+    const b = Math.pow(0.5 + 0.5 * Math.sin(t * 0.9 + f.p * 3), 2) * k;
+    glow(c, x, y, 9, [255, 240, 150], 0.55 * b);
+    c.fillStyle = "rgba(255,250,200," + (0.9 * b).toFixed(3) + ")"; c.beginPath(); c.arc(x, y, 1.3, 0, 6.283); c.fill();
+  });
+}
+function mkFlies(seed, n, y0, y1) { const r = mkRng(seed), a = []; for (let i = 0; i < n; i++) a.push({ x: r() * SCW, y: y0 + r() * (y1 - y0), s: 0.25 + r() * 0.4, p: r() * 6.28, r: 10 + r() * 22 }); return a; }
+function bird(c, x, y, s, flap, col) {
+  c.strokeStyle = col; c.lineWidth = 1.5; c.lineCap = "round";
+  c.beginPath(); c.moveTo(x - s, y - flap * s * 0.6);
+  c.quadraticCurveTo(x - s * 0.5, y - s * 0.5 - flap * s * 0.35, x, y);
+  c.quadraticCurveTo(x + s * 0.5, y - s * 0.5 - flap * s * 0.35, x + s, y - flap * s * 0.6); c.stroke();
+}
+function dropShape(c, x, y, r, a) {
+  c.beginPath(); c.ellipse(x, y, r, r * 1.25, 0, 0, 6.283);
+  c.fillStyle = "rgba(255,255,255," + (0.09 * a) + ")"; c.fill();
+  c.strokeStyle = "rgba(255,255,255," + (0.34 * a) + ")"; c.lineWidth = 0.8; c.stroke();
+  c.beginPath(); c.ellipse(x, y + r * 0.35, r * 0.7, r * 0.55, 0, 0, 3.1416);
+  c.strokeStyle = "rgba(255,255,255," + (0.3 * a) + ")"; c.lineWidth = 0.9; c.stroke();
+  c.fillStyle = "rgba(255,255,255," + (0.75 * a) + ")"; c.beginPath(); c.arc(x - r * 0.35, y - r * 0.5, Math.max(0.5, r * 0.26), 0, 6.283); c.fill();
+}
+
+const SCENES = [
+  { id: "rain", name: "Rain on a window", snd: "rain", desc: "Rain running down a window pane, with soft lights beyond the glass",
+    init() {
+      const r = mkRng(11); this.bk = []; this.st = []; this.sl = []; this.out = [];
+      for (let i = 0; i < 18; i++) this.bk.push({ x: r() * SCW, y: 170 + r() * 240, r: 16 + r() * 38, h: r(), p: r() * 6.28 });
+      for (let i = 0; i < 90; i++) this.st.push({ x: r() * SCW, y: r() * (SCH - 70), r: 0.9 + r() * 3, a: 0.5 + r() * 0.5 });
+      for (let i = 0; i < 11; i++) this.sl.push({ x: 20 + r() * 360, y: r() * 380, r: 3 + r() * 3.2, ph: r() * 6.28, tr: [] });
+      for (let i = 0; i < 120; i++) this.out.push({ x: r() * (SCW + 60), y: r() * SCH, l: 9 + r() * 16, s: 260 + r() * 240 });
+    },
+    draw(c, t, dt) {
+      skyFill(c, 0.78);
+      const warm = L.dark > 0.3;
+      this.bk.forEach(b => {
+        const col = warm ? (b.h < 0.5 ? [255, 200, 120] : b.h < 0.8 ? [255, 150, 110] : [150, 190, 255]) : (b.h < 0.5 ? [150, 180, 140] : b.h < 0.8 ? [170, 180, 190] : [215, 215, 200]);
+        glow(c, b.x, b.y + Math.sin(t * 0.3 + b.p) * 2, b.r, col, warm ? 0.22 + 0.25 * L.dark : 0.26);
+      });
+      const gg = c.createLinearGradient(0, 300, 0, SCH); gg.addColorStop(0, "rgba(10,14,22,0)"); gg.addColorStop(1, "rgba(10,14,22," + (0.22 + L.dark * 0.35) + ")"); c.fillStyle = gg; c.fillRect(0, 300, SCW, SCH - 300);
+      c.save(); c.beginPath(); c.rect(0, 0, SCW, SCH - 62); c.clip();
+      c.strokeStyle = "rgba(255,255,255," + (0.12 - L.dark * 0.02) + ")"; c.lineWidth = 1; c.beginPath();
+      this.out.forEach(o => { o.y += o.s * dt; o.x -= o.s * dt * 0.18; if (o.y > SCH) { o.y = -20; o.x = Math.random() * (SCW + 60); } c.moveTo(o.x, o.y); c.lineTo(o.x + o.l * 0.18, o.y + o.l); });
+      c.stroke();
+      c.fillStyle = "rgba(255,255,255,.035)"; c.fillRect(0, 0, SCW, SCH);
+      this.st.forEach(d => dropShape(c, d.x, d.y, d.r, d.a));
+      this.sl.forEach(d => {
+        const sp = Math.max(0, 40 * Math.sin(t * 0.7 + d.ph) + 12 * Math.sin(t * 1.9 + d.ph * 2) + 4);
+        const mv = sp * dt; d.y += mv; d.x += Math.sin(t * 0.5 + d.ph) * dt * 1.2;
+        if (mv > 0.05 && (!d.tr.length || d.y - d.tr[d.tr.length - 1][1] > 3)) { d.tr.push([d.x, d.y]); if (d.tr.length > 22) d.tr.shift(); }
+        if (d.y > SCH - 50) { d.y = -10; d.x = 20 + Math.random() * 360; d.tr = []; }
+        if (d.tr.length > 1) { c.lineCap = "round"; for (let i = 1; i < d.tr.length; i++) { c.strokeStyle = "rgba(255,255,255," + (0.12 * i / d.tr.length) + ")"; c.lineWidth = d.r * 0.6 * (i / d.tr.length); c.beginPath(); c.moveTo(d.tr[i - 1][0], d.tr[i - 1][1]); c.lineTo(d.tr[i][0], d.tr[i][1]); c.stroke(); } }
+        dropShape(c, d.x, d.y, d.r, 1);
+      });
+      c.restore();
+      c.fillStyle = tn("#2a2f38"); c.fillRect(0, 0, SCW, 16); c.fillRect(0, 0, 14, SCH); c.fillRect(SCW - 14, 0, 14, SCH);
+      c.fillStyle = tn("#4d3b30"); c.fillRect(0, SCH - 62, SCW, 62);
+      c.fillStyle = tn("#6a5445"); c.fillRect(0, SCH - 62, SCW, 5);
+      // plant
+      const sw = Math.sin(t * 0.8) * 2;
+      c.fillStyle = tn("#4f8a4a");
+      [[-34, -44], [-14, -62], [8, -56], [28, -40], [-2, -72]].forEach((q, i) => { c.save(); c.translate(72, SCH - 78); c.rotate((q[0] / 90 + sw * 0.01 * (i + 1))); c.beginPath(); c.ellipse(0, q[1] * 0.55, 8, 20 - i, 0, 0, 6.283); c.fill(); c.restore(); });
+      c.fillStyle = tn("#b5694a"); c.beginPath(); c.moveTo(54, SCH - 80); c.lineTo(90, SCH - 80); c.lineTo(84, SCH - 56); c.lineTo(60, SCH - 56); c.closePath(); c.fill();
+      // mug
+      rrect(c, 292, SCH - 100, 40, 40, 7); c.fillStyle = tn("#ece0cb"); c.fill();
+      c.strokeStyle = tn("#ece0cb"); c.lineWidth = 5; c.beginPath(); c.arc(334, SCH - 80, 10, -1.2, 1.2); c.stroke();
+      c.fillStyle = tn("#7a4a2c"); c.beginPath(); c.ellipse(312, SCH - 99, 17, 4, 0, 0, 6.283); c.fill();
+      for (let i = 0; i < 3; i++) { c.strokeStyle = "rgba(255,255,255," + (0.14 + 0.1 * Math.sin(t * 0.9 + i * 2)) + ")"; c.lineWidth = 2.2; c.lineCap = "round"; c.beginPath(); const bx = 300 + i * 12; c.moveTo(bx, SCH - 106); for (let k = 1; k <= 5; k++) c.lineTo(bx + Math.sin(t * 1.2 + i + k * 0.9) * 4, SCH - 106 - k * 9); c.stroke(); }
+    } },
+
+  { id: "meadow", name: "Meadow", snd: "wind", desc: "Tall grass and wildflowers swaying in a light breeze",
+    init() {
+      const r = mkRng(5); this.bl = []; this.fl = []; this.bf = []; this.cl = []; this.ff = mkFlies(7, 24, 260, 460);
+      for (let i = 0; i < 230; i++) { const y = 330 + r() * 180; this.bl.push({ x: r() * SCW, y: y, h: 22 + (y - 320) * (0.18 + r() * 0.3), w: 1.2 + (y - 320) / 80 + r(), ph: r() * 6.28, g: r() }); }
+      this.bl.sort((a, b) => a.y - b.y);
+      const fc = ["#fff3c4", "#f6a5c0", "#ffd166", "#ffffff", "#c9a7f0"];
+      for (let i = 0; i < 44; i++) { const y = 350 + r() * 150; this.fl.push({ x: r() * SCW, y: y, h: 30 + (y - 340) * 0.34 + r() * 16, c: fc[(r() * fc.length) | 0], s: 2.6 + (y - 340) / 50, ph: r() * 6.28 }); }
+      this.fl.sort((a, b) => a.y - b.y);
+      for (let i = 0; i < 3; i++) this.bf.push({ cx: 90 + r() * 220, cy: 300 + r() * 70, a: 60 + r() * 60, b: 18 + r() * 20, sp: 0.18 + r() * 0.12, ph: r() * 6.28, c: ["#f7b35c", "#9fc5f0", "#f4f0d0"][i] });
+      for (let i = 0; i < 4; i++) this.cl.push({ x: r() * SCW, y: 50 + r() * 90, s: 0.8 + r() * 0.7, v: 2 + r() * 2.5 });
+    },
+    draw(c, t, dt) {
+      skyFill(c); starsDraw(c, t);
+      orb(c, L.dark > 0.9 ? 300 : 280, L.dark > 0.9 ? 90 : L.dark > 0.3 ? 215 : 115, L.dark > 0.9 ? 16 : 24);
+      this.cl.forEach(q => { q.x += q.v * dt; if (q.x > SCW + 60) q.x = -60; cloud(c, q.x, q.y, q.s, L.dark > 0.9 ? 0.5 : 0.7); });
+      ridge(c, 262, 14, 0.012, 0.031, 1, tn("#a7c4a0"), t);
+      ridge(c, 292, 16, 0.009, 0.026, 3, tn("#8db58a"), t);
+      c.fillStyle = tn("#6a5442"); c.fillRect(66, 256, 4, 36); c.fillStyle = tn("#6a9a66"); c.beginPath(); c.arc(68, 250 + Math.sin(t * 0.5) * 0.8, 20, 0, 6.283); c.fill(); c.fillStyle = tn("#7fae78"); c.beginPath(); c.arc(60, 246, 12, 0, 6.283); c.fill();
+      ridge(c, 330, 12, 0.014, 0.034, 5, tn("#6fa468"), t);
+      const gs = gust(t);
+      const sway = (x, ph, h) => (Math.sin(t * 0.8 + ph + x * 0.012) * 0.45 + Math.sin(t * 0.35 - x * 0.01) * 0.5 + gs * 0.9) * h * 0.18;
+      const gcol = ["#5f9a52", "#6fae5e", "#4d8a4a"];
+      this.bl.forEach(b => { const sw = sway(b.x, b.ph, b.h); c.strokeStyle = tn(gcol[(b.g * 3) | 0]); c.lineWidth = b.w; c.lineCap = "round"; c.beginPath(); c.moveTo(b.x, b.y); c.quadraticCurveTo(b.x + sw * 0.3, b.y - b.h * 0.55, b.x + sw, b.y - b.h); c.stroke(); });
+      this.fl.forEach(f => { const sw = sway(f.x, f.ph, f.h) * 1.2; c.strokeStyle = tn("#4d8a4a"); c.lineWidth = 1.3; c.beginPath(); c.moveTo(f.x, f.y); c.quadraticCurveTo(f.x + sw * 0.3, f.y - f.h * 0.5, f.x + sw, f.y - f.h); c.stroke(); c.fillStyle = tn(f.c); c.beginPath(); c.arc(f.x + sw, f.y - f.h, f.s, 0, 6.283); c.fill(); c.fillStyle = tn("#f0b43c"); c.beginPath(); c.arc(f.x + sw, f.y - f.h, f.s * 0.35, 0, 6.283); c.fill(); });
+      if (L.dark < 0.6) this.bf.forEach(b => { const a = t * b.sp + b.ph; const x = b.cx + Math.sin(a) * b.a, y = b.cy + Math.sin(a * 1.7) * b.b - Math.abs(Math.sin(t * 6 + b.ph)) * 2; const w = Math.abs(Math.sin(t * 9 + b.ph)); c.fillStyle = tn(b.c); c.beginPath(); c.ellipse(x - 3, y, 3 + 4 * w, 4, -0.4, 0, 6.283); c.fill(); c.beginPath(); c.ellipse(x + 3, y, 3 + 4 * w, 4, 0.4, 0, 6.283); c.fill(); });
+      fireflies(c, t, this.ff);
+    } },
+
+  { id: "ocean", name: "The ocean", snd: "ocean", desc: "Slow waves rolling toward a quiet shore",
+    init() {
+      this.cl = [{ x: 60, y: 70, s: 1, v: 1.6 }, { x: 250, y: 110, s: 0.8, v: 1.1 }, { x: 360, y: 55, s: 0.7, v: 1.9 }];
+      this.gl = [{ o: 0, y: 95 }, { o: 220, y: 135 }];
+    },
+    draw(c, t, dt) {
+      const hz = 210;
+      skyFill(c); starsDraw(c, t);
+      const ox = 270, oy = L.dark > 0.9 ? 95 : L.dark > 0.3 ? 182 : 120;
+      orb(c, ox, oy, L.dark > 0.9 ? 15 : 23);
+      this.cl.forEach(q => { q.x += q.v * dt; if (q.x > SCW + 60) q.x = -60; cloud(c, q.x, q.y, q.s, L.dark > 0.9 ? 0.45 : 0.62); });
+      const sea = c.createLinearGradient(0, hz, 0, 440); sea.addColorStop(0, tn("#5f93ad")); sea.addColorStop(1, tn("#8cc3c6")); c.fillStyle = sea; c.fillRect(0, hz, SCW, 240);
+      // sun glitter
+      for (let i = 0; i < 60; i++) { const k = i / 60, y = hz + 4 + Math.pow(k, 1.4) * 210, sp = 10 + k * 46; const x = ox + Math.sin(i * 12.9) * sp * (0.4 + 0.6 * Math.sin(t * 0.7 + i)); const a = (0.4 + 0.6 * Math.pow(0.5 + 0.5 * Math.sin(t * 1.3 + i * 2.1), 2)) * (L.dark > 0.9 ? 0.7 : 1) * (1 - k * 0.3); c.strokeStyle = rgbaS(L.sun, a * 0.8); c.lineCap = "round"; c.lineWidth = 1.6 + k * 1.6; c.beginPath(); c.moveTo(x - 8 - k * 12, y); c.lineTo(x + 8 + k * 12, y); c.stroke(); }
+      // sail boat
+      const bx = 40 + ((t * 1.4) % 420), by = hz + 3;
+      c.fillStyle = tn("#f4f1ea"); c.beginPath(); c.moveTo(bx, by - 18); c.lineTo(bx + 9, by - 2); c.lineTo(bx, by - 2); c.fill(); c.beginPath(); c.moveTo(bx - 1, by - 14); c.lineTo(bx - 8, by - 2); c.lineTo(bx - 1, by - 2); c.fill(); c.fillStyle = tn("#3a4552"); c.fillRect(bx - 9, by - 2, 20, 3);
+      for (let i = 0; i < 9; i++) {
+        const k = i / 8, y = hz + 12 + Math.pow(k, 1.45) * 210, amp = 1.2 + k * 6, wl = 0.03 - k * 0.018, sp = (0.5 + k * 0.5) * (i % 2 ? 1 : -1);
+        c.beginPath(); c.moveTo(0, y);
+        for (let x = 0; x <= SCW + 3; x += 3) c.lineTo(x, y + Math.sin(x * wl + t * sp + i * 1.7) * amp + Math.sin(x * wl * 2.1 - t * sp * 0.7) * amp * 0.4);
+        c.lineTo(SCW, 450); c.lineTo(0, 450); c.closePath();
+        c.fillStyle = tnc(mixc([70, 124, 152], [124, 188, 194], k), 0.9); c.fill();
+        if (i > 1) { c.strokeStyle = "rgba(255,255,255," + (0.12 + k * 0.2) + ")"; c.lineWidth = 0.8 + k; c.beginPath(); for (let x = 0; x <= SCW + 3; x += 3) { const yy = y + Math.sin(x * wl + t * sp + i * 1.7) * amp + Math.sin(x * wl * 2.1 - t * sp * 0.7) * amp * 0.4; if (x === 0) c.moveTo(x, yy); else c.lineTo(x, yy); } c.stroke(); }
+      }
+      // shore
+      const tide = Math.sin(t * 0.55) * 14, ey = 440 + tide;
+      c.fillStyle = tn("#e5d3aa"); c.fillRect(0, 444, SCW, 60);
+      c.fillStyle = tn("#c8b48a", 0.8); c.beginPath(); c.moveTo(0, SCH); c.lineTo(0, ey + 8); for (let x = 0; x <= SCW + 4; x += 4) c.lineTo(x, ey + 8 + Math.sin(x * 0.03 + t * 0.4) * 3); c.lineTo(SCW, SCH); c.closePath(); c.fill();
+      c.fillStyle = tnc([118, 178, 190], 0.92); c.beginPath(); c.moveTo(0, 430); for (let x = 0; x <= SCW + 4; x += 4) c.lineTo(x, ey + Math.sin(x * 0.03 + t * 0.4) * 3); c.lineTo(SCW, 430); c.closePath(); c.fill();
+      c.strokeStyle = "rgba(255,255,255,.6)"; c.lineWidth = 2.2; c.beginPath(); for (let x = 0; x <= SCW + 4; x += 4) { const yy = ey + Math.sin(x * 0.03 + t * 0.4) * 3; if (x === 0) c.moveTo(x, yy); else c.lineTo(x, yy); } c.stroke();
+      this.gl.forEach(g => { const x = ((t * 22 + g.o) % 520) - 60; bird(c, x, g.y + Math.sin(t * 0.7 + g.o) * 6, 6, Math.sin(t * 2.6 + g.o) * 0.5, tn("#f4f4f4", 0.9)); });
+    } },
+
+  { id: "skyline", name: "City skyline", snd: "city", desc: "A city skyline with birds crossing the sky now and then",
+    init() {
+      const r = mkRng(63); this.ly = [];
+      [{ base: 350, col: "#a9b8cc", n: 0.9, h: [40, 120] }, { base: 410, col: "#8393ad", n: 1, h: [50, 140] }, { base: 480, col: "#5b6b86", n: 1.1, h: [60, 150] }].forEach((cfg, li) => {
+        const arr = []; let x = -10;
+        while (x < SCW + 20) { const w = 22 + r() * 40, h = cfg.h[0] + r() * (cfg.h[1] - cfg.h[0]); const wins = []; for (let wy = cfg.base - h + 10; wy < cfg.base - 8; wy += 11) for (let wx = x + 5; wx < x + w - 6; wx += 9) wins.push({ x: wx, y: wy, on: r() < 0.45, tg: r() * 40 }); arr.push({ x: x, w: w, h: h, wins: wins, ant: r() < 0.25 }); x += w + r() * 3; }
+        this.ly.push({ base: cfg.base, col: cfg.col, b: arr });
+      });
+      this.flocks = []; this.nextF = 2; this.cl = [{ x: 70, y: 80, s: 1, v: 2 }, { x: 290, y: 130, s: 0.8, v: 1.4 }];
+    },
+    draw(c, t, dt) {
+      skyFill(c); starsDraw(c, t);
+      orb(c, 210, L.dark > 0.9 ? 105 : L.dark > 0.3 ? 250 : 215, L.dark > 0.9 ? 15 : 28);
+      this.cl.forEach(q => { q.x += q.v * dt; if (q.x > SCW + 60) q.x = -60; cloud(c, q.x, q.y, q.s, L.dark > 0.9 ? 0.4 : 0.6); });
+      this.ly.forEach((ly, li) => {
+        ly.b.forEach(b => {
+          c.fillStyle = tn(ly.col); c.fillRect(b.x, ly.base - b.h, b.w, b.h + 140);
+          if (b.ant) { c.fillRect(b.x + b.w / 2 - 1, ly.base - b.h - 18, 2, 18); if (L.dark > 0.3 && Math.sin(t * 1.5 + b.x) > 0) { glow(c, b.x + b.w / 2, ly.base - b.h - 18, 8, [255, 90, 80], 0.8); } }
+          b.wins.forEach(w => { if (L.dark > 0.3) { w.tg -= dt; if (w.tg <= 0) { w.on = Math.random() < 0.5; w.tg = 12 + Math.random() * 40; } } c.fillStyle = L.dark > 0.3 ? (w.on ? "rgba(255,218,140," + (0.85 * L.dark) + ")" : tn("#41506b", 0.0)) : tn("#d3dde9", 0.5); c.fillRect(w.x, w.y, 4, 6); });
+        });
+      });
+      const hz = c.createLinearGradient(0, 400, 0, SCH); hz.addColorStop(0, "rgba(255,255,255,0)"); hz.addColorStop(1, tnc([60, 70, 92], 0.45)); c.fillStyle = hz; c.fillRect(0, 400, SCW, 100);
+      this.nextF -= dt;
+      if (this.nextF <= 0) { const n = Math.random() < 0.3 ? 1 : 3 + ((Math.random() * 6) | 0), dir = Math.random() < 0.5 ? 1 : -1; this.flocks.push({ x: dir > 0 ? -40 : SCW + 40, y: 70 + Math.random() * 170, d: dir, v: 26 + Math.random() * 14, n: n, ph: Math.random() * 6 }); this.nextF = 9 + Math.random() * 10; }
+      for (let i = this.flocks.length - 1; i >= 0; i--) {
+        const f = this.flocks[i]; f.x += f.d * f.v * dt;
+        for (let k = 0; k < f.n; k++) { const row = Math.ceil(k / 2), side = k % 2 ? 1 : -1; const bx = f.x - f.d * row * 15 + Math.sin(t * 0.7 + k) * 1.5, by = f.y + (k === 0 ? 0 : side * row * 8) + Math.sin(t * 0.9 + f.ph + k) * 4; bird(c, bx, by, 9, Math.sin(t * 5.2 + k * 1.7 + f.ph) * 0.9, tn("#26303f", 0.85)); }
+        if ((f.d > 0 && f.x > SCW + 120) || (f.d < 0 && f.x < -120)) this.flocks.splice(i, 1);
+      }
+    } },
+
+  { id: "forest", name: "Forest", snd: "forest", desc: "Tall trees, light through the leaves and a soft rustle",
+    init() {
+      const r = mkRng(77); this.t0 = []; this.t1 = []; this.t2 = []; this.cn = []; this.cf = []; this.lv = []; this.fr = []; this.ff = mkFlies(9, 26, 250, 470);
+      for (let i = 0; i < 10; i++) this.t0.push({ x: 10 + i * 42 + r() * 20, w: 7 + r() * 7, ph: r() * 6 });
+      for (let i = 0; i < 6; i++) this.t1.push({ x: 30 + i * 70 + r() * 30, w: 16 + r() * 10, ph: r() * 6 });
+      for (let i = 0; i < 4; i++) this.t2.push({ x: -10 + i * 120 + r() * 60, w: 34 + r() * 16, ph: r() * 6 });
+      for (let i = 0; i < 46; i++) this.cn.push({ x: r() * SCW, y: r() * 120, r: 26 + r() * 30, g: r(), p: r() * 6.28 });
+      for (let i = 0; i < 34; i++) this.cf.push({ x: r() * SCW, y: -6 + r() * 80, r: 28 + r() * 36, g: r(), p: r() * 6.28 });
+      for (let i = 0; i < 18; i++) this.lv.push({ x: r() * SCW, y: r() * SCH, s: 3 + r() * 3, ph: r() * 6.28, v: 12 + r() * 14, c: r() });
+      for (let i = 0; i < 16; i++) this.fr.push({ x: r() * SCW, y: 440 + r() * 60, n: 7, l: 28 + r() * 30, ph: r() * 6.28 });
+    },
+    draw(c, t, dt) {
+      skyFill(c, 0, 0.62);
+      const gs = gust(t);
+      const trunk = (a, col, alpha, h0) => a.forEach(q => { const sw = Math.sin(t * 0.25 + q.ph) * 1.5 * (1 + gs); c.fillStyle = tn(col, alpha); c.beginPath(); c.moveTo(q.x - q.w / 2, SCH); c.lineTo(q.x - q.w / 2 * 0.8 + sw, h0); c.lineTo(q.x + q.w / 2 * 0.8 + sw, h0); c.lineTo(q.x + q.w / 2, SCH); c.closePath(); c.fill(); });
+      trunk(this.t0, "#6d8a70", 0.55, 0);
+      this.cn.forEach(b => { const j = Math.sin(t * 1.7 + b.p * 3) * gs * 2.2 + Math.sin(t * 0.5 + b.p) * 1.2; c.fillStyle = tn(["#7fa57a", "#8db388", "#6e9970"][(b.g * 3) | 0], 0.55); c.beginPath(); c.arc(b.x + j, b.y + 10 + j * 0.3, b.r, 0, 6.283); c.fill(); });
+      trunk(this.t1, "#4d6a52", 0.9, 0);
+      // light rays
+      for (let i = 0; i < 5; i++) { const a = (0.05 + 0.05 * Math.sin(t * 0.4 + i * 1.7)) * (1 - L.dark * 0.85) + L.dark * 0.018; const x0 = 200 + i * 44; c.fillStyle = L.dark > 0.9 ? "rgba(180,200,255," + a + ")" : "rgba(255,244,200," + a + ")"; c.beginPath(); c.moveTo(x0, 0); c.lineTo(x0 + 34, 0); c.lineTo(x0 - 130 + 34, SCH); c.lineTo(x0 - 130 - 30, SCH); c.closePath(); c.fill(); }
+      this.cf.forEach(b => { const j = Math.sin(t * 2.1 + b.p * 3) * gs * 2.8 + Math.sin(t * 0.6 + b.p) * 1.4; c.fillStyle = tn(["#3f7045", "#4a7d4e", "#356039"][(b.g * 3) | 0], 0.95); c.beginPath(); c.arc(b.x + j, b.y + j * 0.3, b.r, 0, 6.283); c.fill(); });
+      trunk(this.t2, "#3a4a38", 1, 40);
+      const gr = c.createLinearGradient(0, 400, 0, SCH); gr.addColorStop(0, tnc([200, 225, 200], 0)); gr.addColorStop(1, tnc([40, 70, 50], 0.9)); c.fillStyle = gr; c.fillRect(0, 400, SCW, 100);
+      this.fr.forEach(f => { c.strokeStyle = tn("#3c7a47"); c.lineWidth = 2; c.lineCap = "round"; for (let k = 0; k < f.n; k++) { const a = -Math.PI / 2 + (k - (f.n - 1) / 2) * 0.32 + Math.sin(t * 0.9 + f.ph + k) * 0.05 * (1 + gs * 2); c.beginPath(); c.moveTo(f.x, f.y); c.quadraticCurveTo(f.x + Math.cos(a) * f.l * 0.6, f.y + Math.sin(a) * f.l * 0.6 - 4, f.x + Math.cos(a + 0.3) * f.l, f.y + Math.sin(a + 0.3) * f.l + 6); c.stroke(); } });
+      c.fillStyle = "rgba(255,255,255," + (0.05 * (1 - L.dark * 0.5)) + ")"; for (let i = 0; i < 3; i++) { const x = ((t * (4 + i) + i * 150) % 560) - 80; c.beginPath(); c.ellipse(x, 400 + i * 24, 120, 14, 0, 0, 6.283); c.fill(); }
+      this.lv.forEach(v => { v.y += v.v * dt; v.x += (Math.sin(t * 0.8 + v.ph) * 14 + gs * 18) * dt; if (v.y > SCH + 10) { v.y = -10; v.x = Math.random() * SCW; } if (v.x > SCW + 10) v.x = -10; c.save(); c.translate(v.x, v.y); c.rotate(Math.sin(t * 1.4 + v.ph) * 1.1 + v.ph); c.fillStyle = tn(v.c < 0.2 ? "#c99a3b" : v.c < 0.6 ? "#8db04a" : "#5f9a4a"); c.beginPath(); c.ellipse(0, 0, v.s, v.s * 0.5, 0, 0, 6.283); c.fill(); c.restore(); });
+      fireflies(c, t, this.ff);
+    } },
+
+  { id: "washer", name: "Washing machine", snd: "washer", desc: "Clothes tumbling and sloshing behind the glass door of a washing machine",
+    init() {
+      const r = mkRng(31); this.items = []; this.bub = []; this.dr = []; this.sp = [];
+      const cols = ["#e9eef5", "#5b8fd0", "#d9534f", "#f2c94c", "#7fb069", "#f4f1ea", "#b59ad8", "#3f4a63", "#f08a5d", "#9ed0d8", "#c9d0da", "#e58fb0"];
+      for (let i = 0; i < 12; i++) { const sk = []; for (let k = 0; k < 8; k++) sk.push(0.78 + r() * 0.44); this.items.push({ phi: (r() - 0.5) * 2.6, rr: 50 + r() * 40, sz: 27 + r() * 17, c: cols[i], ph: r() * 6.28, rot: r() * 6.28, stripe: r() < 0.3, sk: sk, el: 0.5 + r() * 0.6, mode: 0, x: 0, y: 0, vx: 0, vy: 0, th: 0.9 + r() * 0.9, vr: 0.7 + r() * 0.35 }); }
+      for (let i = 0; i < 50; i++) this.bub.push({ x: r() * 250 - 125, y: r() * 120, r: 1.6 + r() * 4.6, ph: r() * 6.28, v: 6 + r() * 12 });
+      for (let i = 0; i < 14; i++) this.dr.push({ a: r() * 6.283, d: 30 + r() * 95, r: 1.4 + r() * 3 });
+      this.dir = 1; this.tm = 0; this.ang = 0; this.wv = 1;
+    },
+    draw(c, t, dt) {
+      const cx = 200, cy = 292, R = 150, GR = 122;
+      // room and machine body
+      c.fillStyle = tn("#c7ced8"); c.fillRect(0, 0, SCW, SCH);
+      let g = c.createLinearGradient(14, 0, 386, 0); g.addColorStop(0, tn("#e4e8ee")); g.addColorStop(0.08, tn("#f7f9fb")); g.addColorStop(0.92, tn("#f0f3f6")); g.addColorStop(1, tn("#d3d9e1"));
+      rrect(c, 12, 12, 376, 476, 26); c.fillStyle = g; c.fill(); c.strokeStyle = tn("#aeb7c2"); c.lineWidth = 1.5; c.stroke();
+      g = c.createLinearGradient(0, 12, 0, 120); g.addColorStop(0, "rgba(255,255,255,.7)"); g.addColorStop(1, "rgba(255,255,255,0)"); rrect(c, 14, 14, 372, 110, 24); c.fillStyle = g; c.fill();
+      c.strokeStyle = tn("#c3cad4"); c.lineWidth = 1.2; c.beginPath(); c.moveTo(26, 102); c.lineTo(374, 102); c.stroke();
+      // control strip
+      rrect(c, 30, 28, 340, 64, 16); g = c.createLinearGradient(0, 28, 0, 92); g.addColorStop(0, tn("#e9edf2")); g.addColorStop(1, tn("#d6dce4")); c.fillStyle = g; c.fill(); c.strokeStyle = tn("#bfc7d1"); c.lineWidth = 1; c.stroke();
+      rrect(c, 44, 40, 124, 40, 9); c.fillStyle = tn("#1d2531"); c.fill();
+      c.strokeStyle = "rgba(120,220,255," + (0.55 + 0.25 * Math.sin(t * 1.6)) + ")"; c.lineWidth = 2.2; c.lineCap = "round";
+      for (let k = 0; k < 3; k++) { c.beginPath(); for (let x = 0; x <= 40; x += 2) { const yy = 52 + k * 8 + Math.sin(x * 0.28 + t * 3 - k) * 2; if (x === 0) c.moveTo(70 + x, yy); else c.lineTo(70 + x, yy); } c.stroke(); }
+      glow(c, 106, 60, 70, [120, 220, 255], 0.1);
+      g = c.createRadialGradient(296, 52, 2, 300, 60, 24); g.addColorStop(0, tn("#ffffff")); g.addColorStop(1, tn("#b9c1cc")); c.fillStyle = g; c.beginPath(); c.arc(300, 60, 23, 0, 6.283); c.fill(); c.strokeStyle = tn("#8f99a6"); c.lineWidth = 1.4; c.stroke();
+      c.strokeStyle = tn("#4b5563"); c.lineWidth = 3.2; c.beginPath(); c.moveTo(300, 60); c.lineTo(300 + Math.cos(-1.9) * 15, 60 + Math.sin(-1.9) * 15); c.stroke();
+      [[196, "#58c46f"], [214, "#cfd6de"], [232, "#cfd6de"]].forEach((q, i) => { c.fillStyle = tn(q[1]); c.beginPath(); c.arc(q[0], 60, 4.6, 0, 6.283); c.fill(); if (i === 0) glow(c, q[0], 60, 14, [90, 230, 120], 0.4 + 0.15 * Math.sin(t * 2)); });
+      // door frame (chrome) and gasket
+      c.fillStyle = "rgba(0,0,0,.16)"; c.beginPath(); c.arc(cx + 3, cy + 6, R + 13, 0, 6.283); c.fill();
+      g = c.createLinearGradient(cx - R, cy - R, cx + R, cy + R); g.addColorStop(0, tn("#fbfcfd")); g.addColorStop(0.35, tn("#c5ccd6")); g.addColorStop(0.7, tn("#eef1f5")); g.addColorStop(1, tn("#a3acb9"));
+      c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R + 12, 0, 6.283); c.fill();
+      g = c.createLinearGradient(cx - R, cy + R, cx + R, cy - R); g.addColorStop(0, tn("#dfe4ea")); g.addColorStop(1, tn("#b0b9c5")); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R - 2, 0, 6.283); c.fill();
+      c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, R + 8, 3.5, 4.9); c.stroke();
+      c.strokeStyle = tn("#8f99a6"); c.lineWidth = 1.4; c.beginPath(); c.arc(cx, cy, R - 4, 0, 6.283); c.stroke();
+      g = c.createRadialGradient(cx, cy, GR, cx, cy, GR + 22); g.addColorStop(0, tn("#1c222b")); g.addColorStop(0.55, tn("#323b47")); g.addColorStop(1, tn("#1f2530")); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, GR + 22, 0, 6.283); c.fill();
+      c.strokeStyle = "rgba(255,255,255,.14)"; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, GR + 16, 3.6, 4.7); c.stroke();
+      // hinge and latch
+      [[cx - R - 12, cy - 70], [cx - R - 12, cy + 52]].forEach(q => { rrect(c, q[0], q[1], 9, 26, 3); c.fillStyle = tn("#9aa4b1"); c.fill(); });
+      rrect(c, cx + R + 1, cy - 14, 10, 30, 4); c.fillStyle = tn("#8f99a6"); c.fill();
+      // drum
+      this.tm += dt; if (this.tm > 14) { this.tm = 0; this.dir *= -1; }
+      this.wv += (this.dir - this.wv) * Math.min(1, dt * 0.7); this.ang += this.wv * dt * 0.9;
+      c.save(); c.beginPath(); c.arc(cx, cy, GR, 0, 6.283); c.clip();
+      g = c.createRadialGradient(cx - 10, cy - 30, 8, cx, cy, GR); g.addColorStop(0, tn("#7e8aa0")); g.addColorStop(0.6, tn("#46526a")); g.addColorStop(1, tn("#1b222e")); c.fillStyle = g; c.fillRect(cx - GR, cy - GR, GR * 2, GR * 2);
+      glow(c, cx, cy - 36, 135, [255, 240, 196], 0.14 + 0.3 * L.dark);
+      for (let ring = 1; ring <= 7; ring++) { const rr = ring * 17, n = 5 + ring * 5; for (let k = 0; k < n; k++) { const a = k / n * 6.283 + this.ang + ring * 0.2, hx = cx + Math.cos(a) * rr, hy = cy + Math.sin(a) * rr; c.fillStyle = "rgba(8,12,20,.5)"; c.beginPath(); c.arc(hx, hy, 2.5, 0, 6.283); c.fill(); c.fillStyle = "rgba(255,255,255,.12)"; c.beginPath(); c.arc(hx + 0.6, hy + 1.1, 2.1, 0, 3.14); c.fill(); } }
+      g = c.createRadialGradient(cx - 4, cy - 4, 2, cx, cy, 20); g.addColorStop(0, tn("#d7dde5")); g.addColorStop(1, tn("#6f7b8d")); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, 18, 0, 6.283); c.fill();
+      for (let k = 0; k < 3; k++) { c.save(); c.translate(cx, cy); c.rotate(this.ang + k * 2.0944); const bg = c.createLinearGradient(0, -14, 0, 14); bg.addColorStop(0, tn("#b9c3d1")); bg.addColorStop(1, tn("#5c6778")); c.fillStyle = bg; c.beginPath(); c.moveTo(76, -8); c.lineTo(GR + 6, -16); c.lineTo(GR + 6, 16); c.lineTo(76, 8); c.closePath(); c.fill(); c.strokeStyle = "rgba(255,255,255,.3)"; c.lineWidth = 1; c.beginPath(); c.moveTo(78, -8); c.lineTo(GR, -15); c.stroke(); c.restore(); }
+      // clothes physics: ride the wall, lift, fall back into the water
+      const lvl = cy + 52 + Math.sin(t * 0.8) * 4 + Math.sin(t * 0.37) * 3, tilt = Math.sin(t * 0.55 + this.dir) * 0.08;
+      this.items.forEach(it => {
+        it.rot += this.wv * dt * (0.5 + it.el);
+        if (it.mode === 0) {
+          it.phi += this.wv * it.vr * dt;
+          it.x = cx + Math.sin(it.phi) * it.rr; it.y = cy + Math.cos(it.phi) * it.rr * 0.96;
+          if (Math.abs(it.phi) > it.th && it.phi * this.wv > 0) { it.mode = 1; const sg = this.wv > 0 ? 1 : -1; it.vx = Math.cos(it.phi) * it.rr * Math.abs(this.wv) * it.vr * sg * 0.9; it.vy = -Math.sin(it.phi) * it.rr * Math.abs(this.wv) * it.vr * sg * 0.9; }
+        } else {
+          it.vy += 300 * dt; it.x += it.vx * dt; it.y += it.vy * dt;
+          const lim = Math.sqrt(Math.max(1, (GR - 20) * (GR - 20) - (it.x - cx) * (it.x - cx)));
+          if (it.y > cy + Math.min(lim, 70) - it.sz * 0.2 && it.vy > 0) { it.mode = 0; it.phi = (Math.random() - 0.5) * 1.8; it.rr = 48 + Math.random() * 42; it.th = 0.9 + Math.random() * 0.9; if (it.y > lvl - 10) for (let k = 0; k < 7; k++) this.sp.push({ x: it.x, y: lvl, vx: (Math.random() - 0.5) * 70, vy: -30 - Math.random() * 60, life: 1 }); }
+          if (Math.hypot(it.x - cx, it.y - cy) > GR - 10) { const d = Math.hypot(it.x - cx, it.y - cy); it.x = cx + (it.x - cx) / d * (GR - 10); it.y = cy + (it.y - cy) / d * (GR - 10); it.vx *= -0.3; }
+        }
+      });
+      this.items.slice().sort((a, b) => a.y - b.y).forEach(it => {
+        c.save(); c.translate(it.x, it.y + Math.sin(t * 2 + it.ph) * 1.5); c.rotate(it.rot);
+        const n = it.sk.length, P = [];
+        for (let k = 0; k < n; k++) { const a0 = k / n * 6.283, rr = it.sz * it.sk[k] * (1 + 0.14 * Math.sin(t * 1.7 + k * 1.3 + it.ph)); P.push([Math.cos(a0) * rr * 1.15, Math.sin(a0) * rr * 0.8]); }
+        const path = () => { c.beginPath(); c.moveTo((P[0][0] + P[n - 1][0]) / 2, (P[0][1] + P[n - 1][1]) / 2); for (let k = 0; k < n; k++) { const q = P[k], nx = P[(k + 1) % n]; c.quadraticCurveTo(q[0], q[1], (q[0] + nx[0]) / 2, (q[1] + nx[1]) / 2); } c.closePath(); };
+        const base = rgbOf(it.c), lo = mixc(base, [0, 0, 0], 0.28), hi = mixc(base, [255, 255, 255], 0.3);
+        c.save(); c.translate(2, 3); path(); c.fillStyle = "rgba(0,0,0,.28)"; c.fill(); c.restore();
+        const fg = c.createLinearGradient(-it.sz, -it.sz * 0.8, it.sz, it.sz * 0.8); fg.addColorStop(0, tnc(hi)); fg.addColorStop(0.6, tnc(base)); fg.addColorStop(1, tnc(lo));
+        path(); c.fillStyle = fg; c.fill(); c.strokeStyle = "rgba(0,0,0,.16)"; c.lineWidth = 1.1; c.stroke();
+        c.save(); path(); c.clip();
+        if (it.stripe) { c.strokeStyle = "rgba(255,255,255,.6)"; c.lineWidth = 3.4; for (let k = -3; k <= 3; k++) { c.beginPath(); c.moveTo(-it.sz * 1.2, k * 8); c.quadraticCurveTo(0, k * 8 + 5, it.sz * 1.2, k * 8 + 1); c.stroke(); } }
+        c.strokeStyle = "rgba(0,0,0,.14)"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-it.sz * 0.7, -it.sz * 0.1); c.quadraticCurveTo(0, it.sz * 0.35, it.sz * 0.7, -it.sz * 0.15); c.stroke();
+        c.strokeStyle = "rgba(255,255,255,.28)"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-it.sz * 0.6, -it.sz * 0.3); c.quadraticCurveTo(0, it.sz * 0.1, it.sz * 0.6, -it.sz * 0.35); c.stroke();
+        c.restore(); c.restore();
+      });
+      // water
+      const wy = x => lvl + x * tilt + Math.sin(x * 0.05 + t * 2.1) * 4.5 + Math.sin(x * 0.11 - t * 1.3) * 2.2;
+      c.beginPath(); c.moveTo(cx - GR, cy + GR); for (let x = -GR; x <= GR; x += 3) c.lineTo(cx + x, wy(x)); c.lineTo(cx + GR, cy + GR); c.closePath();
+      g = c.createLinearGradient(0, lvl - 8, 0, cy + GR); g.addColorStop(0, "rgba(140,196,240,.38)"); g.addColorStop(1, "rgba(60,110,170,.58)"); c.fillStyle = g; c.fill();
+      c.strokeStyle = "rgba(255,255,255,.6)"; c.lineWidth = 1.6; c.beginPath(); for (let x = -GR; x <= GR; x += 3) { if (x === -GR) c.moveTo(cx + x, wy(x)); else c.lineTo(cx + x, wy(x)); } c.stroke();
+      c.strokeStyle = "rgba(255,255,255,.18)"; c.lineWidth = 1; c.beginPath(); for (let x = -GR; x <= GR; x += 3) { const yy = wy(x) + 9 + Math.sin(x * 0.08 - t * 1.7) * 2; if (x === -GR) c.moveTo(cx + x, yy); else c.lineTo(cx + x, yy); } c.stroke();
+      this.bub.forEach(b => { b.y -= b.v * dt * 0.6; if (b.y < -30) b.y = 100; const sx = cx + b.x + Math.sin(t * 0.8 + b.ph) * 6, sy = wy(b.x) + 4 - b.y * 0.45 + Math.sin(t + b.ph) * 2; c.fillStyle = "rgba(255,255,255,.22)"; c.beginPath(); c.arc(sx, sy, b.r, 0, 6.283); c.fill(); c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = 0.8; c.stroke(); c.fillStyle = "rgba(255,255,255,.95)"; c.beginPath(); c.arc(sx - b.r * 0.32, sy - b.r * 0.32, Math.max(0.5, b.r * 0.24), 0, 6.283); c.fill(); });
+      for (let i = this.sp.length - 1; i >= 0; i--) { const q = this.sp[i]; q.vy += 260 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.life -= dt * 1.6; if (q.life <= 0) { this.sp.splice(i, 1); continue; } c.fillStyle = "rgba(255,255,255," + (0.8 * q.life) + ")"; c.beginPath(); c.arc(q.x, q.y, 1.8, 0, 6.283); c.fill(); }
+      c.restore();
+      // glass: reflections, droplets, rim shadow
+      c.save(); c.beginPath(); c.arc(cx, cy, GR, 0, 6.283); c.clip();
+      g = c.createLinearGradient(cx - GR, cy - GR, cx + GR * 0.4, cy + GR * 0.4); g.addColorStop(0, "rgba(255,255,255,.28)"); g.addColorStop(0.5, "rgba(255,255,255,.05)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(cx - GR, cy - GR, GR * 2, GR * 2);
+      c.save(); c.translate(cx, cy); c.rotate(-0.6); g = c.createLinearGradient(-GR, 0, GR, 0); g.addColorStop(0.28, "rgba(255,255,255,0)"); g.addColorStop(0.4, "rgba(255,255,255,.16)"); g.addColorStop(0.5, "rgba(255,255,255,0)"); g.addColorStop(0.58, "rgba(255,255,255,.1)"); g.addColorStop(0.64, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(-GR, -GR, GR * 2, GR * 2); c.restore();
+      g = c.createRadialGradient(cx, cy, GR * 0.7, cx, cy, GR); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.28)"); c.fillStyle = g; c.fillRect(cx - GR, cy - GR, GR * 2, GR * 2);
+      this.dr.forEach(d => dropShape(c, cx + Math.cos(d.a) * d.d, cy + Math.sin(d.a) * d.d, d.r, 0.85));
+      c.restore();
+      c.strokeStyle = "rgba(255,255,255,.7)"; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.arc(cx, cy, GR - 12, 3.45, 4.3); c.stroke();
+      c.lineWidth = 2.6; c.beginPath(); c.arc(cx, cy, GR - 12, 4.45, 4.7); c.stroke();
+      c.lineWidth = 1.6; c.strokeStyle = "rgba(255,255,255,.4)"; c.beginPath(); c.arc(cx, cy, GR - 22, 0.3, 0.9); c.stroke();
+      if (L.dark > 0.3) { c.fillStyle = "rgba(10,14,28," + (0.26 * L.dark) + ")"; c.fillRect(0, 0, SCW, SCH); glow(c, cx, cy, 150, [255, 230, 170], 0.22 * L.dark); }
+    } },
+
+  { id: "dish", name: "Dishwasher", snd: "dish", desc: "Inside a dishwasher, spray arms turning and water washing over plates, glasses and cutlery",
+    init() {
+      const r = mkRng(52); this.pt = []; this.st = []; this.dp = [];
+      for (let i = 0; i < 18; i++) this.st.push({ x: 46 + r() * 308, y: r() * SCH, v: 22 + r() * 44, l: 26 + r() * 60 });
+      for (let i = 0; i < 30; i++) this.dp.push({ x: 40 + r() * 320, y: 100 + r() * 300, r: 0.8 + r() * 1.6 });
+      this.cut = []; for (let i = 0; i < 12; i++) this.cut.push({ x: 284 + (i % 6) * 13.5 + (i > 5 ? 6 : 0), h: 40 + r() * 22, k: i % 3, ph: r() * 6.28 });
+      this.a1 = 0; this.a2 = 1.5;
+      const dpr = 2, cv = document.createElement("canvas"); cv.width = SCW * dpr; cv.height = SCH * dpr; const cc = cv.getContext("2d"); cc.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.paintStatic(cc); this.bg = cv;
+    },
+    paintStatic(c) {
+      // steel back wall with brushed texture and lamp light
+      let g = c.createLinearGradient(0, 0, 0, SCH); g.addColorStop(0, tn("#98a5b6")); g.addColorStop(0.5, tn("#7f8c9e")); g.addColorStop(1, tn("#5a667a")); c.fillStyle = g; c.fillRect(0, 0, SCW, SCH);
+      c.strokeStyle = "rgba(255,255,255,.05)"; c.lineWidth = 1; for (let y = 0; y < SCH; y += 3) { c.beginPath(); c.moveTo(0, y + 0.5); c.lineTo(SCW, y + 0.5); c.stroke(); }
+      glow(c, 200, 120, 300, [255, 250, 238], 0.45);
+      // side walls in perspective
+      g = c.createLinearGradient(0, 0, 44, 0); g.addColorStop(0, tn("#313b4b")); g.addColorStop(1, tn("#667388")); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(44, 26); c.lineTo(44, SCH - 30); c.lineTo(0, SCH); c.closePath(); c.fill();
+      g = c.createLinearGradient(SCW, 0, SCW - 44, 0); g.addColorStop(0, tn("#313b4b")); g.addColorStop(1, tn("#667388")); c.fillStyle = g; c.beginPath(); c.moveTo(SCW, 0); c.lineTo(SCW - 44, 26); c.lineTo(SCW - 44, SCH - 30); c.lineTo(SCW, SCH); c.closePath(); c.fill();
+      g = c.createLinearGradient(0, 0, 0, 26); g.addColorStop(0, tn("#4a5568")); g.addColorStop(1, tn("#7c889c")); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(SCW, 0); c.lineTo(SCW - 44, 26); c.lineTo(44, 26); c.closePath(); c.fill();
+      g = c.createLinearGradient(0, SCH - 30, 0, SCH); g.addColorStop(0, tn("#4d596c")); g.addColorStop(1, tn("#2c3544")); c.fillStyle = g; c.beginPath(); c.moveTo(44, SCH - 30); c.lineTo(SCW - 44, SCH - 30); c.lineTo(SCW, SCH); c.lineTo(0, SCH); c.closePath(); c.fill();
+      // racks
+      const rack = (y, up) => { c.lineCap = "round"; [[0, "#2c3544", 3.4], [-1, "#dde3ea", 1.6]].forEach(q => { c.strokeStyle = tn(q[1]); c.lineWidth = q[2]; c.beginPath(); c.moveTo(46, y + q[0]); c.lineTo(SCW - 46, y + q[0]); c.stroke(); c.beginPath(); c.moveTo(50, y + 9 + q[0]); c.lineTo(SCW - 50, y + 9 + q[0]); c.stroke(); }); c.strokeStyle = tn("#cdd4dd"); c.lineWidth = 1.5; for (let x = 54; x < SCW - 50; x += 17) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + (up ? 0 : 3), y - (up ? 58 : 86)); c.stroke(); } };
+      const shadow = (x, y, rx) => { c.fillStyle = "rgba(0,0,0,.22)"; c.beginPath(); c.ellipse(x, y, rx, 4, 0, 0, 6.283); c.fill(); };
+      const glass = (x, y, w, h) => { shadow(x + w / 2 + 3, y + h, w * 0.7); const gg = c.createLinearGradient(x, 0, x + w, 0); gg.addColorStop(0, "rgba(235,246,255,.62)"); gg.addColorStop(0.3, "rgba(210,230,245,.22)"); gg.addColorStop(0.7, "rgba(200,222,240,.2)"); gg.addColorStop(1, "rgba(240,250,255,.6)"); rrect(c, x, y, w, h, 6); c.fillStyle = gg; c.fill(); c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 1.3; c.stroke(); c.fillStyle = "rgba(255,255,255,.75)"; c.fillRect(x + 5, y + 8, 2.6, h - 22); c.fillStyle = "rgba(255,255,255,.3)"; c.fillRect(x + 2, y + h - 9, w - 4, 7); c.fillStyle = "rgba(255,255,255,.5)"; c.beginPath(); c.ellipse(x + w / 2, y + 2, w / 2 - 1, 2.4, 0, 0, 6.283); c.fill(); };
+      const mug = (x, y, w, h, col) => { shadow(x + w / 2 + 3, y + h, w * 0.65); const base = rgbOf(col), gg = c.createLinearGradient(x, 0, x + w, 0); gg.addColorStop(0, tnc(mixc(base, [0, 0, 0], 0.25))); gg.addColorStop(0.35, tnc(mixc(base, [255, 255, 255], 0.28))); gg.addColorStop(1, tnc(mixc(base, [0, 0, 0], 0.3))); rrect(c, x, y, w, h, 7); c.fillStyle = gg; c.fill(); c.strokeStyle = tnc(mixc(base, [0, 0, 0], 0.1)); c.lineWidth = 5; c.beginPath(); c.arc(x + w + 2, y + h * 0.45, h * 0.24, -1.3, 1.3); c.stroke(); c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(x + w / 2, y + 2, w / 2 - 2, 3, 0, 0, 6.283); c.fill(); };
+      rack(212, true); rack(422, false);
+      glass(58, 108, 32, 100); mug(104, 148, 42, 60, "#e58fb0"); glass(166, 124, 30, 84); mug(212, 152, 42, 56, "#7fb0d8"); glass(274, 106, 32, 102); mug(318, 150, 38, 58, "#f2c94c");
+      // plates
+      for (let i = 0; i < 8; i++) { const x = 58 + i * 25; c.save(); c.translate(x, 374); c.rotate(0.05); c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.ellipse(5, 4, 8, 58, 0, 0, 6.283); c.fill(); const pg = c.createLinearGradient(-8, 0, 8, 0); pg.addColorStop(0, tn("#cfd6de")); pg.addColorStop(0.5, tn("#ffffff")); pg.addColorStop(1, tn("#c3ccd7")); c.beginPath(); c.ellipse(0, 0, 8, 58, 0, 0, 6.283); c.fillStyle = pg; c.fill(); c.strokeStyle = tn(i % 2 ? "#5f8fc8" : "#8aa3bf"); c.lineWidth = 2; c.stroke(); c.beginPath(); c.ellipse(-1, 0, 4.2, 46, 0, 0, 6.283); c.strokeStyle = "rgba(0,0,0,.1)"; c.lineWidth = 1; c.stroke(); c.restore(); }
+      // bowl
+      shadow(266, 416, 40); const bg2 = c.createLinearGradient(222, 0, 304, 0); bg2.addColorStop(0, tn("#d8c1a1")); bg2.addColorStop(0.4, tn("#fbf1e1")); bg2.addColorStop(1, tn("#cdb391")); c.beginPath(); c.moveTo(262, 358); c.quadraticCurveTo(302, 360, 306, 368); c.quadraticCurveTo(294, 416, 262, 416); c.quadraticCurveTo(230, 416, 218, 368); c.quadraticCurveTo(222, 360, 262, 358); c.closePath(); c.fillStyle = bg2; c.fill(); c.strokeStyle = tn("#b69a76"); c.lineWidth = 1.6; c.stroke(); c.beginPath(); c.ellipse(262, 366, 44, 8, 0, 0, 6.283); c.fillStyle = tn("#e9dcc6"); c.fill(); c.stroke();
+      // cutlery basket
+      rrect(c, 276, 432, 94, 56, 6); c.fillStyle = "rgba(170,182,198,.3)"; c.fill(); c.strokeStyle = tn("#cdd4dd"); c.lineWidth = 1.6; c.stroke(); for (let x = 288; x < 366; x += 12) { c.beginPath(); c.moveTo(x, 432); c.lineTo(x, 488); c.stroke(); }
+      // floor filter
+      c.fillStyle = tn("#2c3544"); c.beginPath(); c.ellipse(200, 478, 70, 9, 0, 0, 6.283); c.fill(); c.strokeStyle = "rgba(255,255,255,.18)"; c.lineWidth = 1; c.stroke();
+      // vignette
+      g = c.createRadialGradient(200, 250, 160, 200, 250, 330); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(5,8,16,.34)"); c.fillStyle = g; c.fillRect(0, 0, SCW, SCH);
+    },
+    jets(c, t, dt, ay, cxm, len, ang, top) {
+      const lh = len * Math.abs(Math.cos(ang)), dir = Math.sin(ang);
+      c.fillStyle = "rgba(0,0,0,.25)"; c.fillRect(cxm - lh, ay - 1, lh * 2, 8);
+      const ag = c.createLinearGradient(0, ay - 5, 0, ay + 4); ag.addColorStop(0, tn("#f1f4f8")); ag.addColorStop(0.5, tn("#9aa5b3")); ag.addColorStop(1, tn("#3b4554")); c.fillStyle = ag; rrect(c, cxm - lh, ay - 5, lh * 2, 9, 4); c.fill();
+      const hg = c.createRadialGradient(cxm - 2, ay - 3, 1, cxm, ay, 11); hg.addColorStop(0, tn("#ffffff")); hg.addColorStop(1, tn("#8d98a7")); c.fillStyle = hg; c.beginPath(); c.arc(cxm, ay, 10, 0, 6.283); c.fill();
+      c.lineCap = "round";
+      for (let k = -4; k <= 4; k++) {
+        const f = k / 4, x = cxm + f * lh, h = top - Math.abs(f) * 14 + Math.sin(t * 3 + k) * 5, dr = (f * 24 + dir * 30);
+        c.setLineDash([11, 7]); c.lineDashOffset = -t * 85;
+        c.strokeStyle = "rgba(190,225,255,.35)"; c.lineWidth = 6; c.beginPath(); c.moveTo(x, ay - 5); c.quadraticCurveTo(x + dr * 0.35, ay - h * 0.75, x + dr, ay - h); c.stroke();
+        c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 2.6; c.beginPath(); c.moveTo(x, ay - 5); c.quadraticCurveTo(x + dr * 0.35, ay - h * 0.75, x + dr, ay - h); c.stroke();
+        c.setLineDash([]);
+        if (Math.random() < dt * 6) this.pt.push({ x: x + dr, y: ay - h, vx: dr * 0.6 + (Math.random() - 0.5) * 34, vy: -20 - Math.random() * 24, life: 1 });
+      }
+    },
+    draw(c, t, dt) {
+      c.drawImage(this.bg, 0, 0, SCW, SCH);
+      // water film on the walls
+      c.lineCap = "round"; this.st.forEach(s => { s.y += s.v * dt; if (s.y > SCH + 60) { s.y = -60; s.x = 48 + Math.random() * 304; } const sg = c.createLinearGradient(0, s.y, 0, s.y + s.l); sg.addColorStop(0, "rgba(255,255,255,0)"); sg.addColorStop(0.7, "rgba(255,255,255,.4)"); sg.addColorStop(1, "rgba(255,255,255,.75)"); c.strokeStyle = sg; c.lineWidth = 2.2; c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(s.x, s.y + s.l); c.stroke(); c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.arc(s.x, s.y + s.l, 2, 0, 6.283); c.fill(); });
+      // droplets clinging to dishes
+      this.dp.forEach(d => { c.fillStyle = "rgba(255,255,255,.2)"; c.beginPath(); c.arc(d.x, d.y, d.r, 0, 6.283); c.fill(); c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.arc(d.x - d.r * 0.3, d.y - d.r * 0.3, d.r * 0.35, 0, 6.283); c.fill(); });
+      // light sweeping over the plates
+      for (let i = 0; i < 8; i++) { const sh = Math.pow(Math.max(0, Math.sin(t * 0.9 - i * 0.55)), 6); if (sh > 0.05) { c.fillStyle = "rgba(255,255,255," + (0.6 * sh) + ")"; c.beginPath(); c.ellipse(58 + i * 25 - 2, 360, 2.4, 30, 0.05, 0, 6.283); c.fill(); } }
+      for (let k = 0; k < 3; k++) { const x = [74, 181, 290][k], sp = Math.pow(Math.max(0, Math.sin(t * 0.7 + k * 2)), 25); if (sp > 0.1) { c.strokeStyle = "rgba(255,255,255," + sp + ")"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x, 130); c.lineTo(x, 144); c.moveTo(x - 7, 137); c.lineTo(x + 7, 137); c.stroke(); } }
+      // cutlery
+      this.cut.forEach(q => {
+        const x = q.x, top = 484 - q.h, sh = Math.pow(Math.max(0, Math.sin(t * 0.8 + q.ph)), 12);
+        const sg = c.createLinearGradient(x - 3, 0, x + 3, 0); sg.addColorStop(0, tn("#8e99a8")); sg.addColorStop(0.5, tn("#f3f6f9")); sg.addColorStop(1, tn("#8e99a8")); c.fillStyle = sg;
+        c.fillRect(x - 1.5, top + 10, 3, q.h - 10);
+        if (q.k === 0) { c.fillRect(x - 4.5, top, 9, 12); for (let k = -1; k <= 1; k++) c.fillRect(x + k * 3 - 0.7, top - 7, 1.5, 9); }
+        else if (q.k === 1) { c.beginPath(); c.ellipse(x, top + 3, 5, 8, 0, 0, 6.283); c.fill(); }
+        else { c.beginPath(); c.moveTo(x - 3, top + 12); c.quadraticCurveTo(x - 3.4, top - 6, x + 1.4, top - 9); c.lineTo(x + 3, top + 12); c.fill(); }
+        if (sh > 0.1) { c.fillStyle = "rgba(255,255,255," + sh + ")"; c.fillRect(x - 0.8, top + 6, 1.6, 16); }
+      });
+      this.a1 += dt * 1.3; this.jets(c, t, dt, 262, 200, 150, this.a1, 40);
+      this.a2 += dt * 1.8; this.jets(c, t, dt, 484, 160, 130, this.a2, 72);
+      for (let i = this.pt.length - 1; i >= 0; i--) { const p = this.pt[i]; p.vy += 170 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 0.5; if (p.life <= 0 || p.y > SCH) { this.pt.splice(i, 1); continue; } c.fillStyle = "rgba(255,255,255," + (0.9 * p.life) + ")"; c.beginPath(); c.arc(p.x, p.y, 2.2, 0, 6.283); c.fill(); }
+      if (this.pt.length > 260) this.pt.splice(0, this.pt.length - 260);
+      for (let i = 0; i < 4; i++) { const x = 90 + i * 85 + Math.sin(t * 0.3 + i) * 16, y = 130 - ((t * 9 + i * 35) % 110); c.fillStyle = "rgba(255,255,255,.045)"; c.beginPath(); c.ellipse(x, y + 60, 50, 28, 0, 0, 6.283); c.fill(); }
+      if (L.dark > 0.3) { c.fillStyle = "rgba(10,16,30," + (0.14 * L.dark) + ")"; c.fillRect(0, 0, SCW, SCH); glow(c, 200, 120, 220, [255, 244, 215], 0.2 * L.dark); }
+    } }
+];
+
+/* sound: gentle generated noise, only when the person taps Sound */
+const AUD = { ctx: null, chain: null, on: false };
+function audNoise(ctx, kind) {
+  const len = ctx.sampleRate * 3, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; if (kind === "brown") { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w; }
+  const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; return s;
+}
+function audBuild(kind) {
+  const ctx = AUD.ctx, out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination);
+  const nodes = [];
+  const lfo = (freq, depth, param) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = freq; g.gain.value = depth; o.connect(g); g.connect(param); o.start(); nodes.push(o); };
+  const layer = (nk, filters, gain) => { const s = audNoise(ctx, nk); let n = s; const gn = ctx.createGain(); gn.gain.value = gain; filters.forEach(f => { const b = ctx.createBiquadFilter(); b.type = f[0]; b.frequency.value = f[1]; if (f[2]) b.Q.value = f[2]; n.connect(b); n = b; }); n.connect(gn); gn.connect(out); s.start(); nodes.push(s); return gn; };
+  let peak = 0.5;
+  if (kind === "rain") { layer("white", [["highpass", 1200], ["lowpass", 8000]], 0.22); layer("brown", [["lowpass", 500]], 0.18); }
+  else if (kind === "ocean") { const g = layer("brown", [["lowpass", 700]], 0.35); lfo(0.11, 0.3, g.gain); const g2 = layer("white", [["bandpass", 1500, 0.6]], 0.05); lfo(0.11, 0.04, g2.gain); }
+  else if (kind === "traffic") { layer("brown", [["lowpass", 380]], 0.4); const g = layer("white", [["bandpass", 900, 0.5]], 0.025); lfo(0.07, 0.015, g.gain); }
+  else if (kind === "city") { layer("brown", [["lowpass", 300]], 0.3); const g = layer("white", [["bandpass", 500, 0.5]], 0.04); lfo(0.05, 0.03, g.gain); }
+  else if (kind === "forest") { const g = layer("white", [["bandpass", 1100, 0.7]], 0.05); lfo(0.09, 0.04, g.gain); const g2 = layer("brown", [["lowpass", 300]], 0.15); lfo(0.06, 0.08, g2.gain); }
+  else if (kind === "washer") { const g = layer("brown", [["lowpass", 450]], 0.4); lfo(0.16, 0.2, g.gain); const g2 = layer("white", [["bandpass", 900, 0.6]], 0.03); lfo(0.16, 0.025, g2.gain); }
+  else if (kind === "dish") { layer("white", [["bandpass", 1900, 0.5]], 0.1); const g = layer("brown", [["lowpass", 520]], 0.2); lfo(0.5, 0.06, g.gain); }
+  else if (kind === "softwind") { const g = layer("brown", [["lowpass", 260]], 0.18); lfo(0.07, 0.1, g.gain); peak = 0.35; }
+  else { const g = layer("white", [["bandpass", 500, 0.6]], 0.06); lfo(0.08, 0.05, g.gain); const g2 = layer("brown", [["lowpass", 260]], 0.14); lfo(0.05, 0.07, g2.gain); }
+  out.gain.setTargetAtTime(peak, ctx.currentTime, 0.8);
+  return { out: out, nodes: nodes, kind: kind };
+}
+function audStop() {
+  if (!AUD.chain) return; const ch = AUD.chain; AUD.chain = null;
+  try { ch.out.gain.setTargetAtTime(0, AUD.ctx.currentTime, 0.25); } catch (e) { /* closed */ }
+  setTimeout(() => { ch.nodes.forEach(n => { try { n.stop(); } catch (e) { /* stopped */ } }); try { ch.out.disconnect(); } catch (e) { /* gone */ } }, 1200);
+}
+function audSet() {
+  const sc = SCENES.find(s => s.id === SC.cur);
+  if (!AUD.on || !SC.running) { audStop(); return; }
+  if (AUD.chain && AUD.chain.kind === sc.snd) return;
+  audStop();
+  try {
+    if (!AUD.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { AUD.on = false; renderSceneUI(); return; } AUD.ctx = new AC(); }
+    if (AUD.ctx.state === "suspended") AUD.ctx.resume();
+    AUD.chain = audBuild(sc.snd);
+  } catch (e) { AUD.on = false; renderSceneUI(); }
+}
+
+/* scene engine */
+const SC = { cur: "rain", light: (function () { const h = new Date().getHours(); return h >= 5 && h < 16 ? "morning" : h < 19 ? "dusk" : "night"; })(), running: false, raf: 0, last: 0, t: 0, gap: 0, avg: 4 };
+try { const o = JSON.parse(localStorage.getItem("viram:scene") || "null"); if (o && SCENES.some(s => s.id === o.cur)) SC.cur = o.cur; if (o && LIGHTS[o.light]) SC.light = o.light; } catch (e) { /* fine */ }
+const scReduced = () => { try { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+let scCtx = null;
+function scSetup() {
+  const cv = $("#scCanvas"); if (!cv) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  if (cv.width !== SCW * dpr) { cv.width = SCW * dpr; cv.height = SCH * dpr; }
+  scCtx = cv.getContext("2d"); scCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function scCurrent() { return SCENES.find(s => s.id === SC.cur); }
+function scInit() { L = LIGHTS[SC.light]; scCurrent().init(); const cv = $("#scCanvas"); cv.setAttribute("aria-label", scCurrent().name + ". " + scCurrent().desc + ". " + L.name + "."); }
+function scFrame(dt) { if (!scCtx) scSetup(); if (!scCtx) return; L = LIGHTS[SC.light]; try { scCtx.save(); scCurrent().draw(scCtx, SC.t, dt); scCtx.restore(); } catch (e) { scCtx.restore(); } }
+function scLoop(ts) {
+  if (!SC.running) return;
+  SC.raf = requestAnimationFrame(scLoop);
+  const el = ts - SC.last; if (el < SC.gap) return;
+  SC.last = ts; const dt = Math.min(el / 1000, 0.05); SC.t += dt;
+  const t0 = performance.now(); scFrame(dt); const cost = performance.now() - t0;
+  SC.avg = SC.avg * 0.92 + cost * 0.08;
+  if (SC.avg > 11) SC.gap = 30; else if (SC.avg < 7) SC.gap = 0;
+}
+function scStart() {
+  if (SC.running) return; SC.running = true; scSetup();
+  if (scReduced()) { SC.t = 3; for (let i = 0; i < 2; i++) scFrame(0.03); $("#scNote").textContent = "Motion is paused because your device asks for less movement."; SC.running = false; return; }
+  $("#scNote").textContent = "Nothing to do here. Just watch for as long as you like.";
+  SC.last = performance.now(); SC.raf = requestAnimationFrame(scLoop); audSet();
+}
+function scStop() { SC.running = false; cancelAnimationFrame(SC.raf); audSet(); }
+function scPersist() { try { localStorage.setItem("viram:scene", JSON.stringify({ cur: SC.cur, light: SC.light })); } catch (e) { /* fine */ } }
+function renderSceneUI() {
+  const box = $("#scList"); box.innerHTML = "";
+  SCENES.forEach(s => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = s.name; b.setAttribute("aria-pressed", String(SC.cur === s.id)); b.addEventListener("click", () => { SC.cur = s.id; scPersist(); scInit(); renderSceneUI(); if (!SC.running || scReduced()) { scSetup(); SC.t = 3; scFrame(0.03); } audSet(); }); box.appendChild(b); });
+  const lb = $("#scLight"); lb.innerHTML = "";
+  Object.keys(LIGHTS).forEach(k => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = LIGHTS[k].name; b.setAttribute("aria-pressed", String(SC.light === k)); b.addEventListener("click", () => { SC.light = k; scPersist(); scInit(); renderSceneUI(); if (!SC.running || scReduced()) { scSetup(); SC.t = 3; scFrame(0.03); } }); lb.appendChild(b); });
+  const sb = $("#scSound"); sb.setAttribute("aria-pressed", String(AUD.on)); sb.textContent = AUD.on ? "Sound on" : "Sound off";
+}
+$("#scSound").addEventListener("click", () => { AUD.on = !AUD.on; renderSceneUI(); audSet(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { if (SC.running) { scStop(); SC.wasOn = true; } } else if (SC.wasOn && !$("#scenes").hidden) { SC.wasOn = false; scStart(); } else { SC.wasOn = false; } });
+scInit(); renderSceneUI();
+
+/* ---------- Animal moods: they follow the time of day on your phone ---------- */
+const PET_KINDS = ["owl", "panda", "frog", "cat"];
+const PET_STRETCH = {
+  owl() { const w = s => [[0, pP()], [.2, pP(s * 80, 1.5, 1.3)], [.7, pP(s * 80, 1.5, 1.3)], [1, pP()]]; return { dur: 2600, plan: [["svg", [[0, pT()], [.25, pT(0, -2, 0, 0, 0, .97, 1.07)], [.7, pT(0, -2, 0, 0, 0, .97, 1.07)], [1, pT()]]], [".wingL", w(1)], [".wingR", w(-1)], [".lid", [[.3, pP(0, 1, 0)], [.4, pP(0, 1, 1)], [.65, pP(0, 1, 1)], [.78, pP(0, 1, 0)]]]] }; },
+  panda() { return { dur: 3000, plan: [["svg", [[0, pT()], [.25, pT(0, -2, 0, 0, 0, .96, 1.09)], [.7, pT(0, -2, 0, 0, 0, .96, 1.09)], [1, pT()]]], [".armL", [[0, pP()], [.25, pP(160)], [.7, pP(160)], [1, pP()]]], [".armR", [[0, pP()], [.25, pP(-160)], [.7, pP(-160)], [1, pP()]]], [".head", [[0, pP()], [.3, pP(-6, 1, 1, 0, -1)], [.7, pP(-6, 1, 1, 0, -1)], [1, pP()]]], [".lid", [[.3, pP(0, 1, 0)], [.4, pP(0, 1, 1)], [.65, pP(0, 1, 1)], [.78, pP(0, 1, 0)]]]] }; },
+  frog() { const lg = s => [[0, pP()], [.25, pP(s * -22, 1.55, 1)], [.7, pP(s * -22, 1.55, 1)], [1, pP()]]; return { dur: 2800, plan: [["svg", [[0, pT()], [.25, pT(0, 0, 0, 0, 0, 1.1, .92)], [.7, pT(0, 0, 0, 0, 0, 1.1, .92)], [1, pT()]]], [".legL", lg(1)], [".legR", lg(-1)], [".belly", [[0, pP()], [.3, pP(0, 1.2, 1.25)], [.7, pP(0, 1.2, 1.25)], [1, pP()]]], [".lid", [[.3, pP(0, 1, 0)], [.4, pP(0, 1, 1)], [.65, pP(0, 1, 1)], [.78, pP(0, 1, 0)]]]] }; },
+  cat() { return { dur: 3200, origin: "50% 92%", plan: [["svg", [[0, pT()], [.25, pT(0, 1, 0, 0, 0, 1.12, .88)], [.7, pT(0, 1, 0, 0, 0, 1.12, .88)], [1, pT()]]], [".armL", [[0, pP()], [.25, pP(-32, 1, 1.12)], [.7, pP(-32, 1, 1.12)], [1, pP()]]], [".armR", [[0, pP()], [.25, pP(32, 1, 1.12)], [.7, pP(32, 1, 1.12)], [1, pP()]]], [".tail", [[0, pP()], [.3, pP(-26)], [.7, pP(-26)], [1, pP()]]], [".head", [[0, pP()], [.3, pP(-6, 1, 1, 0, 1.5)], [.7, pP(-6, 1, 1, 0, 1.5)], [1, pP()]]], [".lid", [[.3, pP(0, 1, 0)], [.4, pP(0, 1, 1)], [.65, pP(0, 1, 1)], [.78, pP(0, 1, 0)]]]] }; }
+};
+const PET_BLINK = () => ({ dur: 380, plan: [[".lid", [[0, pP(0, 1, 0)], [.5, pP(0, 1, 1)], [1, pP(0, 1, 0)]]]] });
+const PET_SLOWBLINK = () => ({ dur: 1500, plan: [[".lid", [[0, pP(0, 1, 0)], [.35, pP(0, 1, 1)], [.65, pP(0, 1, 1)], [1, pP(0, 1, 0)]]]] });
+const petEls = {}; PET_KINDS.forEach(k => { petEls[k] = document.querySelector("." + k + ".pet"); });
+const petVisible = el => { try { return getComputedStyle(el).display !== "none"; } catch (e) { return false; } };
+const petMotionOk = () => !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+const petStretched = {};
+function petHour() { return new Date().getHours(); }
+function petState(kind) {
+  const h = petHour();
+  if (kind === "owl") return h >= 11 && h < 17 ? "sleep" : "awake";
+  return h >= 22 || h < 5 ? "sleep" : "awake";
+}
+function petRun(el, spec) { if (!petMotionOk() || el._busy) return Promise.resolve(); el._busy = true; if (spec.origin) el.style.transformOrigin = spec.origin; return petPlay(el, spec).then(() => { el._busy = false; el.style.transformOrigin = ""; }); }
+function moodApply(opts) {
+  opts = opts || {};
+  let anySleep = false;
+  PET_KINDS.forEach(k => {
+    const el = petEls[k]; if (!el) return;
+    const vis = petVisible(el);
+    const sleepy = petState(k) === "sleep" && !(el._woke && Date.now() < el._woke);
+    el.classList.toggle("sleeping", vis && sleepy);
+    if (vis && sleepy) anySleep = true;
+    const h = petHour();
+    if (vis && !sleepy && h >= 5 && h < 11 && !petStretched[k] && !opts.quiet) { petStretched[k] = true; setTimeout(() => { if (petVisible(el)) petRun(el, PET_STRETCH[k]()); }, 700); }
+    if (vis && k === "owl" && opts.feelChange && !sleepy) setTimeout(() => petRun(el, PET_SLOWBLINK()), 500);
+  });
+  const z = $("#zz"); if (z) z.hidden = !anySleep;
+}
+PET_KINDS.forEach(k => {
+  const el = petEls[k]; if (!el) return;
+  el.addEventListener("click", () => { if (el.classList.contains("sleeping")) { el.classList.remove("sleeping"); el._woke = Date.now() + 25000; const z = $("#zz"); if (z) z.hidden = true; setTimeout(() => moodApply({ quiet: true }), 25200); } }, true);
+});
+function petIdle() {
+  PET_KINDS.forEach(k => {
+    const el = petEls[k]; if (!el || !petVisible(el) || el._busy || el.classList.contains("sleeping")) return;
+    if (document.hidden) return;
+    petRun(el, Math.random() < 0.8 ? PET_BLINK() : PET_SLOWBLINK());
+  });
+  setTimeout(petIdle, 7000 + Math.random() * 7000);
+}
+const _applyFeelMood = applyFeel;
+applyFeel = function () { const before = document.documentElement.getAttribute("data-feel"); _applyFeelMood(); const after = document.documentElement.getAttribute("data-feel"); if (typeof moodApply === "function") setTimeout(() => moodApply({ feelChange: before !== after }), 60); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden) moodApply({ quiet: true }); });
+setInterval(() => moodApply({ quiet: true }), 300000);
+setTimeout(() => moodApply(), 900);
+setTimeout(petIdle, 6000);
+
+function onTab(name) {
+  try { $("#tab-" + name).scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) { /* fine */ }
+  if (name === "scenes") scStart(); else scStop();
+  if (name === "dishes") { if (dSt.cur < 0) dishNext(); else renderDish(false); }
+}
+$("#tab-scenes").addEventListener("click", () => showTab("scenes"));
+$("#tab-dishes").addEventListener("click", () => showTab("dishes"));
 
 </script>
 <script>
