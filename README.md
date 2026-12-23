@@ -1,11 +1,11 @@
-# Curio
+# Viram
 
-A calm morning app: one interesting fact from an area you pick, plus angle puzzles with diagrams. No feeds, no scores, works offline once opened.
+A calm morning app: one interesting fact from an area you pick, plus angle puzzles with diagrams, and slow puzzles (number grid, word search, number path, lights out, pattern tiles, jigsaw, unscramble, mandala, connect the dots). No feeds, no scores, works offline once opened.
 
 ## What is in this folder
 
 - `index.html` is the whole app.
-- `manifest.webmanifest`, `sw.js` and the `icons` folder make it installable and let it work offline.
+- `manifest.webmanifest`, `sw.js` and the four `.png` icons make it installable and let it work offline.
 
 Everything is plain files, so any static web host can serve it. Keep the files together in one folder.
 
@@ -15,7 +15,7 @@ Any of these work. Pick one.
 
 **GitHub Pages**
 1. Create a free GitHub account and a new public repository.
-2. Upload everything in this folder (keep the `icons` folder), commit, then open Settings, Pages, and publish from the main branch.
+2. Upload every file in this folder (there are no sub-folders), commit, then open Settings, Pages, and publish from the main branch.
 3. GitHub shows your web address after a minute or two. Public means anyone with the address can see the files. This app holds no personal data.
 
 **Cloudflare Pages**
@@ -35,4 +35,4 @@ On iPhone the home screen icon keeps its own saved facts, separate from Safari. 
 
 ## Updating later
 
-If you change any file, edit `sw.js` and bump the cache name (for example `curio-v1` to `curio-v2`), then upload again. Phones pick up the new version the next time the app is opened online.
+If you change any file, edit `sw.js` and bump the cache name (for example `viram-v23` to `viram-v3`), then upload again. Phones pick up the new version the next time the app is opened online.
